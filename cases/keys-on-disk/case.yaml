@@ -1,0 +1,55 @@
+id: keys-on-disk
+title: Private keys and a certificate left on disk
+summary: >
+  Four private keys in the common PEM encodings and one certificate, in an
+  application directory. No server, no code: the only way to find them is to
+  read the files.
+targets:
+  - vantage: filesystem
+    ref: image
+assets:
+  - id: ec-p256-pkcs8
+    kind: key
+    algorithm: EC
+    parameter: P-256
+    quantum_vulnerable: true
+    note: PKCS#8, "BEGIN PRIVATE KEY".
+    seen_from:
+      - vantage: filesystem
+        locator: /srv/app/keys/ec-p256.pk8.pem
+  - id: ec-p256-sec1
+    kind: key
+    algorithm: EC
+    parameter: P-256
+    quantum_vulnerable: true
+    note: SEC1, "BEGIN EC PRIVATE KEY".
+    seen_from:
+      - vantage: filesystem
+        locator: /srv/app/keys/ec-p256.sec1.pem
+  - id: ed25519
+    kind: key
+    algorithm: Ed25519
+    quantum_vulnerable: true
+    seen_from:
+      - vantage: filesystem
+        locator: /srv/app/keys/ed25519.pem
+  - id: rsa-4096
+    kind: key
+    algorithm: RSA
+    parameter: "4096"
+    quantum_vulnerable: true
+    seen_from:
+      - vantage: filesystem
+        locator: /srv/app/keys/rsa-4096.pem
+  - id: cert-ec-p256
+    kind: certificate
+    algorithm: EC
+    parameter: P-256
+    quantum_vulnerable: true
+    note: Self-signed with the PKCS#8 key, ecdsa-with-SHA384.
+    seen_from:
+      - vantage: filesystem
+        locator: /srv/app/keys/ec-p256.crt
+notes: >
+  A tool that reports an elliptic-curve key without its curve scores "found",
+  not "exact", on the three EC assets.

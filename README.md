@@ -1,0 +1,116 @@
+# planted
+
+A ground-truth bench for tools that discover cryptography.
+
+Every tool that inventories cryptography sees part of a system: the files, the
+source, the network, the configuration or the binaries. It reports what it
+found. It cannot report what it did not see. Planted is a set of small systems
+in which the cryptography is known in advance, so a tool's findings can be
+compared with the truth instead of with another tool.
+
+Status: v0. Five cases, one adapter, no published results yet.
+
+## What a case is
+
+Each directory under `cases/` is one small system:
+
+- `case.yaml` is the truth: every planted asset, its algorithm and parameter,
+  whether a quantum computer breaks it, and from where it can be seen.
+- `Dockerfile` and `build.sh` build the system. Keys are generated while the
+  image builds. No key material is stored in this repository.
+- `verify.sh` runs inside the built image and checks that the truth in
+  `case.yaml` is true. A case whose truth cannot be checked is not a case.
+
+An asset is seen from one or more vantage points:
+
+| Vantage | The tool is given | Example of an asset |
+| --- | --- | --- |
+| `filesystem` | the built image | a private key in a PEM file or a keystore |
+| `source` | a source directory | a call that generates an RSA-2048 key |
+| `network` | a listening port | the key-exchange groups a TLS server accepts |
+| `config` | a configuration file | `Groups = X25519MLKEM768:X25519` |
+| `binary` | a compiled program | an algorithm linked into a stripped binary |
+
+A tool is judged only on what it could have seen from the vantage points it
+was given.
+
+## Cases
+
+| Case | What is planted | Seen from |
+| --- | --- | --- |
+| `tls-rsa2048` | TLS 1.3 server, RSA-2048 certificate, X25519 and P-256 key exchange | filesystem, network |
+| `tls-hybrid-mlkem-config` | TLS 1.3 server with X25519MLKEM768 set in `openssl.cnf`, X25519 fallback, P-256 certificate | config, filesystem, network |
+| `keys-on-disk` | EC P-256 keys in PKCS#8 and SEC1, Ed25519, RSA-4096, a P-256 certificate | filesystem |
+| `keystore-java` | PKCS#12 keystore with an RSA-3072 and a P-384 key | filesystem |
+| `code-python` | Python calls for RSA-2048, ECDSA P-256, AES-256-GCM, SHA-256 | source |
+
+## Run it
+
+```sh
+pip install -r requirements-dev.txt
+python -m planted.validate        # manifests agree with the schema and with the files
+python -m pytest -q
+
+docker build -t planted/tls-rsa2048 cases/tls-rsa2048
+docker run --rm planted/tls-rsa2048 sh /planted/verify.sh
+```
+
+CI does the same for every case on every change.
+
+## Score a tool
+
+1. Point the tool at a case's targets, as listed in its `case.yaml`.
+2. Bring the tool's output to the findings format, `schema/findings.schema.json`.
+   For a CycloneDX CBOM there is an adapter:
+
+   ```sh
+   python -m planted.adapters.cyclonedx cbom.json \
+     --tool some-scanner --tool-version 1.2.3 \
+     --case keys-on-disk --vantage filesystem > findings.json
+   ```
+
+3. Score it:
+
+   ```sh
+   python -m planted.score findings.json
+   ```
+
+Each asset in view comes out as one of three:
+
+- **exact**: the tool reported the family and the parameter (RSA, 2048);
+- **found**: the family without the parameter (an EC key with no curve);
+- **missed**: nothing of that family.
+
+`extra` counts findings that match nothing planted in the case. It is not an
+error count: base images carry cryptography of their own.
+
+## What v0 does not do
+
+- The truth lists public-key algorithms with their parameters, AES and the SHA
+  families. It does not yet list cipher suites, signature hashes, protocol
+  versions or the algorithms that protect a keystore.
+- Matching is by algorithm family and parameter, not by location. Two RSA keys
+  of the same size count as found by one finding.
+- The CycloneDX adapter is written against the specification and a hand-made
+  sample. Real tool outputs are wanted as fixtures.
+
+## Results
+
+`results/` is empty. A result is a findings file plus the command that produced
+it, so that anyone can repeat the run. See `results/README.md`.
+
+The cases here are public, and a tool can be tuned to them. A second, private
+set of cases is planned for checking published results.
+
+## Contributing
+
+One case, one adapter or one result is one pull request. `CONTRIBUTING.md` says
+what a case must contain; `WANTED.md` lists cases and adapters nobody has
+written yet.
+
+If you think the truth in a case is wrong, open an issue. The truth is a claim
+too, and it is checked the same way.
+
+## Licence
+
+Apache-2.0. Maintained by Anastasia Bobeleva (Rotormachine).

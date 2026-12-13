@@ -1,0 +1,58 @@
+id: code-python
+title: Python source that calls the cryptography library
+summary: >
+  One module using the `cryptography` package: RSA-2048 key wrapping, an
+  ECDSA P-256 signature and AES-256-GCM. Two of the four assets are not
+  broken by a quantum computer; a tool should tell them apart.
+targets:
+  - vantage: source
+    ref: src
+assets:
+  - id: py-rsa-2048
+    kind: algorithm-use
+    algorithm: RSA
+    parameter: "2048"
+    quantum_vulnerable: true
+    note: Key generation, used with OAEP.
+    seen_from:
+      - vantage: source
+        locator: app.py
+        repo_file: src/app.py
+        line: 11
+        contains: rsa.generate_private_key
+  - id: py-ecdsa-p256
+    kind: algorithm-use
+    algorithm: EC
+    parameter: P-256
+    quantum_vulnerable: true
+    note: Key generation, used for ECDSA.
+    seen_from:
+      - vantage: source
+        locator: app.py
+        repo_file: src/app.py
+        line: 17
+        contains: ec.SECP256R1
+  - id: py-aes-256
+    kind: algorithm-use
+    algorithm: AES
+    parameter: "256"
+    quantum_vulnerable: false
+    note: AES-256-GCM.
+    seen_from:
+      - vantage: source
+        locator: app.py
+        repo_file: src/app.py
+        line: 22
+        contains: AESGCM.generate_key
+  - id: py-sha-256
+    kind: algorithm-use
+    algorithm: SHA-2
+    parameter: "256"
+    quantum_vulnerable: false
+    note: Digest for OAEP and for the ECDSA signature.
+    seen_from:
+      - vantage: source
+        locator: app.py
+        repo_file: src/app.py
+        line: 18
+        contains: hashes.SHA256

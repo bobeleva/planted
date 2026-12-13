@@ -1,0 +1,84 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "tools": { "components": [{ "type": "application", "name": "hand-made sample", "version": "0" }] }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": { "primitive": "pke", "parameterSetIdentifier": "2048" }
+      },
+      "evidence": { "occurrences": [{ "location": "app.py", "line": 11 }] }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-ecdsa",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": { "primitive": "signature", "curve": "secp256r1" }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-1",
+      "name": "private-key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": { "type": "private-key", "size": 256, "algorithmRef": "alg-ecdsa-bare" }
+      },
+      "evidence": { "occurrences": [{ "location": "/srv/app/keys/ec-p256.pk8.pem" }] }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-ecdsa-bare",
+      "name": "ECDSA",
+      "cryptoProperties": { "assetType": "algorithm", "algorithmProperties": { "primitive": "signature" } }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cert-1",
+      "name": "CN=planted",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": { "subjectPublicKeyRef": "pub-1", "signatureAlgorithmRef": "alg-rsa-2048" }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "pub-1",
+      "name": "public-key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": { "type": "public-key", "size": 2048, "algorithmRef": "alg-rsa-bare" }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-rsa-bare",
+      "name": "RSA",
+      "cryptoProperties": { "assetType": "algorithm", "algorithmProperties": { "primitive": "pke" } }
+    },
+    {
+      "type": "library",
+      "name": "not-crypto",
+      "components": [
+        {
+          "type": "cryptographic-asset",
+          "bom-ref": "alg-nested",
+          "name": "ML-KEM-768",
+          "cryptoProperties": {
+            "assetType": "algorithm",
+            "algorithmProperties": { "primitive": "kem", "parameterSetIdentifier": "768" }
+          }
+        }
+      ]
+    }
+  ]
+}

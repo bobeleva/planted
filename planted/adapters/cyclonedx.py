@@ -1,0 +1,119 @@
+"""Turn a CycloneDX CBOM into a findings file.
+
+    python -m planted.adapters.cyclonedx cbom.json \
+        --tool cbomkit-theia --tool-version 1.2.3 \
+        --case keys-on-disk --vantage filesystem > findings.json
+
+Reads components of type "cryptographic-asset" (CycloneDX 1.6 and later).
+An algorithm component gives its name, parameterSetIdentifier and curve. Key
+material and certificates are followed through their references to the
+algorithm they belong to.
+
+Status: written against the specification and a hand-made sample. It has not
+yet been run on the real output of any tool. Real outputs are wanted as test
+fixtures.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Iterator
+
+VANTAGES = ("filesystem", "source", "network", "config", "binary")
+
+
+def _walk(components: list[dict]) -> Iterator[dict]:
+    for component in components or []:
+        yield component
+        yield from _walk(component.get("components", []))
+
+
+def _locator(component: dict) -> str | None:
+    occurrences = (component.get("evidence") or {}).get("occurrences") or []
+    for occurrence in occurrences:
+        location = occurrence.get("location")
+        if location:
+            line = occurrence.get("line")
+            return f"{location}:{line}" if line else location
+    return None
+
+
+def _algorithm_finding(component: dict) -> dict:
+    properties = (component.get("cryptoProperties") or {}).get("algorithmProperties") or {}
+    parts = [properties.get("parameterSetIdentifier"), properties.get("curve")]
+    parameter = " ".join(str(p) for p in parts if p)
+    finding = {"algorithm": component.get("name", "")}
+    if parameter:
+        finding["parameter"] = parameter
+    return finding
+
+
+def cbom_to_findings(cbom: dict) -> list[dict]:
+    components = list(_walk(cbom.get("components", [])))
+    by_ref = {c["bom-ref"]: c for c in components if "bom-ref" in c}
+    findings: list[dict] = []
+
+    for component in components:
+        if component.get("type") != "cryptographic-asset":
+            continue
+        crypto = component.get("cryptoProperties") or {}
+        asset_type = crypto.get("assetType")
+        finding: dict | None = None
+
+        if asset_type == "algorithm":
+            finding = _algorithm_finding(component)
+        elif asset_type == "related-crypto-material":
+            material = crypto.get("relatedCryptoMaterialProperties") or {}
+            algorithm = by_ref.get(material.get("algorithmRef"))
+            finding = _algorithm_finding(algorithm) if algorithm else {"algorithm": component.get("name", "")}
+            if "parameter" not in finding and material.get("size"):
+                finding["parameter"] = str(material["size"])
+        elif asset_type == "certificate":
+            certificate = crypto.get("certificateProperties") or {}
+            key = by_ref.get(certificate.get("subjectPublicKeyRef"))
+            if key:
+                material = (key.get("cryptoProperties") or {}).get("relatedCryptoMaterialProperties") or {}
+                algorithm = by_ref.get(material.get("algorithmRef"))
+                finding = _algorithm_finding(algorithm) if algorithm else {"algorithm": key.get("name", "")}
+                if "parameter" not in finding and material.get("size"):
+                    finding["parameter"] = str(material["size"])
+
+        if finding and finding["algorithm"]:
+            locator = _locator(component)
+            if locator:
+                finding["locator"] = locator
+            findings.append(finding)
+    return findings
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="CycloneDX CBOM to Planted findings.")
+    parser.add_argument("cbom", type=Path)
+    parser.add_argument("--tool", required=True)
+    parser.add_argument("--tool-version", required=True)
+    parser.add_argument("--case", required=True)
+    parser.add_argument("--vantage", action="append", required=True, choices=VANTAGES,
+                        help="what the tool was given to look at; repeat for several")
+    parser.add_argument("--command", help="the command that produced the CBOM")
+    args = parser.parse_args(argv)
+
+    cbom = json.loads(args.cbom.read_text(encoding="utf-8"))
+    doc = {
+        "tool": args.tool,
+        "version": args.tool_version,
+        "case": args.case,
+        "vantages": sorted(set(args.vantage)),
+        "findings": cbom_to_findings(cbom),
+    }
+    if args.command:
+        doc["command"] = args.command
+    json.dump(doc, sys.stdout, indent=2)
+    print()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

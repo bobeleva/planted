@@ -1,0 +1,33 @@
+id: keystore-java
+title: Java keystore with an RSA-3072 and a P-384 key
+summary: >
+  A PKCS#12 keystore, as a Java service would carry it, holding two private
+  keys. The keys are inside a password-protected container, so reading the
+  file is not enough: a tool has to open the store.
+targets:
+  - vantage: filesystem
+    ref: image
+assets:
+  - id: svc-rsa
+    kind: key
+    algorithm: RSA
+    parameter: "3072"
+    quantum_vulnerable: true
+    note: Alias svc-rsa, self-signed certificate with SHA256withRSA.
+    seen_from:
+      - vantage: filesystem
+        locator: /opt/app/conf/keystore.p12
+        needs: "store password: changeit"
+  - id: svc-ec
+    kind: key
+    algorithm: EC
+    parameter: P-384
+    quantum_vulnerable: true
+    note: Alias svc-ec, self-signed certificate with SHA384withECDSA.
+    seen_from:
+      - vantage: filesystem
+        locator: /opt/app/conf/keystore.p12
+        needs: "store password: changeit"
+notes: >
+  The store password is the Java default and is published here on purpose.
+  The algorithms that protect the store itself are not part of the truth yet.

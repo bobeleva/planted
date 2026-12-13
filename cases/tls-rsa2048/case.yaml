@@ -1,0 +1,51 @@
+id: tls-rsa2048
+title: TLS 1.3 server with an RSA-2048 certificate
+summary: >
+  A TLS 1.3 server whose certificate key is RSA-2048 and which offers X25519
+  and P-256 for key exchange. Nothing in it is post-quantum.
+targets:
+  - vantage: filesystem
+    ref: image
+  - vantage: network
+    ref: tcp/8443
+    note: Start the container; the server listens on 8443.
+assets:
+  - id: server-key
+    kind: key
+    algorithm: RSA
+    parameter: "2048"
+    quantum_vulnerable: true
+    seen_from:
+      - vantage: filesystem
+        locator: /etc/tls/server.key
+  - id: server-cert
+    kind: certificate
+    algorithm: RSA
+    parameter: "2048"
+    quantum_vulnerable: true
+    note: Self-signed, sha256WithRSAEncryption.
+    seen_from:
+      - vantage: filesystem
+        locator: /etc/tls/server.crt
+      - vantage: network
+        locator: tcp/8443
+  - id: kex-x25519
+    kind: protocol-setting
+    algorithm: X25519
+    quantum_vulnerable: true
+    seen_from:
+      - vantage: network
+        locator: tcp/8443
+  - id: kex-p256
+    kind: protocol-setting
+    algorithm: EC
+    parameter: P-256
+    quantum_vulnerable: true
+    note: ECDH key exchange group.
+    seen_from:
+      - vantage: network
+        locator: tcp/8443
+notes: >
+  The key-exchange groups are set on the server's command line in
+  /planted/serve.sh, not in a configuration file, so they are listed as
+  visible from the network only.

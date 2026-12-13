@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Planted case manifest",
+  "description": "The truth about one case: what cryptography was planted, and from where it can be seen.",
+  "type": "object",
+  "required": ["id", "title", "summary", "targets", "assets"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "$ref": "#/$defs/slug", "description": "Same as the directory name." },
+    "title": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "targets": {
+      "description": "What a tool is given to look at.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["vantage", "ref"],
+        "additionalProperties": false,
+        "properties": {
+          "vantage": { "$ref": "#/$defs/vantage" },
+          "ref": {
+            "type": "string",
+            "description": "'image' for the built image, a directory in the case for source, 'tcp/<port>' for the network, a path in the image for config or binary."
+          },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/asset" }
+    },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "vantage": { "enum": ["filesystem", "source", "network", "config", "binary"] },
+    "asset": {
+      "type": "object",
+      "required": ["id", "kind", "algorithm", "quantum_vulnerable", "seen_from"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "kind": { "enum": ["key", "certificate", "algorithm-use", "protocol-setting"] },
+        "algorithm": {
+          "description": "Canonical family, see planted/normalize.py.",
+          "enum": ["RSA", "EC", "Ed25519", "X25519", "DH", "DSA", "ML-KEM", "ML-DSA", "X25519MLKEM768", "AES", "SHA-1", "SHA-2", "SHA-3"]
+        },
+        "parameter": {
+          "type": "string",
+          "description": "Key size, curve or parameter set in canonical form: '2048', 'P-256', '768'."
+        },
+        "quantum_vulnerable": {
+          "type": "boolean",
+          "description": "True when a cryptographically relevant quantum computer breaks this asset."
+        },
+        "note": { "type": "string" },
+        "seen_from": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["vantage", "locator"],
+            "additionalProperties": false,
+            "properties": {
+              "vantage": { "$ref": "#/$defs/vantage" },
+              "locator": {
+                "type": "string",
+                "description": "Where a tool would report it: a path in the image, a path under the source target, or 'tcp/<port>'."
+              },
+              "needs": {
+                "type": "string",
+                "description": "Anything a tool must be given to see the asset, such as a store password."
+              },
+              "repo_file": {
+                "type": "string",
+                "description": "A file in the case directory that holds the asset, when it is a static file."
+              },
+              "line": { "type": "integer", "minimum": 1 },
+              "contains": {
+                "type": "string",
+                "description": "Text that must be on that line of repo_file. Checked by planted.validate."
+              }
+            },
+            "dependentRequired": {
+              "line": ["repo_file", "contains"],
+              "contains": ["repo_file", "line"]
+            }
+          }
+        }
+      }
+    }
+  }
+}
