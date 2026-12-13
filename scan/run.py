@@ -1,0 +1,248 @@
+"""Run a tool's own container image against the cases and score what it reports.
+
+    python -m scan.run --tool cbomkit-theia --out out
+    python -m scan.run --tool cdxgen --case keystore-java --out out
+
+For each case the tool is given what `case.yaml` lists as a target and the tool
+can take: a source directory, or the file system of the built image, exported
+to a directory. The image is run by digest, and the exact command is written
+into the findings file, so a run can be repeated.
+
+Needs docker. Nothing here is specific to CI.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+
+from planted.adapters.cyclonedx import cbom_to_findings
+from planted.cases import CASES_DIR, case_dirs, load_case
+from planted.score import score
+
+
+@dataclass(frozen=True)
+class Tool:
+    name: str
+    image: str
+    #: the vantage points this tool can be given
+    takes: frozenset[str]
+    #: where the documented command comes from
+    documented_at: str
+
+    def command(self, image: str, target: Path, out_dir: Path) -> tuple[list[str], Path | None]:
+        """The docker command, and the file the tool writes (None: it writes to stdout)."""
+        raise NotImplementedError
+
+
+class CbomkitTheia(Tool):
+    def command(self, image: str, target: Path, out_dir: Path) -> tuple[list[str], Path | None]:
+        return (
+            ["docker", "run", "--rm", "--network", "none",
+             "--mount", f"type=bind,source={target},target=/scan,readonly",
+             image, "dir", "/scan"],
+            None,
+        )
+
+
+class Cdxgen(Tool):
+    def command(self, image: str, target: Path, out_dir: Path) -> tuple[list[str], Path | None]:
+        return (
+            ["docker", "run", "--rm",
+             "-v", f"{target}:/app:rw", "-v", f"{out_dir}:/out:rw",
+             image, "-r", "/app", "-o", "/out/bom.json", "--include-crypto"],
+            out_dir / "bom.json",
+        )
+
+
+TOOLS: dict[str, Tool] = {
+    "cbomkit-theia": CbomkitTheia(
+        name="cbomkit-theia",
+        image="ghcr.io/cbomkit/cbomkit-theia:latest",
+        # a directory scan reads keys, certificates and configuration files
+        takes=frozenset({"filesystem", "config"}),
+        documented_at="https://github.com/cbomkit/cbomkit-theia#readme",
+    ),
+    "cdxgen": Cdxgen(
+        name="cdxgen",
+        image="ghcr.io/cyclonedx/cdxgen:master",
+        takes=frozenset({"filesystem", "source"}),
+        documented_at="https://github.com/CycloneDX/cdxgen#readme",
+    ),
+}
+
+#: vantage points that are served by the exported file system of the built image
+IN_IMAGE = {"filesystem", "config"}
+
+
+def sh(args: list[str], **kwargs) -> subprocess.CompletedProcess:
+    return subprocess.run(args, check=True, text=True, capture_output=True, **kwargs)
+
+
+def resolve_image(image: str) -> tuple[str, str]:
+    """Pull the image; return it by digest, and a version to file results under."""
+    sh(["docker", "pull", "--quiet", image])
+    inspect = json.loads(sh(["docker", "image", "inspect", image]).stdout)[0]
+    digests = inspect.get("RepoDigests") or []
+    by_digest = digests[0] if digests else image
+    labels = (inspect.get("Config") or {}).get("Labels") or {}
+    version = labels.get("org.opencontainers.image.version") or ""
+    if not version or version in {"latest", "master", "main"}:
+        version = by_digest.rsplit("@", 1)[-1].replace("sha256:", "sha256-")[:19]
+    return by_digest, version
+
+
+def tool_version_from_cbom(cbom: dict, tool: str) -> str | None:
+    """The version the tool wrote into its own output, if it did."""
+    tools = (cbom.get("metadata") or {}).get("tools") or {}
+    entries = tools if isinstance(tools, list) else (tools.get("components") or [])
+    for entry in entries:
+        if tool.replace("-", "") in str(entry.get("name", "")).replace("-", "").lower() and entry.get("version"):
+            return str(entry["version"])
+    return None
+
+
+def export_rootfs(case_dir: Path, into: Path) -> None:
+    """Build the case image and unpack its file system, readable by any user."""
+    tag = f"planted/{case_dir.name}"
+    sh(["docker", "build", "--quiet", "-t", tag, str(case_dir)])
+    container = sh(["docker", "create", tag]).stdout.strip()
+    try:
+        export = subprocess.Popen(["docker", "export", container], stdout=subprocess.PIPE)
+        subprocess.run(
+            ["tar", "-x", "-C", str(into), "--exclude=dev", "--exclude=proc", "--exclude=sys"],
+            stdin=export.stdout, check=True,
+        )
+        if export.wait() != 0:
+            raise RuntimeError("docker export failed")
+    finally:
+        sh(["docker", "rm", container])
+    # The scanner's container runs as another user; private keys are 0600 in the image.
+    subprocess.run(["chmod", "-R", "u+rwX,go+rX", str(into)], check=True)
+
+
+def run_case(tool: Tool, image: str, image_version: str, case_dir: Path, out: Path) -> dict:
+    manifest = load_case(case_dir.name, case_dir.parent)
+    targets = {t["vantage"]: t for t in manifest["targets"]}
+    given = sorted(v for v in targets if v in tool.takes)
+    row: dict = {"tool": tool.name, "case": case_dir.name, "given": given}
+    if not given:
+        row["status"] = "not applicable"
+        return row
+
+    work = Path(tempfile.mkdtemp(prefix=f"planted-{case_dir.name}-"))
+    try:
+        target = work / "target"
+        tool_out = work / "out"
+        tool_out.mkdir()
+        tool_out.chmod(0o777)
+        if "source" in given:
+            shutil.copytree(case_dir / targets["source"]["ref"], target)
+            given = ["source"]
+        else:
+            target.mkdir()
+            export_rootfs(case_dir, target)
+            given = sorted(v for v in given if v in IN_IMAGE)
+        target.chmod(0o777)
+
+        command, written = tool.command(image, target, tool_out)
+        shown = " ".join(command).replace(str(target), "<target>").replace(str(tool_out), "<out>")
+        row["command"] = shown
+        proc = subprocess.run(command, text=True, capture_output=True, timeout=1500)
+        raw = written.read_text(encoding="utf-8") if written and written.is_file() else proc.stdout
+        try:
+            cbom = json.loads(raw)
+        except (json.JSONDecodeError, TypeError):
+            row["status"] = f"no CBOM (exit {proc.returncode})"
+            row["stderr_tail"] = proc.stderr[-2000:]
+            return row
+
+        version = tool_version_from_cbom(cbom, tool.name) or image_version
+        findings = {
+            "tool": tool.name,
+            "version": version,
+            "case": case_dir.name,
+            "vantages": given,
+            "findings": cbom_to_findings(cbom),
+            "command": shown,
+        }
+        dest = out / tool.name
+        dest.mkdir(parents=True, exist_ok=True)
+        (dest / f"{case_dir.name}.cbom.json").write_text(json.dumps(cbom, indent=1), encoding="utf-8")
+        (dest / f"{case_dir.name}.json").write_text(json.dumps(findings, indent=2) + "\n", encoding="utf-8")
+        result = score(manifest, findings)
+        (dest / f"{case_dir.name}.score.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        row.update(status="scored", version=version, given=given, **{
+            k: result[k] for k in ("in_view", "exact", "found", "missed", "missed_quantum_vulnerable", "extra")
+        })
+        return row
+    finally:
+        subprocess.run(["chmod", "-R", "u+rwX", str(work)], check=False)
+        shutil.rmtree(work, ignore_errors=True)
+
+
+def summary(rows: list[dict], image: str) -> str:
+    lines = [
+        f"Image: `{image}`",
+        "",
+        "| Case | Given | In view | Exact | Found | Missed | Extra | Note |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for row in rows:
+        if row["status"] == "scored":
+            missed = ", ".join(row["missed"]) or "none"
+            lines.append(
+                f"| {row['case']} | {', '.join(row['given'])} | {row['in_view']} | {len(row['exact'])} "
+                f"| {len(row['found'])} | {missed} | {row['extra']} | |"
+            )
+        else:
+            lines.append(f"| {row['case']} | {', '.join(row['given']) or 'nothing'} | | | | | | {row['status']} |")
+    return "\n".join(lines) + "\n"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Run a tool's image against the cases and score it.")
+    parser.add_argument("--tool", required=True, choices=sorted(TOOLS))
+    parser.add_argument("--case", action="append", help="case id; repeat for several (default: all)")
+    parser.add_argument("--out", type=Path, default=Path("out"))
+    args = parser.parse_args(argv)
+
+    tool = TOOLS[args.tool]
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    image, image_version = resolve_image(tool.image)
+
+    wanted = set(args.case or [])
+    rows = []
+    for case_dir in case_dirs(CASES_DIR):
+        if wanted and case_dir.name not in wanted:
+            continue
+        print(f"== {tool.name} on {case_dir.name}", file=sys.stderr, flush=True)
+        try:
+            row = run_case(tool, image, image_version, case_dir, out)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired, RuntimeError) as error:
+            detail = getattr(error, "stderr", "") or str(error)
+            row = {"tool": tool.name, "case": case_dir.name, "given": [], "status": f"run failed: {str(detail)[-300:]}"}
+        print(json.dumps(row), file=sys.stderr, flush=True)
+        rows.append(row)
+
+    text = f"## {tool.name}\n\n" + summary(rows, image)
+    (out / f"{tool.name}.summary.md").write_text(text, encoding="utf-8")
+    (out / f"{tool.name}.rows.json").write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
+    step_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if step_summary:
+        with open(step_summary, "a", encoding="utf-8") as handle:
+            handle.write(text + "\n")
+    print(text)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

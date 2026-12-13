@@ -33,3 +33,21 @@ def test_nested_components_are_read_and_other_types_skipped():
     found = load()
     assert {"algorithm": "ML-KEM-768", "parameter": "768"} in found
     assert all(f["algorithm"] != "not-crypto" for f in found)
+
+
+def test_a_component_seen_in_several_places_gives_one_finding_per_place():
+    cbom = {
+        "components": [
+            {
+                "type": "cryptographic-asset",
+                "bom-ref": "alg",
+                "name": "RSA-4096",
+                "cryptoProperties": {"assetType": "algorithm"},
+                "evidence": {"occurrences": [{"location": "/scan/a.pem"}, {"location": "/scan/b.pem"}]},
+            }
+        ]
+    }
+    assert cbom_to_findings(cbom) == [
+        {"algorithm": "RSA-4096", "locator": "/scan/a.pem"},
+        {"algorithm": "RSA-4096", "locator": "/scan/b.pem"},
+    ]

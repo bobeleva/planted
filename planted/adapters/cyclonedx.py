@@ -31,14 +31,16 @@ def _walk(components: list[dict]) -> Iterator[dict]:
         yield from _walk(component.get("components", []))
 
 
-def _locator(component: dict) -> str | None:
+def _locators(component: dict) -> list[str]:
+    """Every place the tool says it saw this component, as `path` or `path:line`."""
     occurrences = (component.get("evidence") or {}).get("occurrences") or []
+    locators: list[str] = []
     for occurrence in occurrences:
         location = occurrence.get("location")
         if location:
             line = occurrence.get("line")
-            return f"{location}:{line}" if line else location
-    return None
+            locators.append(f"{location}:{line}" if line else location)
+    return locators
 
 
 def _algorithm_finding(component: dict) -> dict:
@@ -82,10 +84,12 @@ def cbom_to_findings(cbom: dict) -> list[dict]:
                     finding["parameter"] = str(material["size"])
 
         if finding and finding["algorithm"]:
-            locator = _locator(component)
-            if locator:
-                finding["locator"] = locator
-            findings.append(finding)
+            # One finding per place: where a key was seen decides which planted key it is.
+            locators = _locators(component)
+            if not locators:
+                findings.append(finding)
+            for locator in locators:
+                findings.append({**finding, "locator": locator})
     return findings
 
 

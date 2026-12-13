@@ -28,7 +28,7 @@ Source
 - Go: `crypto/*`, including calls whose result is not bound to a variable
 - Python: PyCryptodome and liboqs bindings
 - Rust: ring, rustls, RustCrypto
-- JavaScript/TypeScript: WebCrypto and node `crypto`
+- JavaScript/TypeScript: WebCrypto and JWT libraries; TypeScript sources
 - an algorithm passed in as a string from another file
 
 Config

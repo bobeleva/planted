@@ -51,3 +51,70 @@ def test_extra_and_unrecognised_are_counted_apart():
     assert result["unrecognised"] == 1
     assert sorted(result["missed"]) == ["py-aes-256", "py-ecdsa-p256", "py-sha-256"]
     assert result["missed_quantum_vulnerable"] == ["py-ecdsa-p256"]
+
+
+def located(case, vantages, *items):
+    doc = findings(case, vantages)
+    doc["findings"] = [
+        {"algorithm": a, **({"parameter": p} if p else {}), **({"locator": where} if where else {})}
+        for a, p, where in items
+    ]
+    return doc
+
+
+def test_a_placed_finding_is_credited_only_to_the_asset_planted_there():
+    # A base image's CA bundle holds RSA-4096 certificates; that must not count for the planted key.
+    case = load_case("keys-on-disk")
+    result = score(
+        case,
+        located(
+            "keys-on-disk",
+            ["filesystem"],
+            ("RSA", "4096", "/scan/etc/ssl/cert.pem"),
+            ("Ed25519", None, "/scan/srv/app/keys/ed25519.pem"),
+        ),
+    )
+    assert result["exact"] == ["ed25519"]
+    assert "rsa-4096" in result["missed"]
+    assert result["elsewhere"] == 1
+
+
+def test_paths_under_a_mount_point_relative_paths_and_line_numbers_match():
+    case = load_case("keys-on-disk")
+    result = score(
+        case,
+        located(
+            "keys-on-disk",
+            ["filesystem"],
+            ("RSA", "4096", "srv/app/keys/rsa-4096.pem"),
+            ("ECDSA", "P-256", "/scan/srv/app/keys/ec-p256.sec1.pem"),
+        ),
+    )
+    assert sorted(result["exact"]) == ["ec-p256-sec1", "rsa-4096"]
+    assert result["elsewhere"] == 0
+
+    case = load_case("code-python")
+    result = score(case, located("code-python", ["source"], ("RSA", "2048", "/app/app.py:11")))
+    assert result["exact"] == ["py-rsa-2048"]
+
+
+def test_a_finding_at_the_right_place_without_the_parameter_is_found():
+    case = load_case("keys-on-disk")
+    result = score(
+        case,
+        located(
+            "keys-on-disk",
+            ["filesystem"],
+            ("ECDSA", None, "/srv/app/keys/ec-p256.pk8.pem"),
+            ("ECDSA", "P-256", "/somewhere/else.pem"),
+        ),
+    )
+    assert "ec-p256-pkcs8" in result["found"]
+    assert "ec-p256-pkcs8" not in result["exact"]
+
+
+def test_a_finding_without_a_place_still_counts_for_its_family():
+    case = load_case("keystore-java")
+    result = score(case, located("keystore-java", ["filesystem"], ("RSA", "3072", None), ("EC", None, None)))
+    assert result["exact"] == ["svc-rsa"]
+    assert result["found"] == ["svc-ec"]

@@ -1,0 +1,59 @@
+id: code-node
+title: Node.js source that calls node:crypto
+summary: >
+  One module using `node:crypto`: RSA-2048 key wrapping, an ECDSA P-256
+  signature and AES-256-GCM. Every algorithm is named by a string literal at
+  the call site. Two of the four assets are not broken by a quantum computer;
+  a tool should tell them apart.
+targets:
+  - vantage: source
+    ref: src
+assets:
+  - id: js-rsa-2048
+    kind: algorithm-use
+    algorithm: RSA
+    parameter: "2048"
+    quantum_vulnerable: true
+    note: Key generation, used with OAEP.
+    seen_from:
+      - vantage: source
+        locator: app.js
+        repo_file: src/app.js
+        line: 8
+        contains: 'generateKeyPairSync("rsa"'
+  - id: js-ecdsa-p256
+    kind: algorithm-use
+    algorithm: EC
+    parameter: P-256
+    quantum_vulnerable: true
+    note: Key generation on prime256v1, used for ECDSA.
+    seen_from:
+      - vantage: source
+        locator: app.js
+        repo_file: src/app.js
+        line: 13
+        contains: prime256v1
+  - id: js-aes-256
+    kind: algorithm-use
+    algorithm: AES
+    parameter: "256"
+    quantum_vulnerable: false
+    note: AES-256-GCM.
+    seen_from:
+      - vantage: source
+        locator: app.js
+        repo_file: src/app.js
+        line: 20
+        contains: aes-256-gcm
+  - id: js-sha-256
+    kind: algorithm-use
+    algorithm: SHA-2
+    parameter: "256"
+    quantum_vulnerable: false
+    note: Digest for OAEP and for the ECDSA signature.
+    seen_from:
+      - vantage: source
+        locator: app.js
+        repo_file: src/app.js
+        line: 14
+        contains: 'crypto.sign("sha256"'

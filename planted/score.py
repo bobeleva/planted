@@ -9,7 +9,11 @@ vantage points it was given. Each of those assets is:
   found   the tool reported the family but not the parameter (RSA)
   missed  the tool reported nothing of that family
 
-"extra" counts findings that match nothing planted in the case. It is not an
+A finding that says where it was seen is credited only to the asset planted at
+that place.
+
+"extra" counts findings of a family that is not planted in the case, and
+"elsewhere" counts findings at places where nothing is planted. Neither is an
 error count: base images carry cryptography of their own, and v0 of the truth
 does not list cipher suites or signature hashes.
 """
@@ -18,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -27,27 +32,61 @@ from .cases import CASES_DIR, SCHEMA_DIR, load_case
 from .normalize import normalize
 
 
+def _same_place(reported: str, planted: str) -> bool:
+    """Is the path a tool reported the path of a planted asset?
+
+    Tools report paths under their own mount point (`/scan/etc/tls/server.key`),
+    relative paths, and paths with a line number (`app.py:11`).
+    """
+    reported = re.sub(r":\d+$", "", reported.strip()).lstrip("./")
+    planted = planted.strip().lstrip("/")
+    return reported == planted or reported.endswith("/" + planted)
+
+
 def score(case: dict, findings_doc: dict) -> dict:
+    """Compare what a tool reported with what is planted in the case.
+
+    A finding that says where it was seen is credited only to the asset planted
+    there. A finding with no place is credited to any planted asset of its
+    family, as long as no placed finding speaks for that asset.
+    """
     vantages = set(findings_doc["vantages"])
-    reported: list[tuple[str | None, str | None]] = [
-        normalize(f["algorithm"], f.get("parameter")) for f in findings_doc["findings"]
-    ]
-    unrecognised = sum(1 for family, _ in reported if family is None)
-    recognised = [(family, parameter) for family, parameter in reported if family is not None]
+    reported = []
+    for finding in findings_doc["findings"]:
+        family, parameter = normalize(finding["algorithm"], finding.get("parameter"))
+        reported.append((family, parameter, finding.get("locator")))
+    unrecognised = sum(1 for family, _, _ in reported if family is None)
+    recognised = [r for r in reported if r[0] is not None]
+    unplaced = [(family, parameter) for family, parameter, locator in recognised if not locator]
 
     in_view = [a for a in case["assets"] if any(s["vantage"] in vantages for s in a["seen_from"])]
+    planted_places = [
+        s["locator"] for a in in_view for s in a["seen_from"] if s["vantage"] in vantages and s.get("locator")
+    ]
     exact, found, missed = [], [], []
     for asset in in_view:
+        places = [s["locator"] for s in asset["seen_from"] if s["vantage"] in vantages and s.get("locator")]
+        here = [
+            (family, parameter)
+            for family, parameter, locator in recognised
+            if locator and any(_same_place(locator, place) for place in places)
+        ]
+        candidates = here or unplaced
         key = (asset["algorithm"], asset.get("parameter"))
-        if key in recognised:
+        if key in candidates:
             exact.append(asset["id"])
-        elif any(family == asset["algorithm"] for family, _ in recognised):
+        elif any(family == asset["algorithm"] for family, _ in candidates):
             found.append(asset["id"])
         else:
             missed.append(asset["id"])
 
     planted_families = {a["algorithm"] for a in case["assets"]}
-    extra = sum(1 for family, _ in recognised if family not in planted_families)
+    extra = sum(1 for family, _, _ in recognised if family not in planted_families)
+    elsewhere = sum(
+        1
+        for _, _, locator in recognised
+        if locator and not any(_same_place(locator, place) for place in planted_places)
+    )
 
     return {
         "tool": findings_doc["tool"],
@@ -62,6 +101,7 @@ def score(case: dict, findings_doc: dict) -> dict:
             a["id"] for a in in_view if a["id"] in missed and a["quantum_vulnerable"]
         ],
         "extra": extra,
+        "elsewhere": elsewhere,
         "unrecognised": unrecognised,
     }
 

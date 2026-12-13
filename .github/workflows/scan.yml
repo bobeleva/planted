@@ -1,0 +1,39 @@
+name: scan
+
+# Runs each tool's own container image against the cases and scores the output.
+# The scores are in the job summary; the tool outputs and findings are artifacts.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scan/**"
+      - "cases/**"
+      - "planted/**"
+      - ".github/workflows/scan.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [cbomkit-theia, cdxgen]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - name: Run ${{ matrix.tool }} on every case it can take
+        run: python -m scan.run --tool "${{ matrix.tool }}" --out out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scan-${{ matrix.tool }}
+          path: out/

@@ -8,7 +8,7 @@ found. It cannot report what it did not see. Planted is a set of small systems
 in which the cryptography is known in advance, so a tool's findings can be
 compared with the truth instead of with another tool.
 
-Status: v0. Five cases, one adapter, no published results yet.
+Status: v0. Six cases, one adapter, no published results yet.
 
 ## What a case is
 
@@ -43,6 +43,7 @@ was given.
 | `keys-on-disk` | EC P-256 keys in PKCS#8 and SEC1, Ed25519, RSA-4096, a P-256 certificate | filesystem |
 | `keystore-java` | PKCS#12 keystore with an RSA-3072 and a P-384 key | filesystem |
 | `code-python` | Python calls for RSA-2048, ECDSA P-256, AES-256-GCM, SHA-256 | source |
+| `code-node` | Node.js `node:crypto` calls for RSA-2048, ECDSA P-256, AES-256-GCM, SHA-256 | source |
 
 ## Run it
 
@@ -81,16 +82,32 @@ Each asset in view comes out as one of three:
 - **found**: the family without the parameter (an EC key with no curve);
 - **missed**: nothing of that family.
 
-`extra` counts findings that match nothing planted in the case. It is not an
+A finding that says where it was seen is credited only to the asset planted
+at that place. The CA bundle of a base image holds RSA and EC certificates of
+its own; they do not count for the planted keys.
+
+`extra` counts findings of a family that is not planted in the case, and
+`elsewhere` counts findings at places where nothing is planted. Neither is an
 error count: base images carry cryptography of their own.
+
+## Run a tool's image against the cases
+
+```sh
+python -m scan.run --tool cbomkit-theia --out out
+```
+
+`scan/run.py` builds each case, gives the tool what `case.yaml` lists as a
+target (a source directory, or the file system of the built image exported to
+a directory), runs the tool's own image by digest and scores the output. The
+`scan` workflow does this in CI for the tools listed in `scan/run.py`.
 
 ## What v0 does not do
 
 - The truth lists public-key algorithms with their parameters, AES and the SHA
   families. It does not yet list cipher suites, signature hashes, protocol
   versions or the algorithms that protect a keystore.
-- Matching is by algorithm family and parameter, not by location. Two RSA keys
-  of the same size count as found by one finding.
+- A finding with no location is matched by algorithm family and parameter
+  alone, so one such finding counts for every planted key of that kind.
 - The CycloneDX adapter is written against the specification and a hand-made
   sample. Real tool outputs are wanted as fixtures.
 
