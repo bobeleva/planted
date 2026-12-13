@@ -16,10 +16,12 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -126,6 +128,29 @@ def export_rootfs(case_dir: Path, into: Path) -> None:
         sh(["docker", "rm", container])
     # The scanner's container runs as another user; private keys are 0600 in the image.
     subprocess.run(["chmod", "-R", "u+rwX,go+rX", str(into)], check=True)
+    relink_absolute_symlinks(into)
+
+
+def relink_absolute_symlinks(root: Path) -> int:
+    """Make absolute symlinks point inside the unpacked tree, as they did inside the image.
+
+    `/etc/ssl/certs/x.pem -> /usr/share/ca-certificates/x.crt` is valid in the image and
+    dangling once the tree is mounted somewhere else.
+    """
+    changed = 0
+    for directory, dirnames, filenames in os.walk(root):
+        for name in dirnames + filenames:
+            path = Path(directory) / name
+            if not path.is_symlink():
+                continue
+            link = os.readlink(path)
+            if not link.startswith("/"):
+                continue
+            inside = root / link.lstrip("/")
+            path.unlink()
+            path.symlink_to(os.path.relpath(inside, start=path.parent))
+            changed += 1
+    return changed
 
 
 def run_case(tool: Tool, image: str, image_version: str, case_dir: Path, out: Path) -> dict:
@@ -178,14 +203,34 @@ def run_case(tool: Tool, image: str, image_version: str, case_dir: Path, out: Pa
         (dest / f"{case_dir.name}.cbom.json").write_text(json.dumps(cbom, indent=1), encoding="utf-8")
         (dest / f"{case_dir.name}.json").write_text(json.dumps(findings, indent=2) + "\n", encoding="utf-8")
         result = score(manifest, findings)
+        print(describe(cbom, findings["findings"]), file=sys.stderr, flush=True)
         (dest / f"{case_dir.name}.score.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
         row.update(status="scored", version=version, given=given, **{
-            k: result[k] for k in ("in_view", "exact", "found", "missed", "missed_quantum_vulnerable", "extra")
+            k: result[k]
+            for k in ("in_view", "exact", "found", "missed", "missed_quantum_vulnerable", "extra", "elsewhere",
+                      "unrecognised")
         })
         return row
     finally:
         subprocess.run(["chmod", "-R", "u+rwX", str(work)], check=False)
         shutil.rmtree(work, ignore_errors=True)
+
+
+def describe(cbom: dict, findings: list[dict], limit: int = 40) -> str:
+    """What the tool's output held, for the log: asset types and the distinct findings."""
+    types = Counter(
+        (c.get("cryptoProperties") or {}).get("assetType", "?")
+        for c in cbom.get("components", [])
+        if c.get("type") == "cryptographic-asset"
+    )
+    distinct = Counter(
+        (f["algorithm"], f.get("parameter", ""), re.sub(r"^.*/(?=[^/]+/[^/]+$)", ".../", f.get("locator", "")))
+        for f in findings
+    )
+    lines = [f"  crypto components by type: {dict(types)}; findings: {len(findings)}, distinct: {len(distinct)}"]
+    for (algorithm, parameter, locator), count in distinct.most_common(limit):
+        lines.append(f"  {count:4d} x {algorithm!r} {parameter!r} at {locator or '(no place)'}")
+    return "\n".join(lines)
 
 
 def summary(rows: list[dict], image: str) -> str:
