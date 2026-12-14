@@ -5,11 +5,11 @@
 # old path ghcr.io/cyclonedx/cdxgen:master still serves: ENOENT, no BOM.
 # This runs the same directory through a current release, three ways.
 #
-#   IMAGE=ghcr.io/cdxgen/cdxgen:v13.9.0 sh repro/cdxgen/dangling-symlink.sh
+#   IMAGE=ghcr.io/cdxgen/cdxgen:13.9.0 sh repro/cdxgen/dangling-symlink.sh
 #
 # Needs docker, openssl and jq.
 set -u
-IMAGE="${IMAGE:-ghcr.io/cdxgen/cdxgen:v13.9.0}"
+IMAGE="${IMAGE:-ghcr.io/cdxgen/cdxgen:13.9.0}"
 
 work="$(mktemp -d)"
 mkdir -p "$work/app/keys" "$work/out"

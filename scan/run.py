@@ -86,7 +86,7 @@ TOOLS: dict[str, Tool] = {
         name="cdxgen",
         # The project moved from CycloneDX/cdxgen to cdxgen/cdxgen. The old image
         # path still answers, with a 13.0.0 build; releases are published here.
-        image="ghcr.io/cdxgen/cdxgen:v13.9.0",
+        image="ghcr.io/cdxgen/cdxgen:13.9.0",
         takes=frozenset({"filesystem", "source"}),
         documented_at="https://github.com/cdxgen/cdxgen/blob/master/docs/PQC_MIGRATION.md",
     ),
