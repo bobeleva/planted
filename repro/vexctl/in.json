@@ -1,0 +1,7 @@
+{"@context":"https://openvex.dev/ns/v0.2.0","@id":"https://example.com/vex/1","author":"Example",
+ "timestamp":"2024-01-01T00:00:00Z","last_updated":"2024-06-01T00:00:00Z","version":2,
+ "statements":[
+  {"vulnerability":{"name":"CVE-2024-0001"},"products":[{"@id":"pkg:generic/app@1.0"}],
+   "status":"not_affected","justification":"component_not_present"},
+  {"timestamp":"2024-03-01T00:00:00Z","vulnerability":{"name":"CVE-2024-0001"},
+   "products":[{"@id":"pkg:generic/app@1.0"}],"status":"affected","action_statement":"Upgrade to 1.1"}]}

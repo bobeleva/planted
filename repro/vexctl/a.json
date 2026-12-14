@@ -1,0 +1,4 @@
+{"@context":"https://openvex.dev/ns/v0.2.0","@id":"https://example.com/vex/a","author":"Example",
+ "timestamp":"2024-01-01T00:00:00Z","version":1,
+ "statements":[{"@id":"https://example.com/vex/a#s1","vulnerability":{"name":"CVE-2024-0001"},
+  "products":[{"@id":"pkg:generic/app@1.0"}],"status":"fixed"}]}

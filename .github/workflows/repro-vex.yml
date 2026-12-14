@@ -1,0 +1,54 @@
+name: repro-vex
+# Reproducers for openvex/vexctl and openvex/go-vex. Read-only towards upstream.
+on:
+  push:
+    branches: [repro/vexctl]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  vexctl:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+      - name: Build vexctl main (fb21c78) and release v0.4.4
+        run: |
+          go version
+          git clone -q https://github.com/openvex/vexctl /tmp/vexctl
+          cd /tmp/vexctl && git checkout -q fb21c78 && git log -1 --format='vexctl main %H %ad' --date=short
+          go build -o /tmp/vexctl-main .
+          git checkout -q v0.4.4 && go build -o /tmp/vexctl-rel .
+          /tmp/vexctl-main version 2>&1 | tail -5 || true
+      - name: Helper that asks go-vex for the effective statement (go-vex 27975a5)
+        run: |
+          mkdir /tmp/eff && cp repro/vexctl/main.go /tmp/eff/ && cd /tmp/eff
+          go mod init repro && go get github.com/openvex/go-vex@27975a5 && go mod tidy
+          go build -o /tmp/eff/eff .
+      - name: "1. vexctl add: timestamps and effective status before and after"
+        run: |
+          cd repro/vexctl
+          echo "before:"; jq -c '.statements[] | {status, timestamp}' in.json
+          /tmp/eff/eff in.json
+          for b in main rel; do
+            echo "--- vexctl-$b add"
+            SOURCE_DATE_EPOCH=1719792000 /tmp/vexctl-$b add in.json pkg:generic/app@1.0 CVE-2024-0002 fixed > /tmp/out-$b.json || { echo "add exit $?"; continue; }
+            jq -c '{timestamp, last_updated}' /tmp/out-$b.json
+            jq -c '.statements[] | {vuln: .vulnerability.name, status, timestamp}' /tmp/out-$b.json
+            /tmp/eff/eff /tmp/out-$b.json
+          done
+      - name: "2. vexctl merge then validate"
+        if: always()
+        run: |
+          cd repro/vexctl
+          /tmp/vexctl-main merge a.json a.json > /tmp/m.json; echo "merge exit $?"
+          jq -c '{id: ."@id", n: (.statements | length)}' /tmp/m.json
+          /tmp/vexctl-main validate /tmp/m.json; echo "validate exit $?"
+          /tmp/vexctl-main validate a.json; echo "validate input exit $?"
+      - name: "3. go-vex round trip with fractional seconds"
+        if: always()
+        run: |
+          cd repro/vexctl
+          /tmp/eff/eff t.json roundtrip
