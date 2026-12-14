@@ -61,7 +61,7 @@ def test_raw_output_is_shown_for_each_planted_place_in_view():
         {"name": "other", "type": "library"},
     ]}
     text = raw_at_planted(cbom, manifest, ["filesystem"])
-    assert "-- key at /srv/keys/a.pem: 1 component(s) name 'a.pem'" in text
+    assert "-- /srv/keys/a.pem (key): 1 component(s) name 'a.pem'" in text
     assert '"assetType": "certificate"' in text
     assert "port" not in text
 

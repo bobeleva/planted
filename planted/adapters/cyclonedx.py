@@ -5,13 +5,18 @@
         --case keys-on-disk --vantage filesystem > findings.json
 
 Reads components of type "cryptographic-asset" (CycloneDX 1.6 and later).
-An algorithm component gives its name, parameterSetIdentifier and curve. Key
-material and certificates are followed through their references to the
-algorithm they belong to.
+An algorithm component gives its name, parameterSetIdentifier and curve
+(`ellipticCurve` in 1.7, `curve` in 1.6). Key material and certificates are
+followed through their references to the algorithm they belong to.
 
-Status: written against the specification and a hand-made sample. It has not
-yet been run on the real output of any tool. Real outputs are wanted as test
-fixtures.
+An algorithm component that names no place and is referred to by a key or a
+certificate is not a finding of its own: it is counted through the component
+that refers to it, at that component's place. Otherwise "RSA", listed once
+because the CA bundle holds RSA certificates, would count for every RSA key
+planted anywhere in the image.
+
+Status: run on the output of cbomkit-theia 1.3.0 and cdxgen 13.9.0. Real
+outputs are wanted as test fixtures.
 """
 
 from __future__ import annotations
@@ -45,7 +50,7 @@ def _locators(component: dict) -> list[str]:
 
 def _algorithm_finding(component: dict) -> dict:
     properties = (component.get("cryptoProperties") or {}).get("algorithmProperties") or {}
-    parts = [properties.get("parameterSetIdentifier"), properties.get("curve")]
+    parts = [properties.get("parameterSetIdentifier"), properties.get("ellipticCurve") or properties.get("curve")]
     parameter = " ".join(str(p) for p in parts if p)
     finding = {"algorithm": component.get("name", "")}
     if parameter:
@@ -53,9 +58,22 @@ def _algorithm_finding(component: dict) -> dict:
     return finding
 
 
+def _references(node: object, key: str = "") -> Iterator[str]:
+    """Every bom-ref that a cryptoProperties block points at (algorithmRef, subjectPublicKeyRef, ...)."""
+    if isinstance(node, dict):
+        for name, value in node.items():
+            yield from _references(value, name)
+    elif isinstance(node, list):
+        for value in node:
+            yield from _references(value, key)
+    elif isinstance(node, str) and (key.endswith("Ref") or key.endswith("Refs")):
+        yield node
+
+
 def cbom_to_findings(cbom: dict) -> list[dict]:
     components = list(_walk(cbom.get("components", [])))
     by_ref = {c["bom-ref"]: c for c in components if "bom-ref" in c}
+    referred_to = {ref for c in components for ref in _references(c.get("cryptoProperties") or {})}
     findings: list[dict] = []
 
     for component in components:
@@ -86,6 +104,8 @@ def cbom_to_findings(cbom: dict) -> list[dict]:
         if finding and finding["algorithm"]:
             # One finding per place: where a key was seen decides which planted key it is.
             locators = _locators(component)
+            if not locators and asset_type == "algorithm" and component.get("bom-ref") in referred_to:
+                continue
             if not locators:
                 findings.append(finding)
             for locator in locators:

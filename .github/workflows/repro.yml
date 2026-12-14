@@ -23,8 +23,11 @@ jobs:
       - name: Run every reproduction
         run: |
           set -u
-          for script in repro/*/*.sh; do
-            echo "::group::$script"
-            sh "$script" || echo "script exit: $?"
-            echo "::endgroup::"
+          # the latest release, and the build of the main branch
+          for image in ghcr.io/cdxgen/cdxgen:13.9.0 ghcr.io/cdxgen/cdxgen:master; do
+            for script in repro/cdxgen/*.sh; do
+              echo "::group::$script on $image"
+              IMAGE="$image" sh "$script" || echo "script exit: $?"
+              echo "::endgroup::"
+            done
           done

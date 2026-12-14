@@ -253,16 +253,18 @@ def raw_at_planted(cbom: dict, manifest: dict, given: list[str], per_asset: int 
     tool listed without an algorithm can be told from a file it never read.
     """
     components = [json.dumps(c, sort_keys=True) for c in cbom.get("components", [])]
-    lines = ["  raw output at the planted places:"]
+    places: dict[str, list[str]] = {}
     for asset in manifest["assets"]:
         for seen in asset["seen_from"]:
-            if seen["vantage"] not in given:
-                continue
-            name = seen["locator"].rsplit("/", 1)[-1]
-            hits = [c for c in components if name in c]
-            lines.append(f"  -- {asset['id']} at {seen['locator']}: {len(hits)} component(s) name {name!r}")
-            for hit in hits[:per_asset]:
-                lines.append("     " + (hit if len(hit) <= width else hit[:width] + " ...[cut]"))
+            if seen["vantage"] in given:
+                places.setdefault(seen["locator"], []).append(asset["id"])
+    lines = ["  raw output at the planted places:"]
+    for locator, assets in places.items():
+        name = locator.rsplit("/", 1)[-1]
+        hits = [c for c in components if name in c]
+        lines.append(f"  -- {locator} ({', '.join(assets)}): {len(hits)} component(s) name {name!r}")
+        for hit in hits[:max(per_asset, len(assets))]:
+            lines.append("     " + (hit if len(hit) <= width else hit[:width] + " ...[cut]"))
     return "\n".join(lines)
 
 

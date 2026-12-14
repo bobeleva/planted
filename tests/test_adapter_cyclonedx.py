@@ -51,3 +51,33 @@ def test_a_component_seen_in_several_places_gives_one_finding_per_place():
         {"algorithm": "RSA-4096", "locator": "/scan/a.pem"},
         {"algorithm": "RSA-4096", "locator": "/scan/b.pem"},
     ]
+
+
+def test_curve_is_read_from_the_1_7_field():
+    from planted.adapters.cyclonedx import cbom_to_findings
+
+    cbom = {"components": [{
+        "type": "cryptographic-asset", "name": "ecPublicKey", "bom-ref": "a",
+        "cryptoProperties": {"assetType": "algorithm", "algorithmProperties": {"ellipticCurve": "x962/prime256v1"}},
+        "evidence": {"occurrences": [{"location": "app.js", "line": 13}]},
+    }]}
+    assert cbom_to_findings(cbom) == [{"algorithm": "ecPublicKey", "parameter": "x962/prime256v1", "locator": "app.js:13"}]
+
+
+def test_an_algorithm_with_no_place_that_a_key_refers_to_is_not_a_finding_of_its_own():
+    from planted.adapters.cyclonedx import cbom_to_findings
+
+    cbom = {"components": [
+        {"type": "cryptographic-asset", "name": "RSA", "bom-ref": "alg",
+         "cryptoProperties": {"assetType": "algorithm"}},
+        {"type": "cryptographic-asset", "name": "ca.crt key", "bom-ref": "key",
+         "cryptoProperties": {"assetType": "related-crypto-material",
+                              "relatedCryptoMaterialProperties": {"algorithmRef": "alg", "size": 4096}},
+         "evidence": {"occurrences": [{"location": "/etc/ssl/certs/ca.crt"}]}},
+        {"type": "cryptographic-asset", "name": "sha-256", "bom-ref": "free",
+         "cryptoProperties": {"assetType": "algorithm"}},
+    ]}
+    assert cbom_to_findings(cbom) == [
+        {"algorithm": "RSA", "parameter": "4096", "locator": "/etc/ssl/certs/ca.crt"},
+        {"algorithm": "sha-256"},
+    ]
