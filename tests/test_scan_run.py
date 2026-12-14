@@ -47,3 +47,29 @@ def test_describe_counts_distinct_findings():
     text = describe(cbom, [{"algorithm": "RSA", "locator": "/scan/a/b/c.pem"}, {"algorithm": "RSA", "locator": "/scan/a/b/c.pem"}])
     assert "'algorithm': 1" in text
     assert "2 x 'RSA' '' at .../b/c.pem" in text
+
+
+def test_raw_output_is_shown_for_each_planted_place_in_view():
+    from scan.run import raw_at_planted
+
+    manifest = {"assets": [
+        {"id": "key", "seen_from": [{"vantage": "filesystem", "locator": "/srv/keys/a.pem"}]},
+        {"id": "port", "seen_from": [{"vantage": "network", "locator": "tcp/8443"}]},
+    ]}
+    cbom = {"components": [
+        {"name": "a.pem", "type": "cryptographic-asset", "cryptoProperties": {"assetType": "certificate"}},
+        {"name": "other", "type": "library"},
+    ]}
+    text = raw_at_planted(cbom, manifest, ["filesystem"])
+    assert "-- key at /srv/keys/a.pem: 1 component(s) name 'a.pem'" in text
+    assert '"assetType": "certificate"' in text
+    assert "port" not in text
+
+
+def test_cdxgen_is_run_with_its_documented_cbom_command(tmp_path):
+    tool = TOOLS["cdxgen"]
+    source, _ = tool.command("image@sha256:0", tmp_path, tmp_path, ["source"])
+    rootfs, _ = tool.command("image@sha256:0", tmp_path, tmp_path, ["filesystem"])
+    assert source[source.index("image@sha256:0") + 1:] == ["-o", "/out/bom.json", "/app"]
+    assert rootfs[rootfs.index("image@sha256:0") + 1:] == ["-t", "rootfs", "-o", "/out/bom.json", "/app"]
+    assert source[source.index("--entrypoint") + 1] == "cbom"

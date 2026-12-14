@@ -98,8 +98,14 @@ python -m scan.run --tool cbomkit-theia --out out
 
 `scan/run.py` builds each case, gives the tool what `case.yaml` lists as a
 target (a source directory, or the file system of the built image exported to
-a directory), runs the tool's own image by digest and scores the output. The
-`scan` workflow does this in CI for the tools listed in `scan/run.py`.
+a directory), runs the tool's own image by digest and scores the output. Each
+tool is run with the command its own documentation gives for a cryptography
+inventory. The log shows, for every planted place, the entry the tool wrote
+there. The `scan` workflow does this in CI for the tools listed in
+`scan/run.py`.
+
+`repro/` holds minimal reproductions of single behaviours, one script each,
+that need only docker. The `repro` workflow runs them.
 
 ## What v0 does not do
 

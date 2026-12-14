@@ -39,13 +39,16 @@ class Tool:
     #: where the documented command comes from
     documented_at: str
 
-    def command(self, image: str, target: Path, out_dir: Path) -> tuple[list[str], Path | None]:
-        """The docker command, and the file the tool writes (None: it writes to stdout)."""
+    def command(self, image: str, target: Path, out_dir: Path, given: list[str]) -> tuple[list[str], Path | None]:
+        """The docker command, and the file the tool writes (None: it writes to stdout).
+
+        `given` is what the target is: ["source"], or the vantages served by an exported image.
+        """
         raise NotImplementedError
 
 
 class CbomkitTheia(Tool):
-    def command(self, image: str, target: Path, out_dir: Path) -> tuple[list[str], Path | None]:
+    def command(self, image: str, target: Path, out_dir: Path, given: list[str]) -> tuple[list[str], Path | None]:
         return (
             ["docker", "run", "--rm", "--network", "none",
              "--mount", f"type=bind,source={target},target=/scan,readonly",
@@ -55,11 +58,18 @@ class CbomkitTheia(Tool):
 
 
 class Cdxgen(Tool):
-    def command(self, image: str, target: Path, out_dir: Path) -> tuple[list[str], Path | None]:
+    """cdxgen's `cbom` command, as docs/PQC_MIGRATION.md gives it:
+
+        cbom -o cbom.json .               # source tree: code, config, keys
+        cbom -t rootfs -o rootfs.json .   # unpacked rootfs / image contents
+    """
+
+    def command(self, image: str, target: Path, out_dir: Path, given: list[str]) -> tuple[list[str], Path | None]:
+        kind = [] if given == ["source"] else ["-t", "rootfs"]
         return (
-            ["docker", "run", "--rm",
+            ["docker", "run", "--rm", "--entrypoint", "cbom",
              "-v", f"{target}:/app:rw", "-v", f"{out_dir}:/out:rw",
-             image, "-r", "/app", "-o", "/out/bom.json", "--include-crypto"],
+             image, *kind, "-o", "/out/bom.json", "/app"],
             out_dir / "bom.json",
         )
 
@@ -74,9 +84,11 @@ TOOLS: dict[str, Tool] = {
     ),
     "cdxgen": Cdxgen(
         name="cdxgen",
-        image="ghcr.io/cyclonedx/cdxgen:master",
+        # The project moved from CycloneDX/cdxgen to cdxgen/cdxgen. The old image
+        # path still answers, with a 13.0.0 build; releases are published here.
+        image="ghcr.io/cdxgen/cdxgen:v13.9.0",
         takes=frozenset({"filesystem", "source"}),
-        documented_at="https://github.com/CycloneDX/cdxgen#readme",
+        documented_at="https://github.com/cdxgen/cdxgen/blob/master/docs/PQC_MIGRATION.md",
     ),
 }
 
@@ -177,7 +189,7 @@ def run_case(tool: Tool, image: str, image_version: str, case_dir: Path, out: Pa
             given = sorted(v for v in given if v in IN_IMAGE)
         target.chmod(0o777)
 
-        command, written = tool.command(image, target, tool_out)
+        command, written = tool.command(image, target, tool_out, given)
         shown = " ".join(command).replace(str(target), "<target>").replace(str(tool_out), "<out>")
         row["command"] = shown
         proc = subprocess.run(command, text=True, capture_output=True, timeout=1500)
@@ -204,6 +216,7 @@ def run_case(tool: Tool, image: str, image_version: str, case_dir: Path, out: Pa
         (dest / f"{case_dir.name}.json").write_text(json.dumps(findings, indent=2) + "\n", encoding="utf-8")
         result = score(manifest, findings)
         print(describe(cbom, findings["findings"]), file=sys.stderr, flush=True)
+        print(raw_at_planted(cbom, manifest, given), file=sys.stderr, flush=True)
         (dest / f"{case_dir.name}.score.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
         row.update(status="scored", version=version, given=given, **{
             k: result[k]
@@ -230,6 +243,26 @@ def describe(cbom: dict, findings: list[dict], limit: int = 40) -> str:
     lines = [f"  crypto components by type: {dict(types)}; findings: {len(findings)}, distinct: {len(distinct)}"]
     for (algorithm, parameter, locator), count in distinct.most_common(limit):
         lines.append(f"  {count:4d} x {algorithm!r} {parameter!r} at {locator or '(no place)'}")
+    return "\n".join(lines)
+
+
+def raw_at_planted(cbom: dict, manifest: dict, given: list[str], per_asset: int = 3, width: int = 1200) -> str:
+    """What the tool's output says at each planted place, as the tool wrote it.
+
+    A score says found or missed. This shows the entry itself, so that a file the
+    tool listed without an algorithm can be told from a file it never read.
+    """
+    components = [json.dumps(c, sort_keys=True) for c in cbom.get("components", [])]
+    lines = ["  raw output at the planted places:"]
+    for asset in manifest["assets"]:
+        for seen in asset["seen_from"]:
+            if seen["vantage"] not in given:
+                continue
+            name = seen["locator"].rsplit("/", 1)[-1]
+            hits = [c for c in components if name in c]
+            lines.append(f"  -- {asset['id']} at {seen['locator']}: {len(hits)} component(s) name {name!r}")
+            for hit in hits[:per_asset]:
+                lines.append("     " + (hit if len(hit) <= width else hit[:width] + " ...[cut]"))
     return "\n".join(lines)
 
 

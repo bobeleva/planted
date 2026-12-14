@@ -1,0 +1,30 @@
+name: repro
+
+# Runs each minimal reproduction under repro/ against the tool's own image.
+# A reproduction prints what the tool did; it does not pass or fail on it.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "repro/**"
+      - ".github/workflows/repro.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  repro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run every reproduction
+        run: |
+          set -u
+          for script in repro/*/*.sh; do
+            echo "::group::$script"
+            sh "$script" || echo "script exit: $?"
+            echo "::endgroup::"
+          done
