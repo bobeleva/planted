@@ -18,8 +18,11 @@ Each directory under `cases/` is one small system:
   whether a quantum computer breaks it, and from where it can be seen.
 - `Dockerfile` and `build.sh` build the system. Keys are generated while the
   image builds. No key material is stored in this repository.
-- `verify.sh` runs inside the built image and checks that the truth in
-  `case.yaml` is true. A case whose truth cannot be checked is not a case.
+- `verify.sh` runs inside the built image. In the key, keystore and TLS cases
+  it checks that the truth in `case.yaml` is true. In the two code cases it
+  runs the program; their files and line numbers are checked by
+  `python -m planted.validate`. A case whose truth cannot be checked is not a
+  case.
 
 An asset is seen from one or more vantage points:
 
