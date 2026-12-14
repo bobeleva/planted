@@ -47,8 +47,10 @@ def score(case: dict, findings_doc: dict) -> dict:
     """Compare what a tool reported with what is planted in the case.
 
     A finding that says where it was seen is credited only to the asset planted
-    there. A finding with no place is credited to any planted asset of its
-    family, as long as no placed finding speaks for that asset.
+    there. A finding with no place is credited to a planted asset of its family
+    only when the tool gave no place for anything: a tool that says where it
+    saw 161 keys and lists "SHA256-RSA" with no place did not see an RSA key at
+    the planted path.
     """
     vantages = set(findings_doc["vantages"])
     reported = []
@@ -58,6 +60,8 @@ def score(case: dict, findings_doc: dict) -> dict:
     unrecognised = sum(1 for family, _, _ in reported if family is None)
     recognised = [r for r in reported if r[0] is not None]
     unplaced = [(family, parameter) for family, parameter, locator in recognised if not locator]
+    if any(locator for _, _, locator in recognised):
+        unplaced = []
 
     in_view = [a for a in case["assets"] if any(s["vantage"] in vantages for s in a["seen_from"])]
     planted_places = [

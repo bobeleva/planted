@@ -118,3 +118,13 @@ def test_a_finding_without_a_place_still_counts_for_its_family():
     result = score(case, located("keystore-java", ["filesystem"], ("RSA", "3072", None), ("EC", None, None)))
     assert result["exact"] == ["svc-rsa"]
     assert result["found"] == ["svc-ec"]
+
+
+def test_a_placeless_finding_does_not_count_when_the_tool_places_its_other_findings():
+    case = load_case("keys-on-disk")
+    doc = findings("keys-on-disk", ["filesystem"], ("SHA256-RSA", None), ("ECDSA", None))
+    doc["findings"].append({"algorithm": "RSA", "parameter": "4096", "locator": "/app/etc/ssl/certs/ca-certificates.crt"})
+    result = score(case, doc)
+    assert result["exact"] == [] and result["found"] == []
+    assert len(result["missed"]) == 5
+    assert result["elsewhere"] == 1

@@ -113,7 +113,8 @@ that need only docker. The `repro` workflow runs them.
   families. It does not yet list cipher suites, signature hashes, protocol
   versions or the algorithms that protect a keystore.
 - A finding with no location is matched by algorithm family and parameter
-  alone, so one such finding counts for every planted key of that kind.
+  alone, and only when the tool gave no location for any finding. One such
+  finding then counts for every planted key of that kind.
 - The CycloneDX adapter is written against the specification and a hand-made
   sample. Real tool outputs are wanted as fixtures.
 
