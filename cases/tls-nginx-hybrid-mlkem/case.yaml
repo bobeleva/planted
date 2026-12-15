@@ -1,0 +1,64 @@
+id: tls-nginx-hybrid-mlkem
+title: nginx with hybrid ML-KEM key exchange set in nginx.conf
+summary: >
+  An nginx server, TLS 1.3 only, whose key-exchange groups are one line of
+  nginx.conf: the hybrid X25519MLKEM768 first, classical X25519 as the
+  fallback. The certificate key is P-384. The same policy as
+  tls-hybrid-mlkem-config, written the way a production web server holds it:
+  a tool has to read the web server's own configuration, not OpenSSL's.
+targets:
+  - vantage: config
+    ref: /etc/nginx/nginx.conf
+  - vantage: filesystem
+    ref: image
+  - vantage: network
+    ref: tcp/8443
+    note: Start the container; nginx listens on 8443.
+assets:
+  - id: kex-hybrid
+    kind: protocol-setting
+    algorithm: X25519MLKEM768
+    quantum_vulnerable: false
+    seen_from:
+      - vantage: config
+        locator: /etc/nginx/nginx.conf
+        repo_file: files/nginx.conf
+        line: 13
+        contains: ssl_ecdh_curve X25519MLKEM768
+      - vantage: network
+        locator: tcp/8443
+  - id: kex-x25519-fallback
+    kind: protocol-setting
+    algorithm: X25519
+    quantum_vulnerable: true
+    note: Offered after the hybrid group; a client that lacks ML-KEM lands here.
+    seen_from:
+      - vantage: config
+        locator: /etc/nginx/nginx.conf
+        repo_file: files/nginx.conf
+        line: 13
+        contains: ":X25519;"
+      - vantage: network
+        locator: tcp/8443
+  - id: server-key
+    kind: key
+    algorithm: EC
+    parameter: P-384
+    quantum_vulnerable: true
+    seen_from:
+      - vantage: filesystem
+        locator: /etc/nginx/tls/server.key
+  - id: server-cert
+    kind: certificate
+    algorithm: EC
+    parameter: P-384
+    quantum_vulnerable: true
+    note: Self-signed, ecdsa-with-SHA384.
+    seen_from:
+      - vantage: filesystem
+        locator: /etc/nginx/tls/server.crt
+      - vantage: network
+        locator: tcp/8443
+notes: >
+  Needs nginx built against OpenSSL 3.5 or later, which is the first release
+  with ML-KEM.
