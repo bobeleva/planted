@@ -3,11 +3,16 @@
     python -m scan.run --tool cbomkit-theia --out out
     python -m scan.run --tool cdxgen --case keystore-java --out out
     python -m scan.run --tool cbomkit-theia --seeds 40 --out out-seeded
+    python -m scan.run --tool testssl --out out
 
 For each case the tool is given what `case.yaml` lists as a target and the tool
-can take: a source directory, or the file system of the built image, exported
-to a directory. The image is run by digest, and the exact command is written
-into the findings file, so a run can be repeated.
+can take: a source directory, the file system of the built image, exported to a
+directory, or the port the running case listens on. The image is run by digest,
+and the exact command is written into the findings file, so a run can be
+repeated.
+
+A tool that takes a port is run on a docker network of its own with the case:
+the network has no way out, so the tool reaches the case and nothing else.
 
 With --seeds, known keys and certificates are planted into the exported file
 system before the tool runs (planted/seed.py), and the share of them the tool
@@ -26,11 +31,16 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import zlib
 from collections import Counter
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Iterator
 
+from planted.adapters import sslyze as sslyze_output
+from planted.adapters import testssl as testssl_output
 from planted.adapters.cyclonedx import cbom_to_findings
 from planted.cases import CASES_DIR, case_dirs, load_case
 from planted.score import score
@@ -56,6 +66,71 @@ class Tool:
         `given` is what the target is: ["source"], or the vantages served by an exported image.
         """
         raise NotImplementedError
+
+    def findings(self, output: dict | list, place: str) -> list[dict]:
+        """What the tool's output says, in the findings format. `place` is the port, for a tool given one."""
+        return cbom_to_findings(output)
+
+    def version(self, output: dict | list) -> str | None:
+        """The version the tool wrote into its own output, if it did."""
+        return tool_version_from_cbom(output, self.product or self.name)
+
+
+class NetworkTool(Tool):
+    """A tool that is given a listening port and writes one JSON file."""
+
+    def scan(self, address: str) -> tuple[list[str], str]:
+        """The arguments to the tool's image for `host:port`, and the file it writes under /out."""
+        raise NotImplementedError
+
+    def command(self, image: str, target: str, out_dir: Path, given: list[str],
+                network: str = "") -> tuple[list[str], Path | None]:
+        arguments, written = self.scan(target)
+        return (
+            ["docker", "run", "--rm", "--network", network, "-v", f"{out_dir}:/out:rw", image, *arguments],
+            out_dir / written,
+        )
+
+
+class Testssl(NetworkTool):
+    """testssl.sh, a default run with the JSON written to a file.
+
+    Dockerfile.md gives `docker run --rm -it ghcr.io/testssl/testssl.sh:3.2 <options> <host>`
+    and a mounted directory for output files. A run with no check selected is
+    the default run, which includes forward secrecy (curves, KEMs) and server
+    defaults (the certificate). `--warnings batch` is the documented way to run
+    without a terminal.
+    """
+
+    def scan(self, address: str) -> tuple[list[str], str]:
+        return (
+            ["--quiet", "--color", "0", "--warnings", "batch", "--jsonfile-pretty", "/out/testssl.json", address],
+            "testssl.json",
+        )
+
+    def findings(self, output: dict | list, place: str) -> list[dict]:
+        return testssl_output.testssl_to_findings(output, place)
+
+    def version(self, output: dict | list) -> str | None:
+        return testssl_output.version(output)
+
+
+class Sslyze(NetworkTool):
+    """SSLyze, a default run with the JSON written to a file.
+
+    The README gives `docker run --rm -it nablac0d3/sslyze:<version> <host>`. A
+    run with no check selected runs them all; from 7.0.1 that includes
+    `supported_groups`.
+    """
+
+    def scan(self, address: str) -> tuple[list[str], str]:
+        return ["--json_out", "/out/sslyze.json", address], "sslyze.json"
+
+    def findings(self, output: dict | list, place: str) -> list[dict]:
+        return sslyze_output.sslyze_to_findings(output, place)
+
+    def version(self, output: dict | list) -> str | None:
+        return sslyze_output.version(output)
 
 
 class CbomkitTheia(Tool):
@@ -121,7 +196,22 @@ TOOLS: dict[str, Tool] = {
         note="`cbom` without `-t rootfs` on the exported file system. The documentation gives this command "
              "for a source tree and `cbom -t rootfs` for an unpacked image; the row `cdxgen` is that one.",
     ),
+    "testssl": Testssl(
+        name="testssl",
+        image="ghcr.io/testssl/testssl.sh:3.2",
+        takes=frozenset({"network"}),
+        documented_at="https://github.com/testssl/testssl.sh/blob/3.2/Dockerfile.md",
+    ),
+    "sslyze": Sslyze(
+        name="sslyze",
+        image="nablac0d3/sslyze:7.0.1",
+        takes=frozenset({"network"}),
+        documented_at="https://github.com/nabla-c0d3/sslyze#readme",
+    ),
 }
+
+#: the name the running case answers to on the network it shares with the tool
+CASE_HOST = "planted.test"
 
 #: vantage points that are served by the exported file system of the built image
 IN_IMAGE = {"filesystem", "config"}
@@ -152,6 +242,44 @@ def tool_version_from_cbom(cbom: dict, tool: str) -> str | None:
         if tool.replace("-", "") in str(entry.get("name", "")).replace("-", "").lower() and entry.get("version"):
             return str(entry["version"])
     return None
+
+
+def port_of(ref: str) -> int:
+    """`tcp/8443`, as a case writes a port, to 8443."""
+    match = re.fullmatch(r"tcp/(\d+)", ref.strip())
+    if not match:
+        raise RuntimeError(f"not a port a tool can be given: {ref!r}")
+    return int(match.group(1))
+
+
+@contextmanager
+def served(case_dir: Path, port: int, tries: int = 30) -> Iterator[str]:
+    """Run the case on a docker network with no way out; give the name of that network.
+
+    The case answers to CASE_HOST there. The port is waited for from inside the
+    case's own container, so nothing but the tool has spoken to the server when
+    the tool starts.
+    """
+    tag = f"planted/{case_dir.name}"
+    sh(["docker", "build", "--quiet", "-t", tag, str(case_dir)])
+    name = f"planted-{case_dir.name}-{os.getpid()}"
+    sh(["docker", "network", "create", "--internal", name])
+    try:
+        sh(["docker", "run", "--detach", "--name", name, "--network", name, "--network-alias", CASE_HOST, tag])
+        for _ in range(tries):
+            probe = subprocess.run(
+                ["docker", "exec", name, "nc", "-z", "127.0.0.1", str(port)], capture_output=True,
+            )
+            if probe.returncode == 0:
+                break
+            time.sleep(1)
+        else:
+            logs = subprocess.run(["docker", "logs", "--tail", "20", name], text=True, capture_output=True)
+            raise RuntimeError(f"the case does not listen on {port}: {(logs.stdout + logs.stderr)[-300:]}")
+        yield name
+    finally:
+        subprocess.run(["docker", "rm", "--force", name], capture_output=True)
+        subprocess.run(["docker", "network", "rm", name], capture_output=True)
 
 
 def export_rootfs(case_dir: Path, into: Path) -> None:
@@ -212,6 +340,16 @@ def run_case(tool: Tool, image: str, image_version: str, case_dir: Path, out: Pa
         tool_out = work / "out"
         tool_out.mkdir()
         tool_out.chmod(0o777)
+        if isinstance(tool, NetworkTool):
+            given = ["network"]
+            place = targets["network"]["ref"]
+            port = port_of(place)
+            with served(case_dir, port) as network:
+                command, written = tool.command(image, f"{CASE_HOST}:{port}", tool_out, given, network=network)
+                shown = " ".join(command).replace(str(tool_out), "<out>").replace(network, "<network>")
+                row["command"] = shown
+                proc = subprocess.run(command, text=True, capture_output=True, timeout=1500)
+            return record(tool, image_version, case_dir, manifest, given, proc, written, shown, out, row, place=place)
         if "source" in given:
             shutil.copytree(case_dir / targets["source"]["ref"], target)
             given = ["source"]
@@ -232,49 +370,68 @@ def run_case(tool: Tool, image: str, image_version: str, case_dir: Path, out: Pa
         shown = " ".join(command).replace(str(target), "<target>").replace(str(tool_out), "<out>")
         row["command"] = shown
         proc = subprocess.run(command, text=True, capture_output=True, timeout=1500)
-        raw = written.read_text(encoding="utf-8") if written and written.is_file() else proc.stdout
-        try:
-            cbom = json.loads(raw)
-        except (json.JSONDecodeError, TypeError):
-            row["status"] = f"no CBOM (exit {proc.returncode})"
-            row["stderr_tail"] = proc.stderr[-2000:]
-            return row
-
-        version = tool_version_from_cbom(cbom, tool.product or tool.name) or image_version
-        findings = {
-            "tool": tool.name,
-            "version": version,
-            "case": case_dir.name,
-            "vantages": given,
-            "findings": cbom_to_findings(cbom),
-            "command": shown,
-        }
-        dest = out / tool.name
-        dest.mkdir(parents=True, exist_ok=True)
-        (dest / f"{case_dir.name}.cbom.json").write_text(json.dumps(cbom, indent=1), encoding="utf-8")
-        (dest / f"{case_dir.name}.json").write_text(json.dumps(findings, indent=2) + "\n", encoding="utf-8")
-        result = score(manifest, findings)
-        print(describe(cbom, findings["findings"]), file=sys.stderr, flush=True)
-        print(raw_at_planted(cbom, manifest, given), file=sys.stderr, flush=True)
-        (dest / f"{case_dir.name}.score.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-        if seeded:
-            seed_result = recall(seeded, findings)
-            (dest / f"{case_dir.name}.seeds.json").write_text(json.dumps(seeded, indent=2) + "\n", encoding="utf-8")
-            (dest / f"{case_dir.name}.seed-recall.json").write_text(
-                json.dumps(seed_result, indent=2) + "\n", encoding="utf-8")
-            row["seeds"] = {
-                key: seed_result[key] for key in ("overall", "by_stratum", "by_form", "by_directory")
-            }
-            print(seed_lines(seed_result), file=sys.stderr, flush=True)
-        row.update(status="scored", version=version, given=given, **{
-            k: result[k]
-            for k in ("in_view", "exact", "found", "noticed", "missed", "missed_quantum_vulnerable", "extra",
-                      "elsewhere", "unrecognised")
-        })
-        return row
+        return record(tool, image_version, case_dir, manifest, given, proc, written, shown, out, row, seeded=seeded)
     finally:
         subprocess.run(["chmod", "-R", "u+rwX", str(work)], check=False)
         shutil.rmtree(work, ignore_errors=True)
+
+
+def record(tool: Tool, image_version: str, case_dir: Path, manifest: dict, given: list[str],
+           proc: subprocess.CompletedProcess, written: Path | None, shown: str, out: Path, row: dict,
+           place: str = "", seeded: dict | None = None) -> dict:
+    """Read what the tool wrote, keep it, score it and fill in the row of the summary."""
+    raw = written.read_text(encoding="utf-8") if written and written.is_file() else proc.stdout
+    try:
+        output = json.loads(raw)
+    except (json.JSONDecodeError, TypeError):
+        row["status"] = f"no output to read (exit {proc.returncode})"
+        row["stderr_tail"] = (proc.stderr or proc.stdout or "")[-2000:]
+        return row
+
+    version = tool.version(output) or image_version
+    findings = {
+        "tool": tool.name,
+        "version": version,
+        "case": case_dir.name,
+        "vantages": given,
+        "findings": tool.findings(output, place),
+        "command": shown,
+    }
+    dest = out / tool.name
+    dest.mkdir(parents=True, exist_ok=True)
+    kept = "output" if place else "cbom"
+    (dest / f"{case_dir.name}.{kept}.json").write_text(json.dumps(output, indent=1), encoding="utf-8")
+    (dest / f"{case_dir.name}.json").write_text(json.dumps(findings, indent=2) + "\n", encoding="utf-8")
+    result = score(manifest, findings)
+    if place:
+        print(describe_port(findings["findings"]), file=sys.stderr, flush=True)
+    else:
+        print(describe(output, findings["findings"]), file=sys.stderr, flush=True)
+        print(raw_at_planted(output, manifest, given), file=sys.stderr, flush=True)
+    (dest / f"{case_dir.name}.score.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    if seeded:
+        seed_result = recall(seeded, findings)
+        (dest / f"{case_dir.name}.seeds.json").write_text(json.dumps(seeded, indent=2) + "\n", encoding="utf-8")
+        (dest / f"{case_dir.name}.seed-recall.json").write_text(
+            json.dumps(seed_result, indent=2) + "\n", encoding="utf-8")
+        row["seeds"] = {
+            key: seed_result[key] for key in ("overall", "by_stratum", "by_form", "by_directory")
+        }
+        print(seed_lines(seed_result), file=sys.stderr, flush=True)
+    row.update(status="scored", version=version, given=given, **{
+        k: result[k]
+        for k in ("in_view", "exact", "found", "noticed", "missed", "missed_quantum_vulnerable", "extra",
+                  "elsewhere", "unrecognised")
+    })
+    return row
+
+
+def describe_port(findings: list[dict]) -> str:
+    """What the tool said about the port, for the log: every finding, as the tool spelled it."""
+    lines = [f"  findings at the port: {len(findings)}"]
+    for finding in findings:
+        lines.append(f"    {finding['algorithm']!r} {finding.get('parameter', '')!r} at {finding.get('locator', '')}")
+    return "\n".join(lines)
 
 
 def describe(cbom: dict, findings: list[dict], limit: int = 40) -> str:

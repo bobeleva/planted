@@ -134,3 +134,51 @@ def test_no_seed_summary_without_seeds():
     from scan.run import seed_summary
 
     assert seed_summary([{"case": "a", "status": "scored"}]) == ""
+
+
+def test_network_tools_join_the_case_on_its_network_and_write_one_file(tmp_path):
+    from scan.run import CASE_HOST, NetworkTool
+
+    for name, written in (("testssl", "testssl.json"), ("sslyze", "sslyze.json")):
+        tool = TOOLS[name]
+        assert isinstance(tool, NetworkTool) and tool.takes == {"network"}
+        command, file = tool.command("image@sha256:0", f"{CASE_HOST}:8443", tmp_path, ["network"], network="net-1")
+        assert command[:5] == ["docker", "run", "--rm", "--network", "net-1"]
+        assert command[-1] == f"{CASE_HOST}:8443"
+        assert f"/out/{written}" in command and file == tmp_path / written
+
+
+def test_testssl_and_sslyze_are_given_no_selection_of_checks(tmp_path):
+    """A run with no check named is each tool's default run, the one its documentation starts with."""
+    testssl, _ = TOOLS["testssl"].scan("planted.test:8443")
+    sslyze, _ = TOOLS["sslyze"].scan("planted.test:8443")
+    assert testssl == ["--quiet", "--color", "0", "--warnings", "batch",
+                       "--jsonfile-pretty", "/out/testssl.json", "planted.test:8443"]
+    assert sslyze == ["--json_out", "/out/sslyze.json", "planted.test:8443"]
+
+
+def test_a_port_is_read_from_the_way_a_case_writes_it():
+    import pytest
+
+    from scan.run import port_of
+
+    assert port_of("tcp/8443") == 8443
+    with pytest.raises(RuntimeError):
+        port_of("udp/53")
+
+
+def test_each_tool_reads_its_own_output():
+    assert TOOLS["sslyze"].version({"sslyze_version": "7.0.1"}) == "7.0.1"
+    assert TOOLS["testssl"].version({"version": "3.2.5 "}) == "3.2.5"
+    assert TOOLS["sslyze"].findings({"server_scan_results": []}, "tcp/8443") == []
+    cbom = {"metadata": {"tools": [{"name": "CBOMkit-theia", "version": "1.3.0"}]}, "components": []}
+    assert TOOLS["cbomkit-theia"].version(cbom) == "1.3.0"
+    assert TOOLS["cbomkit-theia"].findings(cbom, "") == []
+
+
+def test_port_findings_are_listed_in_the_log():
+    from scan.run import describe_port
+
+    text = describe_port([{"algorithm": "X25519MLKEM768", "locator": "tcp/8443"}])
+    assert "findings at the port: 1" in text
+    assert "'X25519MLKEM768' '' at tcp/8443" in text
