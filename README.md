@@ -82,11 +82,18 @@ CI does the same for every case on every change.
    python -m planted.score findings.json
    ```
 
-Each asset in view comes out as one of three:
+Each asset in view comes out as one of four:
 
 - **exact**: the tool reported the family and the parameter (RSA, 2048);
 - **found**: the family without the parameter (an EC key with no curve);
-- **missed**: nothing of that family.
+- **noticed**: the tool listed something at the asset's place and named no
+  algorithm of its family (a key file with no algorithm, a keystore it could
+  not open);
+- **missed**: nothing of that family and nothing at that place.
+
+Noticed is not a softer word for missed. The tool came to the file and did
+not say what it holds; a missed file it never came to. The two call for
+different fixes.
 
 A finding that says where it was seen is credited only to the asset planted
 at that place. The CA bundle of a base image holds RSA and EC certificates of
@@ -120,7 +127,7 @@ nobody wrote a truth for, plant known keys and certificates into a copy of it,
 run the tool, and count the seeds it reports:
 
 ```sh
-python -m planted.seed plant --root copy-of-rootfs --count 24 --rng 7 --manifest seeds.json
+python -m planted.seed plant --root copy-of-rootfs --count 40 --rng 7 --manifest seeds.json
 # run the tool on copy-of-rootfs, bring its output to findings.json
 python -m planted.seed score seeds.json findings.json
 ```
@@ -131,11 +138,20 @@ looks only in the usual places finds the first half. Each rate comes with its
 95% interval. Every seed is read back after planting, so the truth about the
 seeds is checked the way a case's truth is.
 
-The rate says nothing about forms that were not seeded. The forms are in
-`planted/seed.py`: PEM keys and certificates, DER certificates, PKCS#12
-stores, base64 in a Kubernetes Secret, indented PEM in a ConfigMap.
+The rates are also given by directory, and the result lists every seed with
+its place and what the tool did with it. A tool that reads certificates only
+in the directories on a list of its own finds every seed inside them and none
+outside. The rate over all seeds then says where the seeds fell, and the table
+by directory says what the tool does.
 
-`python -m scan.run --tool <tool> --seeds 24` does this for every case image.
+The rate says nothing about forms that were not seeded. The forms are in
+`planted/seed.py`: PEM and DER keys and certificates, PKCS#12, JKS and JCEKS
+stores, base64 in a Kubernetes Secret, indented PEM in a ConfigMap, a PEM key
+inside a JSON string. The JKS and JCEKS stores need `keytool`; without it
+they are left out and the manifest says so. With ten forms, plant a multiple
+of ten: `--count 40` gives four of each.
+
+`python -m scan.run --tool <tool> --seeds 40` does this for every case image.
 
 ## Run a tool's image against the cases
 
@@ -150,6 +166,13 @@ tool is run with the command its own documentation gives for a cryptography
 inventory. The log shows, for every planted place, the entry the tool wrote
 there. The `scan` workflow does this in CI for the tools listed in
 `scan/run.py`.
+
+cdxgen is listed twice. `cdxgen` gives an exported file system to
+`cbom -t rootfs`, the command its documentation gives for an unpacked image;
+that command reads certificates in a documented set of locations and does not
+enter a directory such as `/srv/app/keys`. `cdxgen-plain` gives the same file
+system to `cbom` with no type, the command the documentation gives for a
+source tree. The two rows are to be read together.
 
 `repro/` holds minimal reproductions of single behaviours, one script each,
 that need only docker. The `repro` workflow runs them.

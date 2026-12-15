@@ -54,10 +54,9 @@ adapter needs a real output as a fixture.
 
 Forms of seed that `planted/seed.py` does not plant yet:
 
-- JKS and JCEKS stores
 - SSH keys and `authorized_keys`
-- a private key in DER
-- PEM escaped inside JSON
+- BCFKS and BKS stores
+- a decoy: a file with a key's ending that holds no key, to count what a tool reports that is not there
 - settings: a TLS group or a cipher list written into a configuration file the system already has
 
 ## Scoring
