@@ -16,7 +16,14 @@ half and not the second.
 
 What the rate does not say: anything about forms of asset that were not
 seeded. The forms are listed in FORMS; a store format or an encoding that is
-not there is not measured.
+not there is not measured. The JKS and JCEKS stores are made with `keytool`
+and are left out where there is no Java; the manifest says which forms were
+planted.
+
+The rates are also given by directory. A tool that reads certificates only in
+the directories on a list of its own finds every seed inside them and none
+outside, and the rate over all seeds then measures where the seeds fell, not
+the tool.
 
 `plant` writes into the directory it is given. Give it a copy.
 """
@@ -49,10 +56,19 @@ FORMS = {
     "pem-key": ("key", ["tls.key", "service.key", "private.pem"]),
     "pem-cert": ("certificate", ["tls.crt", "service.crt", "ca.pem"]),
     "der-cert": ("certificate", ["ca.cer", "service.der"]),
+    "der-key": ("key", ["private.der", "service-key.der"]),
     "pkcs12": ("key", ["keystore.p12", "client.pfx"]),
+    "jks": ("key", ["keystore.jks", "identity.jks"]),
+    "jceks": ("key", ["keystore.jceks", "identity.jceks"]),
     "base64-yaml": ("key", ["tls-secret.yaml", "signing-secret.yml"]),
     "indented-pem": ("certificate", ["ca-configmap.yaml", "trust-bundle.yml"]),
+    "pem-json": ("key", ["service-account.json", "credentials.json"]),
 }
+
+#: forms that are stores with a password
+_STORES = {"pkcs12": "PKCS12", "jks": "JKS", "jceks": "JCEKS"}
+#: forms made with keytool
+_NEED_KEYTOOL = ("jks", "jceks")
 
 STORE_PASSWORD = "changeit"
 #: a directory that holds a file with one of these endings already holds material of this kind
@@ -66,6 +82,16 @@ def _openssl(*args: str, data: bytes | None = None) -> bytes:
     if shutil.which("openssl") is None:
         raise RuntimeError("seeding needs the openssl command")
     return subprocess.run(["openssl", *args], input=data, check=True, capture_output=True).stdout
+
+
+def _keytool(*args: str) -> bytes:
+    return subprocess.run(["keytool", *args], check=True, capture_output=True).stdout
+
+
+def available_forms() -> list[str]:
+    """The forms this machine can plant: all of them, less the Java stores where there is no keytool."""
+    have_keytool = shutil.which("keytool") is not None
+    return sorted(form for form in FORMS if have_keytool or form not in _NEED_KEYTOOL)
 
 
 def _key_pem(family: str, parameter: str | None) -> bytes:
@@ -89,18 +115,33 @@ def _content(form: str, family: str, parameter: str | None, name: str) -> bytes:
     key = _key_pem(family, parameter)
     if form == "pem-key":
         return key
+    if form == "der-key":
+        return _openssl("pkey", "-outform", "DER", data=key)
+    if form == "pem-json":
+        # the shape of a cloud service-account file: the key is one JSON string, its line breaks escaped
+        document = {"type": "service_account", "client_email": f"{name}@example.invalid",
+                    "private_key": key.decode("ascii")}
+        return (json.dumps(document, indent=2) + "\n").encode("ascii")
     cert = _cert_pem(key, name)
     if form == "pem-cert":
         return cert
     if form == "der-cert":
         return _openssl("x509", "-outform", "DER", data=cert)
-    if form == "pkcs12":
+    if form in _STORES:
         with tempfile.TemporaryDirectory() as tmp:
-            key_file, cert_file = Path(tmp, "k.pem"), Path(tmp, "c.pem")
+            key_file, cert_file, store = Path(tmp, "k.pem"), Path(tmp, "c.pem"), Path(tmp, "store.p12")
             key_file.write_bytes(key)
             cert_file.write_bytes(cert)
-            return _openssl("pkcs12", "-export", "-inkey", str(key_file), "-in", str(cert_file),
-                            "-name", name, "-passout", f"pass:{STORE_PASSWORD}")
+            store.write_bytes(_openssl("pkcs12", "-export", "-inkey", str(key_file), "-in", str(cert_file),
+                                       "-name", name, "-passout", f"pass:{STORE_PASSWORD}"))
+            if form == "pkcs12":
+                return store.read_bytes()
+            converted = Path(tmp, "store." + form)
+            _keytool("-importkeystore", "-noprompt",
+                     "-srckeystore", str(store), "-srcstoretype", "PKCS12", "-srcstorepass", STORE_PASSWORD,
+                     "-destkeystore", str(converted), "-deststoretype", _STORES[form],
+                     "-deststorepass", STORE_PASSWORD, "-destkeypass", STORE_PASSWORD)
+            return converted.read_bytes()
     if form == "base64-yaml":
         value = base64.b64encode(key).decode("ascii")
         return (f"apiVersion: v1\nkind: Secret\nmetadata:\n  name: {name}\ntype: Opaque\n"
@@ -153,24 +194,26 @@ def plant(root: Path, count: int, rng: int = 0) -> dict:
     if not beside and not apart:
         raise ValueError(f"{root} has no directory to plant in")
     chooser = random.Random(rng)
-    forms = sorted(FORMS)
+    forms = available_forms()
     assets = []
     for index in range(count):
-        # the stratum flips every round of forms, so each form is planted in both
-        stratum = "beside" if (index // len(forms) + index) % 2 == 0 else "apart"
+        # the stratum and the algorithm shift by one every round of forms, so each form
+        # is planted in both strata and with more than one algorithm
+        turn = index // len(forms) + index
+        stratum = "beside" if turn % 2 == 0 else "apart"
         if stratum == "beside" and not beside:
             stratum = "apart"
         elif stratum == "apart" and not apart:
             stratum = "beside"
         directory = chooser.choice(beside if stratum == "beside" else apart)
         form = forms[index % len(forms)]
-        family, parameter = ALGORITHMS[index % len(ALGORITHMS)]
+        family, parameter = ALGORITHMS[turn % len(ALGORITHMS)]
         kind, names = FORMS[form]
         path = _free_name(directory, chooser.choice(names))
         path.write_bytes(_content(form, family, parameter, f"seed-{index + 1:03d}"))
         path.chmod(0o644)
         sighting = {"vantage": "filesystem", "locator": "/" + path.relative_to(root).as_posix()}
-        if form == "pkcs12":
+        if form in _STORES:
             sighting["needs"] = f"store password: {STORE_PASSWORD}"
         asset = {
             "id": f"seed-{index + 1:03d}",
@@ -187,7 +230,8 @@ def plant(root: Path, count: int, rng: int = 0) -> dict:
     return {
         "id": "seeded",
         "title": "Seeds planted into an existing system",
-        "summary": f"{count} seeds, rng {rng}; half beside existing key material, half apart from it.",
+        "summary": f"{count} seeds, rng {rng}; half beside existing key material, half apart from it. "
+                   f"Forms: {', '.join(forms)}.",
         "targets": [{"vantage": "filesystem", "ref": "image"}],
         "assets": assets,
     }
@@ -213,8 +257,20 @@ def _what_is_there(path: Path, form: str) -> tuple[str | None, str | None]:
         return _read_algorithm(_openssl("x509", "-noout", "-text", data=data).decode())
     if form == "der-cert":
         return _read_algorithm(_openssl("x509", "-inform", "DER", "-noout", "-text", data=data).decode())
+    if form == "der-key":
+        return _read_algorithm(_openssl("pkey", "-inform", "DER", "-noout", "-text", data=data).decode())
+    if form == "pem-json":
+        key = json.loads(data)["private_key"].encode("ascii")
+        return _read_algorithm(_openssl("pkey", "-noout", "-text", data=key).decode())
     if form == "pkcs12":
         cert = _openssl("pkcs12", "-in", str(path), "-passin", f"pass:{STORE_PASSWORD}", "-nokeys")
+        return _read_algorithm(_openssl("x509", "-noout", "-text", data=cert).decode())
+    if form in _NEED_KEYTOOL:
+        listing = _keytool("-list", "-rfc", "-keystore", str(path), "-storetype", _STORES[form],
+                           "-storepass", STORE_PASSWORD).decode()
+        if "PrivateKeyEntry" not in listing:
+            return None, None
+        cert = listing[listing.index("-----BEGIN CERTIFICATE-----"):].encode("ascii")
         return _read_algorithm(_openssl("x509", "-noout", "-text", data=cert).decode())
     document = yaml.safe_load(data)
     if form == "base64-yaml":
@@ -251,22 +307,33 @@ def wilson(seen: int, planted: int, z: float = 1.96) -> list[float] | None:
     return [round(max(0.0, (centre - spread) / scale), 3), round(min(1.0, (centre + spread) / scale), 3)]
 
 
-def _rate(ids: list[str], seen: set[str], exact: set[str]) -> dict:
+def _rate(ids: list[str], seen: set[str], exact: set[str], noticed: set[str]) -> dict:
     hit = [i for i in ids if i in seen]
     return {
         "planted": len(ids),
         "seen": len(hit),
         "exact": sum(1 for i in ids if i in exact),
+        "noticed": sum(1 for i in ids if i in noticed),
         "rate": round(len(hit) / len(ids), 3) if ids else None,
         "interval": wilson(len(hit), len(ids)),
     }
+
+
+def directory_of(locator: str) -> str:
+    """The first two levels of the directory a seed lies in: /etc/ssl for /etc/ssl/certs/tls.crt."""
+    parts = locator.strip("/").split("/")[:-1]
+    return "/" + "/".join(parts[:2])
 
 
 def recall(manifest: dict, findings_doc: dict) -> dict:
     """The share of the seeds a tool reported, overall, by form and by stratum.
 
     A seed counts as seen when the tool reported its family at its place, with
-    or without the parameter. `if_native_found_at_seed_rate` is Mills'
+    or without the parameter. It is noticed when the tool listed its file and
+    named no algorithm of its family, and missed when the tool wrote nothing
+    at its place. `outcomes` has one line for each seed, so that a rule a
+    tool follows (a form it cannot read, a directory it does not enter) can
+    be read from the run's log. `if_native_found_at_seed_rate` is Mills'
     estimate of how many places with cryptography the system itself holds: the
     places the tool reported outside the seeds, divided by the seed rate. It
     holds only if the system's own assets are as easy to find as the seeds.
@@ -274,15 +341,28 @@ def recall(manifest: dict, findings_doc: dict) -> dict:
     result = score(manifest, findings_doc)
     exact = set(result["exact"])
     seen = exact | set(result["found"])
+    noticed = set(result["noticed"])
     assets = manifest["assets"]
     ids = [a["id"] for a in assets]
+    place = {a["id"]: a["seen_from"][0]["locator"] for a in assets}
 
-    def group(key: str) -> dict:
-        values = sorted({a[key] for a in assets})
-        return {value: _rate([a["id"] for a in assets if a[key] == value], seen, exact) for value in values}
+    def group(key) -> dict:
+        value_of = key if callable(key) else (lambda a: a[key])
+        values = sorted({value_of(a) for a in assets})
+        return {
+            value: _rate([a["id"] for a in assets if value_of(a) == value], seen, exact, noticed)
+            for value in values
+        }
 
-    overall = _rate(ids, seen, exact)
-    seeded_places = [a["seen_from"][0]["locator"] for a in assets]
+    def outcome(asset_id: str) -> str:
+        if asset_id in exact:
+            return "exact"
+        if asset_id in seen:
+            return "found"
+        return "noticed" if asset_id in noticed else "missed"
+
+    overall = _rate(ids, seen, exact, noticed)
+    seeded_places = list(place.values())
     native_places = {
         re.sub(r":\d+$", "", f["locator"].strip())
         for f in findings_doc["findings"]
@@ -304,7 +384,14 @@ def recall(manifest: dict, findings_doc: dict) -> dict:
         "overall": overall,
         "by_stratum": group("stratum"),
         "by_form": group("form"),
-        "missed": sorted(set(ids) - seen),
+        "by_directory": group(lambda a: directory_of(place[a["id"]])),
+        "outcomes": [
+            {"id": a["id"], "form": a["form"], "stratum": a["stratum"], "place": place[a["id"]],
+             "outcome": outcome(a["id"])}
+            for a in assets
+        ],
+        "noticed": sorted(noticed),
+        "missed": sorted(set(ids) - seen - noticed),
         "if_native_found_at_seed_rate": estimate,
     }
 
