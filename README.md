@@ -105,6 +105,10 @@ different fixes. A port is one place for everything a server shows there: a
 tool that reports the certificate on the port and no key-exchange group has
 noticed the groups.
 
+The name of a file is not read as an algorithm. A tool that lists
+`rsa-4096.pem` as a private key and says nothing else has noticed the key; it
+has not found RSA-4096.
+
 A finding that says where it was seen is credited only to the asset planted
 at that place. The CA bundle of a base image holds RSA and EC certificates of
 its own; they do not count for the planted keys.
