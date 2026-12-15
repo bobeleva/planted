@@ -113,6 +113,30 @@ independently. Two tools that read the same kinds of file agree with each
 other and miss the same things, and the estimate then says that nothing is
 left. The first comparison says by how much.
 
+## A system with no truth: seed it
+
+The cases say what a tool misses on systems built for the bench. For a system
+nobody wrote a truth for, plant known keys and certificates into a copy of it,
+run the tool, and count the seeds it reports:
+
+```sh
+python -m planted.seed plant --root copy-of-rootfs --count 24 --rng 7 --manifest seeds.json
+# run the tool on copy-of-rootfs, bring its output to findings.json
+python -m planted.seed score seeds.json findings.json
+```
+
+Half of the seeds go beside key material the system already holds, half into
+directories that hold none, and the two rates are reported apart: a tool that
+looks only in the usual places finds the first half. Each rate comes with its
+95% interval. Every seed is read back after planting, so the truth about the
+seeds is checked the way a case's truth is.
+
+The rate says nothing about forms that were not seeded. The forms are in
+`planted/seed.py`: PEM keys and certificates, DER certificates, PKCS#12
+stores, base64 in a Kubernetes Secret, indented PEM in a ConfigMap.
+
+`python -m scan.run --tool <tool> --seeds 24` does this for every case image.
+
 ## Run a tool's image against the cases
 
 ```sh

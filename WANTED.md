@@ -50,6 +50,16 @@ For any tool that inventories cryptography. A CycloneDX CBOM is already
 covered; tools with their own output format need an adapter each, and every
 adapter needs a real output as a fixture.
 
+## Seeds
+
+Forms of seed that `planted/seed.py` does not plant yet:
+
+- JKS and JCEKS stores
+- SSH keys and `authorized_keys`
+- a private key in DER
+- PEM escaped inside JSON
+- settings: a TLS group or a cipher list written into a configuration file the system already has
+
 ## Scoring
 
 - match by location as well as by algorithm, so two keys of one size are two findings
