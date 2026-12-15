@@ -5,6 +5,13 @@ name: scan
 
 on:
   workflow_dispatch:
+    inputs:
+      seeds:
+        description: "Seeds to plant into each exported file system before the scan (0: none)"
+        default: "0"
+      rng:
+        description: "Which draw of places for the seeds"
+        default: "0"
   push:
     branches: [main]
     paths:
@@ -31,9 +38,11 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
       - name: Run ${{ matrix.tool }} on every case it can take
-        run: python -m scan.run --tool "${{ matrix.tool }}" --out out
+        run: >
+          python -m scan.run --tool "${{ matrix.tool }}" --out out
+          --seeds "${{ inputs.seeds || '0' }}" --rng "${{ inputs.rng || '0' }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: scan-${{ matrix.tool }}
+          name: scan-${{ matrix.tool }}${{ (inputs.seeds || '0') != '0' && format('-seeds{0}-rng{1}', inputs.seeds, inputs.rng) || '' }}
           path: out/

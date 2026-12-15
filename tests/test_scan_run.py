@@ -73,3 +73,37 @@ def test_cdxgen_is_run_with_its_documented_cbom_command(tmp_path):
     assert source[source.index("image@sha256:0") + 1:] == ["-o", "/out/bom.json", "/app"]
     assert rootfs[rootfs.index("image@sha256:0") + 1:] == ["-t", "rootfs", "-o", "/out/bom.json", "/app"]
     assert source[source.index("--entrypoint") + 1] == "cbom"
+
+
+def test_seed_summary_pools_the_cases():
+    from scan.run import seed_summary
+
+    def part(planted, seen, exact):
+        return {"planted": planted, "seen": seen, "exact": exact}
+
+    rows = [
+        {"case": "a", "status": "scored", "seeds": {
+            "overall": part(4, 2, 1),
+            "by_stratum": {"beside": part(2, 2, 1), "apart": part(2, 0, 0)},
+            "by_form": {"pem-key": part(2, 2, 1), "pkcs12": part(2, 0, 0)},
+        }},
+        {"case": "b", "status": "scored", "seeds": {
+            "overall": part(2, 1, 1),
+            "by_stratum": {"beside": part(2, 1, 1)},
+            "by_form": {"pem-key": part(2, 1, 1)},
+        }},
+        {"case": "c", "status": "not applicable"},
+    ]
+    text = seed_summary(rows)
+    assert "| a | 2 of 4 (0.15 to 0.85) | 1 | 2 of 2 (0.34 to 1.00) | 0 of 2 (0.00 to 0.66) |" in text
+    assert "| b | 1 of 2 (0.10 to 0.91) | 1 | 1 of 2 (0.10 to 0.91) | none planted |" in text
+    assert "| **all cases** | 3 of 6 (0.19 to 0.81) | 2 | 3 of 4 (0.30 to 0.95) | 0 of 2 (0.00 to 0.66) |" in text
+    assert "| pem-key | 3 of 4 (0.30 to 0.95) | 2 |" in text
+    assert "| pkcs12 | 0 of 2 (0.00 to 0.66) | 0 |" in text
+    assert "| c |" not in text
+
+
+def test_no_seed_summary_without_seeds():
+    from scan.run import seed_summary
+
+    assert seed_summary([{"case": "a", "status": "scored"}]) == ""
