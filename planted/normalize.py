@@ -68,7 +68,7 @@ def normalize(algorithm: str, parameter: str | None = None) -> tuple[str | None,
         return "RSA", _pick(_RSA_SIZES.pattern, raw)
     if name == "DSA":
         return "DSA", _pick(_RSA_SIZES.pattern, raw)
-    if name in ("DH", "DHE", "FFDH", "FFDHE", "DIFFIEHELLMAN"):
+    if name in ("DH", "DHE", "FFDH", "FFDHE", "DIFFIEHELLMAN") or re.fullmatch(r"FFDHE\d+", name):
         return "DH", _pick(_RSA_SIZES.pattern, raw)
     if name.startswith("AES"):
         return "AES", _pick(r"(128|192|256)", raw)
