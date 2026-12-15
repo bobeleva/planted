@@ -113,6 +113,47 @@ def test_a_finding_at_the_right_place_without_the_parameter_is_found():
     assert "ec-p256-pkcs8" not in result["exact"]
 
 
+def test_a_file_listed_without_an_algorithm_is_noticed():
+    # what cdxgen 13.9.0 writes for a PKCS#12 store it cannot open: the file name, the place, no algorithm
+    case = load_case("keystore-java")
+    result = score(
+        case,
+        located(
+            "keystore-java",
+            ["filesystem"],
+            ("keystore.p12", None, "/opt/app/conf/keystore.p12"),
+            ("RSA", "4096", "/etc/ssl/certs/ca-certificates.crt"),
+        ),
+    )
+    assert result["exact"] == [] and result["found"] == []
+    assert sorted(result["noticed"]) == ["svc-ec", "svc-rsa"]
+    assert result["missed"] == [] and result["missed_quantum_vulnerable"] == []
+
+
+def test_another_family_at_the_place_is_noticed_and_a_family_match_still_wins():
+    case = load_case("keys-on-disk")
+    result = score(
+        case,
+        located(
+            "keys-on-disk",
+            ["filesystem"],
+            ("RSA", "2048", "/scan/srv/app/keys/ed25519.pem"),
+            ("ECDSA", None, "/scan/srv/app/keys/ec-p256.sec1.pem"),
+            ("ec-p256.sec1.pem", None, "/scan/srv/app/keys/ec-p256.sec1.pem"),
+        ),
+    )
+    assert result["noticed"] == ["ed25519"]
+    assert result["found"] == ["ec-p256-sec1"]
+    assert sorted(result["missed"]) == ["cert-ec-p256", "ec-p256-pkcs8", "rsa-4096"]
+
+
+def test_nothing_is_noticed_without_a_place():
+    case = load_case("keystore-java")
+    result = score(case, located("keystore-java", ["filesystem"], ("keystore.p12", None, None)))
+    assert result["noticed"] == []
+    assert sorted(result["missed"]) == ["svc-ec", "svc-rsa"]
+
+
 def test_a_finding_without_a_place_still_counts_for_its_family():
     case = load_case("keystore-java")
     result = score(case, located("keystore-java", ["filesystem"], ("RSA", "3072", None), ("EC", None, None)))

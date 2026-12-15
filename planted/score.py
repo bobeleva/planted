@@ -5,9 +5,12 @@
 For each case the tool is judged only on assets it could have seen from the
 vantage points it was given. Each of those assets is:
 
-  exact   the tool reported the family and the parameter (RSA, 2048)
-  found   the tool reported the family but not the parameter (RSA)
-  missed  the tool reported nothing of that family
+  exact    the tool reported the family and the parameter (RSA, 2048)
+  found    the tool reported the family but not the parameter (RSA)
+  noticed  the tool listed something at the asset's place and named no
+           algorithm of its family: a key file with no algorithm, a keystore
+           it could not open
+  missed   the tool reported nothing of that family and nothing at that place
 
 A finding that says where it was seen is credited only to the asset planted at
 that place.
@@ -51,6 +54,11 @@ def score(case: dict, findings_doc: dict) -> dict:
     only when the tool gave no place for anything: a tool that says where it
     saw 161 keys and lists "SHA256-RSA" with no place did not see an RSA key at
     the planted path.
+
+    An asset is noticed when the tool wrote an entry at its place that names no
+    algorithm of the asset's family. The tool read the directory and listed the
+    file; it did not say what the file holds. That is not a miss of the same
+    kind as a file the tool never came to.
     """
     vantages = set(findings_doc["vantages"])
     reported = []
@@ -67,7 +75,7 @@ def score(case: dict, findings_doc: dict) -> dict:
     planted_places = [
         s["locator"] for a in in_view for s in a["seen_from"] if s["vantage"] in vantages and s.get("locator")
     ]
-    exact, found, missed = [], [], []
+    exact, found, noticed, missed = [], [], [], []
     for asset in in_view:
         places = [s["locator"] for s in asset["seen_from"] if s["vantage"] in vantages and s.get("locator")]
         here = [
@@ -81,6 +89,8 @@ def score(case: dict, findings_doc: dict) -> dict:
             exact.append(asset["id"])
         elif any(family == asset["algorithm"] for family, _ in candidates):
             found.append(asset["id"])
+        elif any(locator and any(_same_place(locator, place) for place in places) for _, _, locator in reported):
+            noticed.append(asset["id"])
         else:
             missed.append(asset["id"])
 
@@ -100,6 +110,7 @@ def score(case: dict, findings_doc: dict) -> dict:
         "in_view": len(in_view),
         "exact": exact,
         "found": found,
+        "noticed": noticed,
         "missed": missed,
         "missed_quantum_vulnerable": [
             a["id"] for a in in_view if a["id"] in missed and a["quantum_vulnerable"]
@@ -133,7 +144,8 @@ def main(argv: list[str] | None = None) -> int:
     for r in results:
         print(
             f"{r['tool']} {r['version']} on {r['case']}: "
-            f"{len(r['exact'])} exact, {len(r['found'])} found, {len(r['missed'])} missed "
+            f"{len(r['exact'])} exact, {len(r['found'])} found, {len(r['noticed'])} noticed, "
+            f"{len(r['missed'])} missed "
             f"of {r['in_view']} in view; {r['extra']} extra",
             file=sys.stderr,
         )
