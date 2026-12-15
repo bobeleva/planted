@@ -8,7 +8,7 @@ found. It cannot report what it did not see. Planted is a set of small systems
 in which the cryptography is known in advance, so a tool's findings can be
 compared with the truth instead of with another tool.
 
-Status: v0. Nine cases, one adapter, no published results yet.
+Status: v0. Nine cases, three adapters, no published results yet.
 
 ## What a case is
 
@@ -76,6 +76,14 @@ CI does the same for every case on every change.
      --case keys-on-disk --vantage filesystem > findings.json
    ```
 
+   The JSON of testssl.sh (`--jsonfile` or `--jsonfile-pretty`) and of SSLyze
+   (`--json_out`) have adapters of their own, for a tool given a port:
+
+   ```sh
+   python -m planted.adapters.testssl testssl.json --case tls-rsa2048 > findings.json
+   python -m planted.adapters.sslyze sslyze.json --case tls-rsa2048 > findings.json
+   ```
+
 3. Score it:
 
    ```sh
@@ -93,7 +101,9 @@ Each asset in view comes out as one of four:
 
 Noticed is not a softer word for missed. The tool came to the file and did
 not say what it holds; a missed file it never came to. The two call for
-different fixes.
+different fixes. A port is one place for everything a server shows there: a
+tool that reports the certificate on the port and no key-exchange group has
+noticed the groups.
 
 A finding that says where it was seen is credited only to the asset planted
 at that place. The CA bundle of a base image holds RSA and EC certificates of
@@ -174,6 +184,14 @@ enter a directory such as `/srv/app/keys`. `cdxgen-plain` gives the same file
 system to `cbom` with no type, the command the documentation gives for a
 source tree. The two rows are to be read together.
 
+A tool that takes a port (`testssl`, `sslyze`) is given the running case
+instead. The case is started on a docker network that has no way out, the
+tool's image joins that network, and the tool is run with no check selected:
+the default run of each, which covers the certificate and the key-exchange
+groups. Everything it reports is placed at the port (`tcp/8443`) and scored
+against the assets the case lists as seen from the network. No seeds are
+planted for these tools: a seed is a file.
+
 `repro/` holds minimal reproductions of single behaviours, one script each,
 that need only docker. The `repro` workflow runs them.
 
@@ -185,6 +203,9 @@ that need only docker. The `repro` workflow runs them.
 - A finding with no location is matched by algorithm family and parameter
   alone, and only when the tool gave no location for any finding. One such
   finding then counts for every planted key of that kind.
+- A finding does not say what kind of asset it is. At a port, a certificate
+  key on P-256 and a P-256 key-exchange group would be one finding, counted
+  for both. No case plants that pair.
 - The CycloneDX adapter is written against the specification and a hand-made
   sample. Real tool outputs are wanted as fixtures.
 

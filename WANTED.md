@@ -46,9 +46,13 @@ Binary
 
 ## Adapters
 
-For any tool that inventories cryptography. A CycloneDX CBOM is already
-covered; tools with their own output format need an adapter each, and every
-adapter needs a real output as a fixture.
+For any tool that inventories cryptography. A CycloneDX CBOM, the JSON of
+testssl.sh and the JSON of SSLyze are covered; other tools with their own
+output format need an adapter each, and every adapter needs a real output as a
+fixture.
+
+- network: sslscan, pqaudit, nmap `ssl-enum-ciphers`, and a scanner that writes a CBOM for a port
+- SSH: ssh-audit, once there is an SSH case
 
 ## Seeds
 
