@@ -1,0 +1,46 @@
+id: keystore-jks-jceks
+title: Java keystores in the JKS and JCEKS formats, and a PKCS#12 trust store
+summary: >
+  Three stores side by side, as an older Java service carries them: a JKS
+  store with an RSA-2048 key, a JCEKS store with a P-256 key, and a PKCS#12
+  trust store that holds a P-384 certificate and no private key. JKS and JCEKS
+  are Java's own formats, so a tool that reads only PKCS#12 sees one store of
+  the three.
+targets:
+  - vantage: filesystem
+    ref: image
+assets:
+  - id: jks-rsa
+    kind: key
+    algorithm: RSA
+    parameter: "2048"
+    quantum_vulnerable: true
+    note: Alias svc-rsa, self-signed certificate with SHA256withRSA.
+    seen_from:
+      - vantage: filesystem
+        locator: /opt/app/conf/keystore.jks
+        needs: "store password: changeit"
+  - id: jceks-ec
+    kind: key
+    algorithm: EC
+    parameter: P-256
+    quantum_vulnerable: true
+    note: Alias svc-ec, self-signed certificate with SHA256withECDSA.
+    seen_from:
+      - vantage: filesystem
+        locator: /opt/app/conf/keystore.jceks
+        needs: "store password: changeit"
+  - id: trust-anchor
+    kind: certificate
+    algorithm: EC
+    parameter: P-384
+    quantum_vulnerable: true
+    note: Alias trust-anchor, a certificate-only entry signed with SHA384withECDSA. Its private key is not in the image.
+    seen_from:
+      - vantage: filesystem
+        locator: /opt/app/conf/truststore.p12
+        needs: "store password: changeit"
+notes: >
+  The store password is the Java default and is published here on purpose.
+  The algorithms that protect the stores themselves are not part of the truth
+  yet.
