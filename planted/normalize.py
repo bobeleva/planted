@@ -17,6 +17,9 @@ FAMILIES = (
     "AES", "SHA-1", "SHA-2", "SHA-3",
 )
 
+#: what an adapter writes where a tool listed something and named no algorithm
+NO_ALGORITHM = "(none named)"
+
 _CURVES = {
     "P-256": ("P256", "SECP256R1", "PRIME256V1"),
     "P-384": ("P384", "SECP384R1"),
@@ -45,6 +48,8 @@ def _pick(pattern: str, text: str) -> str | None:
 
 def normalize(algorithm: str, parameter: str | None = None) -> tuple[str | None, str | None]:
     """Return (family, parameter) in canonical form, or (None, None)."""
+    if algorithm == NO_ALGORITHM:
+        return None, None
     raw = f"{algorithm} {parameter or ''}"
     name = _squash(algorithm)
     everything = _squash(raw)

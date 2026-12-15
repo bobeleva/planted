@@ -15,6 +15,21 @@ that refers to it, at that component's place. Otherwise "RSA", listed once
 because the CA bundle holds RSA certificates, would count for every RSA key
 planted anywhere in the image.
 
+Where a tool lists something at a place and names no algorithm, the finding
+carries `(none named)` where the algorithm would be, and an asset planted at
+that place comes out as noticed. Two shapes of output are read this way:
+
+- A key or a certificate with no reference to an algorithm, named after the
+  file it is in. cdxgen writes `rsa-4096.pem` as the name of a private key it
+  did not parse. The name of a file is not what the tool says about the key:
+  read as an algorithm, `rsa-4096.pem` would be RSA-4096 and `ed25519.pem`
+  would be Ed25519, and the tool would be credited with the name the case
+  gave the file. A name that is not the file's name is kept: cbomkit-theia
+  names its key components `RSA-4096` and `ED25519`.
+- A component of type "file" that names a place. cbomkit-theia writes
+  `openssl.cnf` this way, with the `Groups` line kept as a property, and makes
+  no cryptographic asset of the groups.
+
 Status: run on the output of cbomkit-theia 1.3.0 and cdxgen 13.9.0. Real
 outputs are wanted as test fixtures.
 """
@@ -23,9 +38,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Iterator
+
+from planted.normalize import NO_ALGORITHM
 
 VANTAGES = ("filesystem", "source", "network", "config", "binary")
 
@@ -46,6 +64,16 @@ def _locators(component: dict) -> list[str]:
             line = occurrence.get("line")
             locators.append(f"{location}:{line}" if line else location)
     return locators
+
+
+def _said(name: str | None, *components: dict) -> str:
+    """The name as an algorithm, unless it is empty or only the name of the file the component is in."""
+    files = {
+        re.sub(r":\d+$", "", locator).rstrip("/").rsplit("/", 1)[-1]
+        for component in components
+        for locator in _locators(component)
+    }
+    return name if name and name not in files else NO_ALGORITHM
 
 
 def _algorithm_finding(component: dict) -> dict:
@@ -77,6 +105,12 @@ def cbom_to_findings(cbom: dict) -> list[dict]:
     findings: list[dict] = []
 
     for component in components:
+        if component.get("type") == "file":
+            findings.extend(
+                {"algorithm": NO_ALGORITHM, "locator": locator}
+                for locator in _locators(component)
+            )
+            continue
         if component.get("type") != "cryptographic-asset":
             continue
         crypto = component.get("cryptoProperties") or {}
@@ -88,7 +122,10 @@ def cbom_to_findings(cbom: dict) -> list[dict]:
         elif asset_type == "related-crypto-material":
             material = crypto.get("relatedCryptoMaterialProperties") or {}
             algorithm = by_ref.get(material.get("algorithmRef"))
-            finding = _algorithm_finding(algorithm) if algorithm else {"algorithm": component.get("name", "")}
+            finding = (
+                _algorithm_finding(algorithm) if algorithm
+                else {"algorithm": _said(component.get("name"), component)}
+            )
             if "parameter" not in finding and material.get("size"):
                 finding["parameter"] = str(material["size"])
         elif asset_type == "certificate":
@@ -97,7 +134,10 @@ def cbom_to_findings(cbom: dict) -> list[dict]:
             if key:
                 material = (key.get("cryptoProperties") or {}).get("relatedCryptoMaterialProperties") or {}
                 algorithm = by_ref.get(material.get("algorithmRef"))
-                finding = _algorithm_finding(algorithm) if algorithm else {"algorithm": key.get("name", "")}
+                finding = (
+                    _algorithm_finding(algorithm) if algorithm
+                    else {"algorithm": _said(key.get("name"), key, component)}
+                )
                 if "parameter" not in finding and material.get("size"):
                     finding["parameter"] = str(material["size"])
 

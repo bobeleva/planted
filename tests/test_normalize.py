@@ -27,6 +27,7 @@ from planted.normalize import FAMILIES, normalize
         ("ECPublicKey", "secp256r1", ("EC", "P-256")),
         ("x25519", None, ("X25519", None)),
         ("SecP256r1MLKEM768", None, (None, None)),
+        ("(none named)", "2048", (None, None)),
         ("x25519_mlkem768", None, ("X25519MLKEM768", None)),
         ("ML-KEM-768", None, ("ML-KEM", "768")),
         ("ML-KEM", "1024", ("ML-KEM", "1024")),
