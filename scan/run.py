@@ -2,11 +2,16 @@
 
     python -m scan.run --tool cbomkit-theia --out out
     python -m scan.run --tool cdxgen --case keystore-java --out out
+    python -m scan.run --tool cbomkit-theia --seeds 24 --out out-seeded
 
 For each case the tool is given what `case.yaml` lists as a target and the tool
 can take: a source directory, or the file system of the built image, exported
 to a directory. The image is run by digest, and the exact command is written
 into the findings file, so a run can be repeated.
+
+With --seeds, known keys and certificates are planted into the exported file
+system before the tool runs (planted/seed.py), and the share of them the tool
+reports is given next to the score of the case.
 
 Needs docker. Nothing here is specific to CI.
 """
@@ -21,6 +26,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zlib
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -28,6 +34,7 @@ from pathlib import Path
 from planted.adapters.cyclonedx import cbom_to_findings
 from planted.cases import CASES_DIR, case_dirs, load_case
 from planted.score import score
+from planted.seed import plant, recall, verify, wilson
 
 
 @dataclass(frozen=True)
@@ -165,7 +172,8 @@ def relink_absolute_symlinks(root: Path) -> int:
     return changed
 
 
-def run_case(tool: Tool, image: str, image_version: str, case_dir: Path, out: Path) -> dict:
+def run_case(tool: Tool, image: str, image_version: str, case_dir: Path, out: Path,
+             seeds: int = 0, rng: int = 0) -> dict:
     manifest = load_case(case_dir.name, case_dir.parent)
     targets = {t["vantage"]: t for t in manifest["targets"]}
     given = sorted(v for v in targets if v in tool.takes)
@@ -187,6 +195,13 @@ def run_case(tool: Tool, image: str, image_version: str, case_dir: Path, out: Pa
             target.mkdir()
             export_rootfs(case_dir, target)
             given = sorted(v for v in given if v in IN_IMAGE)
+        seeded = None
+        if seeds and "filesystem" in given:
+            # a different draw for each case, the same draw for each tool
+            seeded = plant(target, seeds, rng + zlib.crc32(case_dir.name.encode()))
+            problems = verify(target, seeded)
+            if problems:
+                raise RuntimeError("seeds are not as planted: " + "; ".join(problems[:3]))
         target.chmod(0o777)
 
         command, written = tool.command(image, target, tool_out, given)
@@ -218,6 +233,12 @@ def run_case(tool: Tool, image: str, image_version: str, case_dir: Path, out: Pa
         print(describe(cbom, findings["findings"]), file=sys.stderr, flush=True)
         print(raw_at_planted(cbom, manifest, given), file=sys.stderr, flush=True)
         (dest / f"{case_dir.name}.score.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        if seeded:
+            seed_result = recall(seeded, findings)
+            (dest / f"{case_dir.name}.seeds.json").write_text(json.dumps(seeded, indent=2) + "\n", encoding="utf-8")
+            (dest / f"{case_dir.name}.seed-recall.json").write_text(
+                json.dumps(seed_result, indent=2) + "\n", encoding="utf-8")
+            row["seeds"] = {key: seed_result[key] for key in ("overall", "by_stratum", "by_form")}
         row.update(status="scored", version=version, given=given, **{
             k: result[k]
             for k in ("in_view", "exact", "found", "missed", "missed_quantum_vulnerable", "extra", "elsewhere",
@@ -287,11 +308,70 @@ def summary(rows: list[dict], image: str) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _pooled(rows: list[dict], group: str | None = None) -> dict[str, dict]:
+    """Seeds planted, seen and exact over all cases, overall or by stratum or form."""
+    totals: dict[str, dict] = {}
+    for row in rows:
+        seeds = row.get("seeds")
+        if not seeds:
+            continue
+        parts = seeds[group] if group else {"all": seeds["overall"]}
+        for name, part in parts.items():
+            total = totals.setdefault(name, {"planted": 0, "seen": 0, "exact": 0})
+            for key in total:
+                total[key] += part[key]
+    return totals
+
+
+def _share(part: dict) -> str:
+    if not part["planted"]:
+        return "none planted"
+    low, high = wilson(part["seen"], part["planted"])
+    return f"{part['seen']} of {part['planted']} ({low:.2f} to {high:.2f})"
+
+
+def seed_summary(rows: list[dict]) -> str:
+    """The share of the planted seeds the tool reported: per case, then pooled by stratum and form."""
+    if not any(row.get("seeds") for row in rows):
+        return ""
+    lines = [
+        "Seeds: known keys and certificates planted into each exported file system before the scan.",
+        "Seen is the family reported at the seed's place; the bracket is the 95% Wilson interval.",
+        "",
+        "| Case | Seen | Exact | Beside existing key material | Apart from it |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for row in rows:
+        seeds = row.get("seeds")
+        if not seeds:
+            continue
+        strata = seeds["by_stratum"]
+        empty = {"planted": 0, "seen": 0}
+        lines.append(
+            f"| {row['case']} | {_share(seeds['overall'])} | {seeds['overall']['exact']} "
+            f"| {_share(strata.get('beside', empty))} | {_share(strata.get('apart', empty))} |"
+        )
+    everything = _pooled(rows)["all"]
+    strata = _pooled(rows, "by_stratum")
+    empty = {"planted": 0, "seen": 0}
+    lines.append(
+        f"| **all cases** | {_share(everything)} | {everything['exact']} "
+        f"| {_share(strata.get('beside', empty))} | {_share(strata.get('apart', empty))} |"
+    )
+    lines += ["", "| Form of seed | Seen | Exact |", "| --- | --- | --- |"]
+    for form, part in sorted(_pooled(rows, "by_form").items()):
+        lines.append(f"| {form} | {_share(part)} | {part['exact']} |")
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run a tool's image against the cases and score it.")
     parser.add_argument("--tool", required=True, choices=sorted(TOOLS))
     parser.add_argument("--case", action="append", help="case id; repeat for several (default: all)")
     parser.add_argument("--out", type=Path, default=Path("out"))
+    parser.add_argument("--seeds", type=int, default=0,
+                        help="plant this many known assets into each exported file system before the scan")
+    parser.add_argument("--rng", type=int, default=0, help="which draw of places for the seeds")
     args = parser.parse_args(argv)
 
     tool = TOOLS[args.tool]
@@ -306,7 +386,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         print(f"== {tool.name} on {case_dir.name}", file=sys.stderr, flush=True)
         try:
-            row = run_case(tool, image, image_version, case_dir, out)
+            row = run_case(tool, image, image_version, case_dir, out, seeds=args.seeds, rng=args.rng)
         except (subprocess.CalledProcessError, subprocess.TimeoutExpired, RuntimeError) as error:
             detail = getattr(error, "stderr", "") or str(error)
             row = {"tool": tool.name, "case": case_dir.name, "given": [], "status": f"run failed: {str(detail)[-300:]}"}
@@ -314,6 +394,9 @@ def main(argv: list[str] | None = None) -> int:
         rows.append(row)
 
     text = f"## {tool.name}\n\n" + summary(rows, image)
+    seeded_text = seed_summary(rows)
+    if seeded_text:
+        text += "\n" + seeded_text
     (out / f"{tool.name}.summary.md").write_text(text, encoding="utf-8")
     (out / f"{tool.name}.rows.json").write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
     step_summary = os.environ.get("GITHUB_STEP_SUMMARY")
