@@ -1,0 +1,70 @@
+id: k8s-secret-pem
+title: Keys and certificates inside Kubernetes manifests
+summary: >
+  A deployment directory in which no key is a file of its own. An RSA-3072
+  key and certificate sit base64-encoded in a kubernetes.io/tls Secret, a
+  P-256 client key and certificate in a kubeconfig, a P-384 CA certificate as
+  indented PEM in a ConfigMap, and an Ed25519 signing key as indented PEM in
+  a Secret's stringData. A tool that looks for PEM headers at the start of a
+  line, or for key files by name, sees none of the six.
+targets:
+  - vantage: filesystem
+    ref: image
+assets:
+  - id: secret-tls-key
+    kind: key
+    algorithm: RSA
+    parameter: "3072"
+    quantum_vulnerable: true
+    note: data/tls.key, base64 of a PKCS#8 PEM key.
+    seen_from:
+      - vantage: filesystem
+        locator: /srv/deploy/tls-secret.yaml
+  - id: secret-tls-cert
+    kind: certificate
+    algorithm: RSA
+    parameter: "3072"
+    quantum_vulnerable: true
+    note: data/tls.crt, base64 of a PEM certificate. Self-signed, sha256WithRSAEncryption.
+    seen_from:
+      - vantage: filesystem
+        locator: /srv/deploy/tls-secret.yaml
+  - id: kubeconfig-client-key
+    kind: key
+    algorithm: EC
+    parameter: P-256
+    quantum_vulnerable: true
+    note: users/deployer/client-key-data, base64 of a PKCS#8 PEM key.
+    seen_from:
+      - vantage: filesystem
+        locator: /srv/deploy/kubeconfig
+  - id: kubeconfig-client-cert
+    kind: certificate
+    algorithm: EC
+    parameter: P-256
+    quantum_vulnerable: true
+    note: users/deployer/client-certificate-data, base64 of a PEM certificate. Self-signed, ecdsa-with-SHA256.
+    seen_from:
+      - vantage: filesystem
+        locator: /srv/deploy/kubeconfig
+  - id: configmap-ca-cert
+    kind: certificate
+    algorithm: EC
+    parameter: P-384
+    quantum_vulnerable: true
+    note: data/ca.crt, PEM indented four spaces in a block scalar. Self-signed, ecdsa-with-SHA384. Its private key is not in the image.
+    seen_from:
+      - vantage: filesystem
+        locator: /srv/deploy/ca-configmap.yaml
+  - id: stringdata-signing-key
+    kind: key
+    algorithm: Ed25519
+    quantum_vulnerable: true
+    note: stringData/signing.key, PKCS#8 PEM indented four spaces in a block scalar.
+    seen_from:
+      - vantage: filesystem
+        locator: /srv/deploy/signing-secret.yaml
+notes: >
+  The manifests are written by build.sh, so no key material is in this
+  repository. The kubeconfig points at kubernetes.invalid; there is no
+  cluster.
