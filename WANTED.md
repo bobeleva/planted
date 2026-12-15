@@ -9,7 +9,7 @@ the same case.
 Network
 
 - SSH server: host keys of several types, and the key-exchange algorithms it offers
-- hybrid ML-KEM key exchange in nginx, HAProxy or Envoy, not only `openssl s_server`
+- hybrid ML-KEM key exchange in HAProxy or Envoy, not only nginx and `openssl s_server`
 - a server that is configured for a post-quantum group but falls back for every real client
 - IPsec/IKE (strongSwan) and WireGuard configurations
 
@@ -18,7 +18,8 @@ Filesystem
 - SSH user keys and `authorized_keys`
 - a CMS/PKCS#7 signed file, with its signer and digest algorithms
 - a certificate whose EC public key uses a compressed point
-- a JKS keystore next to the PKCS#12 one
+- a BCFKS or BKS (BouncyCastle) keystore
+- a Kubernetes Secret whose value is base64 of DER, or of a keystore, not of PEM
 - an OpenPGP keyring
 - DNSSEC zone keys
 
@@ -36,6 +37,7 @@ Config
 - `java.security` and JVM flags that choose algorithms
 - an algorithm chosen by an environment variable
 - JWT settings (`RS256`, `ES256`) in an application configuration file
+- TLS settings in Apache httpd and HAProxy configuration files
 
 Binary
 

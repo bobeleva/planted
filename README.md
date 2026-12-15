@@ -8,7 +8,7 @@ found. It cannot report what it did not see. Planted is a set of small systems
 in which the cryptography is known in advance, so a tool's findings can be
 compared with the truth instead of with another tool.
 
-Status: v0. Six cases, one adapter, no published results yet.
+Status: v0. Nine cases, one adapter, no published results yet.
 
 ## What a case is
 
@@ -43,8 +43,11 @@ was given.
 | --- | --- | --- |
 | `tls-rsa2048` | TLS 1.3 server, RSA-2048 certificate, X25519 and P-256 key exchange | filesystem, network |
 | `tls-hybrid-mlkem-config` | TLS 1.3 server with X25519MLKEM768 set in `openssl.cnf`, X25519 fallback, P-256 certificate | config, filesystem, network |
+| `tls-nginx-hybrid-mlkem` | nginx with X25519MLKEM768 set in `nginx.conf`, X25519 fallback, P-384 certificate | config, filesystem, network |
 | `keys-on-disk` | EC P-256 keys in PKCS#8 and SEC1, Ed25519, RSA-4096, a P-256 certificate | filesystem |
 | `keystore-java` | PKCS#12 keystore with an RSA-3072 and a P-384 key | filesystem |
+| `keystore-jks-jceks` | JKS store with an RSA-2048 key, JCEKS store with a P-256 key, PKCS#12 trust store with a P-384 certificate | filesystem |
+| `k8s-secret-pem` | Keys and certificates inside Kubernetes manifests: base64 in a TLS Secret and a kubeconfig, indented PEM in a ConfigMap and in `stringData` | filesystem |
 | `code-python` | Python calls for RSA-2048, ECDSA P-256, AES-256-GCM, SHA-256 | source |
 | `code-node` | Node.js `node:crypto` calls for RSA-2048, ECDSA P-256, AES-256-GCM, SHA-256 | source |
 
@@ -92,6 +95,23 @@ its own; they do not count for the planted keys.
 `extra` counts findings of a family that is not planted in the case, and
 `elsewhere` counts findings at places where nothing is planted. Neither is an
 error count: base images carry cryptography of their own.
+
+## What two tools both missed
+
+When two tools have been run on one case, the overlap between what each found
+gives an estimate of what neither found (capture-recapture, Chapman's
+estimator):
+
+```sh
+python -m planted.completeness theia.json cdxgen.json
+```
+
+It prints the estimate twice: against the truth of the case, where the error
+of the estimate is known, and from the two findings files alone, which is all
+there is on a system with no truth. The estimate holds only if the tools miss
+independently. Two tools that read the same kinds of file agree with each
+other and miss the same things, and the estimate then says that nothing is
+left. The first comparison says by how much.
 
 ## Run a tool's image against the cases
 
