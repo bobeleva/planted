@@ -17,13 +17,13 @@ def test_every_tool_says_what_it_takes_and_where_its_command_is_documented():
 
 def test_summary_lists_scored_and_unscored_cases():
     rows = [
-        {"case": "a", "given": ["filesystem"], "status": "scored", "in_view": 2, "exact": ["x"], "found": [],
-         "missed": ["y"], "extra": 0},
+        {"case": "a", "given": ["filesystem"], "status": "scored", "in_view": 3, "exact": ["x"], "found": [],
+         "noticed": ["z"], "missed": ["y"], "extra": 0},
         {"case": "b", "given": [], "status": "not applicable"},
     ]
     text = summary(rows, "example@sha256:0")
-    assert "| a | filesystem | 2 | 1 | 0 | y | 0 | |" in text
-    assert "| b | nothing | | | | | | not applicable |" in text
+    assert "| a | filesystem | 3 | 1 | 0 | z | y | 0 | |" in text
+    assert "| b | nothing | | | | | | | not applicable |" in text
 
 
 def test_absolute_symlinks_are_kept_inside_the_unpacked_tree(tmp_path):
@@ -75,31 +75,58 @@ def test_cdxgen_is_run_with_its_documented_cbom_command(tmp_path):
     assert source[source.index("--entrypoint") + 1] == "cbom"
 
 
+def test_cdxgen_plain_gives_the_file_system_to_the_source_tree_command(tmp_path):
+    tool = TOOLS["cdxgen-plain"]
+    assert tool.takes == {"filesystem"}
+    assert tool.product == "cdxgen" and tool.image == TOOLS["cdxgen"].image
+    rootfs, _ = tool.command("image@sha256:0", tmp_path, tmp_path, ["filesystem"])
+    assert rootfs[rootfs.index("image@sha256:0") + 1:] == ["-o", "/out/bom.json", "/app"]
+    assert "-t rootfs" in tool.note
+
+
+def test_seed_lines_give_one_line_for_each_seed():
+    from scan.run import seed_lines
+
+    text = seed_lines({"outcomes": [
+        {"id": "seed-001", "form": "pem-cert", "stratum": "apart", "place": "/srv/app/tls.crt", "outcome": "missed"},
+        {"id": "seed-002", "form": "pkcs12", "stratum": "beside", "place": "/etc/ssl/certs/keystore.p12",
+         "outcome": "noticed"},
+    ]})
+    assert "seed-001 missed  pem-cert     apart  /srv/app/tls.crt" in text
+    assert "seed-002 noticed pkcs12       beside /etc/ssl/certs/keystore.p12" in text
+
+
 def test_seed_summary_pools_the_cases():
     from scan.run import seed_summary
 
-    def part(planted, seen, exact):
-        return {"planted": planted, "seen": seen, "exact": exact}
+    def part(planted, seen, exact, noticed=0):
+        return {"planted": planted, "seen": seen, "exact": exact, "noticed": noticed}
 
     rows = [
         {"case": "a", "status": "scored", "seeds": {
             "overall": part(4, 2, 1),
             "by_stratum": {"beside": part(2, 2, 1), "apart": part(2, 0, 0)},
-            "by_form": {"pem-key": part(2, 2, 1), "pkcs12": part(2, 0, 0)},
+            "by_form": {"pem-key": part(2, 2, 1), "pkcs12": part(2, 0, 0, 2)},
+            "by_directory": {"/etc/ssl": part(2, 2, 1), "/srv/app": part(2, 0, 0, 2)},
         }},
         {"case": "b", "status": "scored", "seeds": {
             "overall": part(2, 1, 1),
             "by_stratum": {"beside": part(2, 1, 1)},
             "by_form": {"pem-key": part(2, 1, 1)},
+            "by_directory": {"/etc/ssl": part(2, 1, 1)},
         }},
         {"case": "c", "status": "not applicable"},
     ]
     text = seed_summary(rows)
-    assert "| a | 2 of 4 (0.15 to 0.85) | 1 | 2 of 2 (0.34 to 1.00) | 0 of 2 (0.00 to 0.66) |" in text
-    assert "| b | 1 of 2 (0.10 to 0.91) | 1 | 1 of 2 (0.10 to 0.91) | none planted |" in text
-    assert "| **all cases** | 3 of 6 (0.19 to 0.81) | 2 | 3 of 4 (0.30 to 0.95) | 0 of 2 (0.00 to 0.66) |" in text
-    assert "| pem-key | 3 of 4 (0.30 to 0.95) | 2 |" in text
-    assert "| pkcs12 | 0 of 2 (0.00 to 0.66) | 0 |" in text
+    rows[0]["seeds"]["overall"]["noticed"] = 2
+    text = seed_summary(rows)
+    assert "| a | 2 of 4 (0.15 to 0.85) | 1 | 2 | 2 of 2 (0.34 to 1.00) | 0 of 2 (0.00 to 0.66) |" in text
+    assert "| b | 1 of 2 (0.10 to 0.91) | 1 | 0 | 1 of 2 (0.10 to 0.91) | none planted |" in text
+    assert "| **all cases** | 3 of 6 (0.19 to 0.81) | 2 | 2 | 3 of 4 (0.30 to 0.95) | 0 of 2 (0.00 to 0.66) |" in text
+    assert "| pem-key | 3 of 4 (0.30 to 0.95) | 2 | 0 |" in text
+    assert "| pkcs12 | 0 of 2 (0.00 to 0.66) | 0 | 2 |" in text
+    assert "| `/etc/ssl` | 3 of 4 (0.30 to 0.95) | 0 |" in text
+    assert "| `/srv/app` | 0 of 2 (0.00 to 0.66) | 2 |" in text
     assert "| c |" not in text
 
 

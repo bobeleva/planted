@@ -2,7 +2,7 @@
 
     python -m scan.run --tool cbomkit-theia --out out
     python -m scan.run --tool cdxgen --case keystore-java --out out
-    python -m scan.run --tool cbomkit-theia --seeds 24 --out out-seeded
+    python -m scan.run --tool cbomkit-theia --seeds 40 --out out-seeded
 
 For each case the tool is given what `case.yaml` lists as a target and the tool
 can take: a source directory, or the file system of the built image, exported
@@ -45,6 +45,10 @@ class Tool:
     takes: frozenset[str]
     #: where the documented command comes from
     documented_at: str
+    #: the name the tool writes into its own output, when it is not `name`
+    product: str = ""
+    #: said under the tool's name in the summary: what is particular about this way of running it
+    note: str = ""
 
     def command(self, image: str, target: Path, out_dir: Path, given: list[str]) -> tuple[list[str], Path | None]:
         """The docker command, and the file the tool writes (None: it writes to stdout).
@@ -64,15 +68,25 @@ class CbomkitTheia(Tool):
         )
 
 
+@dataclass(frozen=True)
 class Cdxgen(Tool):
     """cdxgen's `cbom` command, as docs/PQC_MIGRATION.md gives it:
 
         cbom -o cbom.json .               # source tree: code, config, keys
         cbom -t rootfs -o rootfs.json .   # unpacked rootfs / image contents
+
+    The rootfs command reads certificates in the locations its documentation
+    lists (CA stores, server configuration, Java truststores, language
+    bundles) and in the directories where packages live. A key in /srv or in
+    /etc/tls is in none of them. With `rootfs=False` the first command is
+    given the exported file system as if it were a source tree, so that the
+    two can be read side by side.
     """
 
+    rootfs: bool = True
+
     def command(self, image: str, target: Path, out_dir: Path, given: list[str]) -> tuple[list[str], Path | None]:
-        kind = [] if given == ["source"] else ["-t", "rootfs"]
+        kind = [] if given == ["source"] or not self.rootfs else ["-t", "rootfs"]
         return (
             ["docker", "run", "--rm", "--entrypoint", "cbom",
              "-v", f"{target}:/app:rw", "-v", f"{out_dir}:/out:rw",
@@ -96,6 +110,16 @@ TOOLS: dict[str, Tool] = {
         image="ghcr.io/cdxgen/cdxgen:13.9.0",
         takes=frozenset({"filesystem", "source"}),
         documented_at="https://github.com/cdxgen/cdxgen/blob/master/docs/PQC_MIGRATION.md",
+    ),
+    "cdxgen-plain": Cdxgen(
+        name="cdxgen-plain",
+        product="cdxgen",
+        image="ghcr.io/cdxgen/cdxgen:13.9.0",
+        takes=frozenset({"filesystem"}),
+        documented_at="https://github.com/cdxgen/cdxgen/blob/master/docs/PQC_MIGRATION.md",
+        rootfs=False,
+        note="`cbom` without `-t rootfs` on the exported file system. The documentation gives this command "
+             "for a source tree and `cbom -t rootfs` for an unpacked image; the row `cdxgen` is that one.",
     ),
 }
 
@@ -216,7 +240,7 @@ def run_case(tool: Tool, image: str, image_version: str, case_dir: Path, out: Pa
             row["stderr_tail"] = proc.stderr[-2000:]
             return row
 
-        version = tool_version_from_cbom(cbom, tool.name) or image_version
+        version = tool_version_from_cbom(cbom, tool.product or tool.name) or image_version
         findings = {
             "tool": tool.name,
             "version": version,
@@ -238,11 +262,14 @@ def run_case(tool: Tool, image: str, image_version: str, case_dir: Path, out: Pa
             (dest / f"{case_dir.name}.seeds.json").write_text(json.dumps(seeded, indent=2) + "\n", encoding="utf-8")
             (dest / f"{case_dir.name}.seed-recall.json").write_text(
                 json.dumps(seed_result, indent=2) + "\n", encoding="utf-8")
-            row["seeds"] = {key: seed_result[key] for key in ("overall", "by_stratum", "by_form")}
+            row["seeds"] = {
+                key: seed_result[key] for key in ("overall", "by_stratum", "by_form", "by_directory")
+            }
+            print(seed_lines(seed_result), file=sys.stderr, flush=True)
         row.update(status="scored", version=version, given=given, **{
             k: result[k]
-            for k in ("in_view", "exact", "found", "missed", "missed_quantum_vulnerable", "extra", "elsewhere",
-                      "unrecognised")
+            for k in ("in_view", "exact", "found", "noticed", "missed", "missed_quantum_vulnerable", "extra",
+                      "elsewhere", "unrecognised")
         })
         return row
     finally:
@@ -289,22 +316,35 @@ def raw_at_planted(cbom: dict, manifest: dict, given: list[str], per_asset: int 
     return "\n".join(lines)
 
 
+def seed_lines(seed_result: dict) -> str:
+    """One line for each seed, for the log: what the tool did with it and where it lay."""
+    lines = ["  seeds, one by one:"]
+    for entry in seed_result["outcomes"]:
+        lines.append(
+            f"    {entry['id']} {entry['outcome']:<7} {entry['form']:<12} {entry['stratum']:<6} {entry['place']}"
+        )
+    return "\n".join(lines)
+
+
 def summary(rows: list[dict], image: str) -> str:
     lines = [
         f"Image: `{image}`",
         "",
-        "| Case | Given | In view | Exact | Found | Missed | Extra | Note |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+        "Noticed: the tool listed the file and named no algorithm of the planted family.",
+        "",
+        "| Case | Given | In view | Exact | Found | Noticed | Missed | Extra | Note |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for row in rows:
         if row["status"] == "scored":
+            noticed = ", ".join(row.get("noticed", [])) or "none"
             missed = ", ".join(row["missed"]) or "none"
             lines.append(
                 f"| {row['case']} | {', '.join(row['given'])} | {row['in_view']} | {len(row['exact'])} "
-                f"| {len(row['found'])} | {missed} | {row['extra']} | |"
+                f"| {len(row['found'])} | {noticed} | {missed} | {row['extra']} | |"
             )
         else:
-            lines.append(f"| {row['case']} | {', '.join(row['given']) or 'nothing'} | | | | | | {row['status']} |")
+            lines.append(f"| {row['case']} | {', '.join(row['given']) or 'nothing'} | | | | | | | {row['status']} |")
     return "\n".join(lines) + "\n"
 
 
@@ -315,11 +355,11 @@ def _pooled(rows: list[dict], group: str | None = None) -> dict[str, dict]:
         seeds = row.get("seeds")
         if not seeds:
             continue
-        parts = seeds[group] if group else {"all": seeds["overall"]}
+        parts = seeds.get(group, {}) if group else {"all": seeds["overall"]}
         for name, part in parts.items():
-            total = totals.setdefault(name, {"planted": 0, "seen": 0, "exact": 0})
+            total = totals.setdefault(name, {"planted": 0, "seen": 0, "exact": 0, "noticed": 0})
             for key in total:
-                total[key] += part[key]
+                total[key] += part.get(key, 0)
     return totals
 
 
@@ -337,9 +377,10 @@ def seed_summary(rows: list[dict]) -> str:
     lines = [
         "Seeds: known keys and certificates planted into each exported file system before the scan.",
         "Seen is the family reported at the seed's place; the bracket is the 95% Wilson interval.",
+        "Noticed is a seed whose file the tool listed without naming an algorithm of its family.",
         "",
-        "| Case | Seen | Exact | Beside existing key material | Apart from it |",
-        "| --- | --- | --- | --- | --- |",
+        "| Case | Seen | Exact | Noticed | Beside existing key material | Apart from it |",
+        "| --- | --- | --- | --- | --- | --- |",
     ]
     for row in rows:
         seeds = row.get("seeds")
@@ -349,18 +390,31 @@ def seed_summary(rows: list[dict]) -> str:
         empty = {"planted": 0, "seen": 0}
         lines.append(
             f"| {row['case']} | {_share(seeds['overall'])} | {seeds['overall']['exact']} "
+            f"| {seeds['overall'].get('noticed', 0)} "
             f"| {_share(strata.get('beside', empty))} | {_share(strata.get('apart', empty))} |"
         )
     everything = _pooled(rows)["all"]
     strata = _pooled(rows, "by_stratum")
     empty = {"planted": 0, "seen": 0}
     lines.append(
-        f"| **all cases** | {_share(everything)} | {everything['exact']} "
+        f"| **all cases** | {_share(everything)} | {everything['exact']} | {everything['noticed']} "
         f"| {_share(strata.get('beside', empty))} | {_share(strata.get('apart', empty))} |"
     )
-    lines += ["", "| Form of seed | Seen | Exact |", "| --- | --- | --- |"]
+    lines += ["", "| Form of seed | Seen | Exact | Noticed |", "| --- | --- | --- | --- |"]
     for form, part in sorted(_pooled(rows, "by_form").items()):
-        lines.append(f"| {form} | {_share(part)} | {part['exact']} |")
+        lines.append(f"| {form} | {_share(part)} | {part['exact']} | {part['noticed']} |")
+    directories = _pooled(rows, "by_directory")
+    if directories:
+        lines += [
+            "",
+            "By directory, over all cases. A tool that reads only the directories on a list of its own",
+            "finds the seeds inside them and none outside.",
+            "",
+            "| Directory | Seen | Noticed |",
+            "| --- | --- | --- |",
+        ]
+        for directory, part in sorted(directories.items()):
+            lines.append(f"| `{directory}` | {_share(part)} | {part['noticed']} |")
     return "\n".join(lines) + "\n"
 
 
@@ -393,7 +447,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(row), file=sys.stderr, flush=True)
         rows.append(row)
 
-    text = f"## {tool.name}\n\n" + summary(rows, image)
+    text = f"## {tool.name}\n\n" + (tool.note + "\n\n" if tool.note else "") + summary(rows, image)
     seeded_text = seed_summary(rows)
     if seeded_text:
         text += "\n" + seeded_text

@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tool: [cbomkit-theia, cdxgen]
+        tool: [cbomkit-theia, cdxgen, cdxgen-plain]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
