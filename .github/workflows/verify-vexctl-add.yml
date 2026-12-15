@@ -1,0 +1,38 @@
+name: verify-vexctl-add
+
+# Side-branch verification, not for main: does `vexctl add` change the
+# timestamps (and so the effective status) of statements it did not touch?
+# Runs the same scenario against vexctl v0.4.4 and vexctl main.
+on:
+  push:
+    branches: [verify/vexctl-add]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Toolchain and upstream refs
+        run: |
+          go version
+          python3 --version
+          git ls-remote https://github.com/openvex/vexctl refs/heads/main refs/tags/v0.4.4 'refs/tags/v0.4.4^{}'
+      - name: Build vexctl v0.4.4
+        run: bash verify/vexctl-add/build.sh v0.4.4 "$RUNNER_TEMP/tools/v0.4.4"
+      - name: Build vexctl main
+        run: bash verify/vexctl-add/build.sh main "$RUNNER_TEMP/tools/main"
+      - name: Scenario on v0.4.4
+        run: bash verify/vexctl-add/scenario.sh v0.4.4 "$RUNNER_TEMP/tools/v0.4.4" "$RUNNER_TEMP/verdicts.txt"
+      - name: Scenario on main
+        run: bash verify/vexctl-add/scenario.sh main "$RUNNER_TEMP/tools/main" "$RUNNER_TEMP/verdicts.txt"
+      - name: Verdicts
+        if: always()
+        run: cat "$RUNNER_TEMP/verdicts.txt" || true
