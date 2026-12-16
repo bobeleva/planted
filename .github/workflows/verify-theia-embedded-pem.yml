@@ -1,0 +1,99 @@
+name: verify-theia-embedded-pem
+
+# Side-branch verification, not for main: the proposed fix for the second half
+# of cbomkit/cbomkit-theia#291 (PEM indented in YAML or escaped in JSON),
+# verify/theia-embedded-pem/fix-291-embedded-pem.patch. Checks that it passes
+# theia's own CI steps, that its new tests fail without the fix, and what it
+# changes on the planted cases, against a build of the same theia main without it.
+on:
+  push:
+    branches: [verify/theia-embedded-pem]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+          cache: false
+      - name: Clone theia main twice, patch one
+        run: |
+          go version
+          git clone https://github.com/cbomkit/cbomkit-theia "$RUNNER_TEMP/theia-main"
+          sha="$(git -C "$RUNNER_TEMP/theia-main" rev-parse HEAD)"
+          echo "theia main is at $sha"
+          git clone "$RUNNER_TEMP/theia-main" "$RUNNER_TEMP/theia-patched"
+          cd "$RUNNER_TEMP/theia-patched"
+          git checkout -q "$sha"
+          git apply --check "$GITHUB_WORKSPACE/verify/theia-embedded-pem/fix-291-embedded-pem.patch"
+          git apply "$GITHUB_WORKSPACE/verify/theia-embedded-pem/fix-291-embedded-pem.patch"
+          git diff --stat
+          test -z "$(gofmt -l scanner)"
+      - name: theia's CI steps with the patch (vet, build, test, exhaustive)
+        working-directory: ${{ runner.temp }}/theia-patched
+        run: |
+          go mod download
+          go vet ./...
+          go build -v ./...
+          go test ./...
+          go run github.com/nishanths/exhaustive/cmd/exhaustive@v0.18.0 -typeonly '(^|\.)BOMVersion$' ./...
+      - name: The new tests, verbose
+        working-directory: ${{ runner.temp }}/theia-patched
+        run: go test ./scanner/... -run 'EmbeddedPEM' -v 2>&1 | grep -E '^(=== RUN|--- |    --- |ok|FAIL|PASS)'
+      - name: Control - the new tests fail without the fix
+        working-directory: ${{ runner.temp }}/theia-patched
+        run: |
+          cp scanner/pem/pem.go "$RUNNER_TEMP/pem.go.fixed"
+          python3 -I - <<'PY'
+          p = "scanner/pem/pem.go"
+          s = open(p).read()
+          old = "rest := unwrapEmbeddedPEM(raw)"
+          assert s.count(old) == 1
+          open(p, "w").write(s.replace(old, "rest := raw"))
+          PY
+          if go test ./scanner/... -run 'EmbeddedPEM' -v > "$RUNNER_TEMP/control.log" 2>&1; then
+            cat "$RUNNER_TEMP/control.log"; echo "CONTROL FAILED: the new tests pass without the fix"; exit 1
+          fi
+          grep -E -- '--- (PASS|FAIL)' "$RUNNER_TEMP/control.log"
+          for t in 'TestIssue291_EmbeddedPEMCertificates' 'TestIssue291_EmbeddedPEMPrivateKeys' \
+                   'TestParsePEMToBlocksFindsEmbeddedPEM/YAML_block_scalar ' 'TestParsePEMToBlocksFindsEmbeddedPEM/JSON_string '; do
+            grep -q -- "--- FAIL: $t" "$RUNNER_TEMP/control.log" || { echo "expected FAIL: $t"; exit 1; }
+          done
+          for t in 'TestParsePEMToBlocksFindsEmbeddedPEM/flush_left ' 'TestParsePEMToBlocksFindsEmbeddedPEM/text_without_a_BEGIN_line_is_returned_unchanged '; do
+            grep -q -- "--- PASS: $t" "$RUNNER_TEMP/control.log" || { echo "expected PASS: $t"; exit 1; }
+          done
+          echo "CONTROL OK: the embedded cases fail without the fix, flush-left PEM passes"
+          cp "$RUNNER_TEMP/pem.go.fixed" scanner/pem/pem.go
+      - name: Build both images with theia's Dockerfile
+        run: |
+          docker build -q -t theia-main:local "$RUNNER_TEMP/theia-main"
+          docker build -q -t theia-patched:local "$RUNNER_TEMP/theia-patched"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - name: Scan every case with both builds
+        run: |
+          python -I verify/theia-embedded-pem/scan_with_image.py theia-main:local --out "$RUNNER_TEMP/out-main" 2> "$RUNNER_TEMP/main.log"
+          python -I verify/theia-embedded-pem/scan_with_image.py theia-patched:local --out "$RUNNER_TEMP/out-patched" 2> "$RUNNER_TEMP/patched.log"
+          echo "### what moved, main -> patched"
+          python -I verify/theia-embedded-pem/compare_rows.py "$RUNNER_TEMP/out-main/cbomkit-theia.rows.json" "$RUNNER_TEMP/out-patched/cbomkit-theia.rows.json"
+      - name: Seeded scan with both builds (24 seeds, rng 0, as in run 49572438727)
+        run: |
+          python -I verify/theia-embedded-pem/scan_with_image.py theia-main:local --seeds 24 --rng 0 --out "$RUNNER_TEMP/seed-main" 2> "$RUNNER_TEMP/seed-main.log"
+          python -I verify/theia-embedded-pem/scan_with_image.py theia-patched:local --seeds 24 --rng 0 --out "$RUNNER_TEMP/seed-patched" 2> "$RUNNER_TEMP/seed-patched.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-theia-embedded-pem
+          path: |
+            ${{ runner.temp }}/out-*
+            ${{ runner.temp }}/seed-*
+            ${{ runner.temp }}/*.log
