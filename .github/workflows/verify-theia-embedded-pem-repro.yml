@@ -1,0 +1,35 @@
+name: verify-theia-embedded-pem-repro
+
+# Side-branch verification, not for main: the reproduction from
+# cbomkit/cbomkit-theia#291 with theia main and with main plus
+# verify/theia-embedded-pem/fix-291-embedded-pem.patch, for the CLI example in the PR.
+on:
+  push:
+    branches: [verify/theia-embedded-pem]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+          cache: false
+      - name: Build theia main and theia main with the patch
+        run: |
+          git clone https://github.com/cbomkit/cbomkit-theia "$RUNNER_TEMP/theia"
+          cd "$RUNNER_TEMP/theia"
+          echo "theia main is at $(git rev-parse HEAD)"
+          go build -o "$RUNNER_TEMP/theia-main" .
+          git apply "$GITHUB_WORKSPACE/verify/theia-embedded-pem/fix-291-embedded-pem.patch"
+          go build -o "$RUNNER_TEMP/theia-patched" .
+          openssl version
+      - name: Reproduction from #291, main
+        run: bash verify/theia-embedded-pem/repro-291.sh "$RUNNER_TEMP/theia-main" "$RUNNER_TEMP/repro-main"
+      - name: Reproduction from #291, with the patch
+        run: bash verify/theia-embedded-pem/repro-291.sh "$RUNNER_TEMP/theia-patched" "$RUNNER_TEMP/repro-patched"
