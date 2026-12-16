@@ -1,0 +1,90 @@
+name: verify-vexctl-add-fix
+
+# Side-branch verification, not for main: does the proposed fix for
+# openvex/vexctl#532 (verify/vexctl-add/fix-532.patch) pass vexctl's own
+# tests and linter, does its new test fail without the fix, and does the
+# scenario from verify/vexctl-add stop reproducing on the patched build?
+on:
+  push:
+    branches: [verify/vexctl-add-fix]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Clone vexctl main and apply the patch
+        run: |
+          go version
+          git clone https://github.com/openvex/vexctl "$RUNNER_TEMP/vexctl"
+          cd "$RUNNER_TEMP/vexctl"
+          echo "vexctl main is at $(git rev-parse HEAD)"
+          git apply --check "$GITHUB_WORKSPACE/verify/vexctl-add/fix-532.patch"
+          git apply "$GITHUB_WORKSPACE/verify/vexctl-add/fix-532.patch"
+          git diff --stat
+          test -z "$(gofmt -l internal/cmd)"
+      - name: vexctl's tests with the patch (as in their CI)
+        working-directory: ${{ runner.temp }}/vexctl
+        run: go test -race -v ./...
+      - name: golangci-lint with the patch (version from their verify.yaml)
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.14
+          working-directory: ${{ runner.temp }}/vexctl
+      - name: Control - the new test fails when undated statements take last_updated again
+        working-directory: ${{ runner.temp }}/vexctl
+        run: |
+          cp internal/cmd/add.go "$RUNNER_TEMP/add.go.fixed"
+          python3 -I - <<'PY'
+          p = "internal/cmd/add.go"
+          s = open(p).read()
+          old = "\tinherited := doc.Timestamp\n\tif inherited == nil {"
+          new = "\tinherited := doc.Timestamp\n\tif doc.LastUpdated != nil {"
+          assert s.count(old) == 1
+          open(p, "w").write(s.replace(old, new))
+          PY
+          git diff --stat
+          if go test ./internal/cmd/ -run 'TestPinStatementDates' -v > "$RUNNER_TEMP/control.log" 2>&1; then
+            cat "$RUNNER_TEMP/control.log"
+            echo "CONTROL FAILED: the new test passes with the old behaviour"
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/control.log"
+          grep -q -- '--- FAIL: TestPinStatementDates/with_last_updated' "$RUNNER_TEMP/control.log"
+          grep -q -- '--- PASS: TestPinStatementDates/without_last_updated' "$RUNNER_TEMP/control.log"
+          grep -q -- '--- PASS: TestPinStatementDatesRejectsLaterStatements' "$RUNNER_TEMP/control.log"
+          echo "CONTROL OK: only the with_last_updated case fails without the fix"
+          cp "$RUNNER_TEMP/add.go.fixed" internal/cmd/add.go
+      - name: Build the patched vexctl and the go-vex helper
+        run: |
+          out="$RUNNER_TEMP/tools/patched"
+          mkdir -p "$out"
+          (cd "$RUNNER_TEMP/vexctl" && go build -o "$out/vexctl" .)
+          govex="$(go version -m "$out/vexctl" | awk '$1=="dep" && $2=="github.com/openvex/go-vex" {print $3}')"
+          echo "go-vex in the patched build: ${govex:?not found}"
+          tmp="$(mktemp -d)"
+          cp verify/vexctl-add/govex-effective/main.go "$tmp/"
+          cd "$tmp"
+          go mod init verify/govex-effective
+          go get "github.com/openvex/go-vex/pkg/vex@$govex"
+          go build -o "$out/govex-effective" .
+      - name: Build vexctl main, unpatched
+        run: bash verify/vexctl-add/build.sh main "$RUNNER_TEMP/tools/main"
+      - name: Scenario on main, unpatched
+        run: bash verify/vexctl-add/scenario.sh main "$RUNNER_TEMP/tools/main" "$RUNNER_TEMP/verdicts.txt"
+      - name: Scenario on the patched build
+        run: bash verify/vexctl-add/scenario.sh patched "$RUNNER_TEMP/tools/patched" "$RUNNER_TEMP/verdicts.txt"
+      - name: Verdicts
+        if: always()
+        run: |
+          cat "$RUNNER_TEMP/verdicts.txt" || true
+          grep -F 'RESULT main: REPRODUCED' "$RUNNER_TEMP/verdicts.txt"
+          grep -F 'RESULT patched: NOT REPRODUCED' "$RUNNER_TEMP/verdicts.txt"
