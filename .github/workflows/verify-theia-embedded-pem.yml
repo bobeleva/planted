@@ -66,7 +66,7 @@ jobs:
                    'TestParsePEMToBlocksFindsEmbeddedPEM/YAML_block_scalar ' 'TestParsePEMToBlocksFindsEmbeddedPEM/JSON_string '; do
             grep -q -- "--- FAIL: $t" "$RUNNER_TEMP/control.log" || { echo "expected FAIL: $t"; exit 1; }
           done
-          for t in 'TestParsePEMToBlocksFindsEmbeddedPEM/flush_left ' 'TestParsePEMToBlocksFindsEmbeddedPEM/text_without_a_BEGIN_line_is_returned_unchanged '; do
+          for t in 'TestParsePEMToBlocksFindsEmbeddedPEM/flush_left ' 'TestParsePEMToBlocksFindsEmbeddedPEM/text_without_BEGIN_and_END_markers_is_returned_unchanged '; do
             grep -q -- "--- PASS: $t" "$RUNNER_TEMP/control.log" || { echo "expected PASS: $t"; exit 1; }
           done
           echo "CONTROL OK: the embedded cases fail without the fix, flush-left PEM passes"
