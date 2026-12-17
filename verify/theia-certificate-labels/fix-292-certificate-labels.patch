@@ -12,10 +12,10 @@ index ea6ab36..6cd9811 100644
  	BlockTypeEncryptedPrivateKey BlockType = "ENCRYPTED PRIVATE KEY"
  	BlockTypePublicKey           BlockType = "PUBLIC KEY"
 diff --git a/scanner/plugins/certificates/certificate_test.go b/scanner/plugins/certificates/certificate_test.go
-index d22d041..cc32c51 100644
+index d22d041..4ed1a32 100644
 --- a/scanner/plugins/certificates/certificate_test.go
 +++ b/scanner/plugins/certificates/certificate_test.go
-@@ -674,6 +674,117 @@ func TestIssue256_PKCS7BundleKeepsReadableCertificates(t *testing.T) {
+@@ -674,6 +674,118 @@ func TestIssue256_PKCS7BundleKeepsReadableCertificates(t *testing.T) {
  	}
  }
  
@@ -39,7 +39,8 @@ index d22d041..cc32c51 100644
 +	})
 +	require.NoError(t, err)
 +	trustedDER := append(append([]byte{}, der...), trustSettings...)
-+	// Settings with every kind of field a trust store uses: trusted and rejected purposes and an alias.
++	// Fuller settings, as "openssl x509 -trustout -addtrust serverAuth -addtrust clientAuth
++	// -addreject emailProtection -setalias" writes them: trusted and rejected purposes and an alias.
 +	fullSettings, err := asn1.Marshal(struct {
 +		Trust  []asn1.ObjectIdentifier
 +		Reject []asn1.ObjectIdentifier `asn1:"tag:0"`
