@@ -1,0 +1,1 @@
+fix(certificates): read TRUSTED CERTIFICATE and X509 CERTIFICATE PEM blocks
