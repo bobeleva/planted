@@ -1,0 +1,111 @@
+name: verify-theia-certificate-labels
+
+# Side-branch verification, not for main: the proposed fix for
+# cbomkit/cbomkit-theia#292 (PEM labels TRUSTED CERTIFICATE and X509 CERTIFICATE),
+# verify/theia-certificate-labels/fix-292-certificate-labels.patch. Checks that it
+# passes theia's own CI steps, that its new test fails without the fix, what the
+# reproduction from the issue and the ubi9 trust store give with and without it,
+# and that the planted cases do not move.
+on:
+  push:
+    branches: [verify/theia-certificate-labels]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+          cache: false
+      - name: Clone theia main twice, patch one
+        run: |
+          go version
+          git clone https://github.com/cbomkit/cbomkit-theia "$RUNNER_TEMP/theia-main"
+          sha="$(git -C "$RUNNER_TEMP/theia-main" rev-parse HEAD)"
+          echo "theia main is at $sha"
+          git clone "$RUNNER_TEMP/theia-main" "$RUNNER_TEMP/theia-patched"
+          cd "$RUNNER_TEMP/theia-patched"
+          git apply --check "$GITHUB_WORKSPACE/verify/theia-certificate-labels/fix-292-certificate-labels.patch"
+          git apply "$GITHUB_WORKSPACE/verify/theia-certificate-labels/fix-292-certificate-labels.patch"
+          git diff --stat
+          test -z "$(gofmt -l scanner)"
+      - name: theia's CI steps with the patch (vet, build, test, exhaustive)
+        working-directory: ${{ runner.temp }}/theia-patched
+        run: |
+          go mod download
+          go vet ./...
+          go build -v ./...
+          go test ./...
+          go run github.com/nishanths/exhaustive/cmd/exhaustive@v0.18.0 -typeonly '(^|\.)BOMVersion$' ./...
+      - name: The new test, verbose
+        working-directory: ${{ runner.temp }}/theia-patched
+        run: go test ./scanner/plugins/certificates/ -run 'TestIssue292' -v 2>&1 | grep -E '^(=== RUN|--- |    --- |ok|FAIL|PASS)'
+      - name: Control - the new test fails without the fix
+        working-directory: ${{ runner.temp }}/theia-patched
+        run: |
+          git stash push -q -- scanner/pem/pem.go scanner/plugins/certificates/certificates.go
+          git diff --stat
+          if go test ./scanner/plugins/certificates/ -run 'TestIssue292' -v > "$RUNNER_TEMP/control.log" 2>&1; then
+            cat "$RUNNER_TEMP/control.log"; echo "CONTROL FAILED: the new test passes without the fix"; exit 1
+          fi
+          grep -E -- '--- (PASS|FAIL)' "$RUNNER_TEMP/control.log"
+          for c in trusted.crt trusted-roots trusted-without-settings.pem legacy.pem legacy-roots all-labels.crt \
+                   trusted-truncated.pem key-only.pem request-only.crt; do
+            grep -q -- "--- FAIL: TestIssue292_CertificatePEMLabels/$c " "$RUNNER_TEMP/control.log" || { echo "expected FAIL: $c"; exit 1; }
+          done
+          for c in binary.crt unreadable.crt; do
+            grep -q -- "--- PASS: TestIssue292_CertificatePEMLabels/$c " "$RUNNER_TEMP/control.log" || { echo "expected PASS: $c"; exit 1; }
+          done
+          echo "CONTROL OK: the label and quiet cases fail without the fix, binary DER and an unreadable file pass"
+          git stash pop -q
+          git diff --stat
+      - name: Build both binaries
+        run: |
+          (cd "$RUNNER_TEMP/theia-main" && go build -o "$RUNNER_TEMP/theia-main-bin" .)
+          (cd "$RUNNER_TEMP/theia-patched" && go build -o "$RUNNER_TEMP/theia-patched-bin" .)
+          openssl version
+      - name: Reproduction from #292, main
+        run: bash verify/theia-certificate-labels/repro-292.sh "$RUNNER_TEMP/theia-main-bin" "$RUNNER_TEMP/repro-main"
+      - name: Reproduction from #292, with the patch
+        run: bash verify/theia-certificate-labels/repro-292.sh "$RUNNER_TEMP/theia-patched-bin" "$RUNNER_TEMP/repro-patched"
+      - name: Copy the trust store out of ubi9/ubi-minimal
+        run: |
+          docker pull -q registry.access.redhat.com/ubi9/ubi-minimal
+          docker image inspect registry.access.redhat.com/ubi9/ubi-minimal --format '{{index .RepoDigests 0}}'
+          id="$(docker create registry.access.redhat.com/ubi9/ubi-minimal)"
+          docker cp -L "$id:/etc/pki/ca-trust/extracted" "$RUNNER_TEMP/ubi-store"
+          docker rm "$id" > /dev/null
+          find "$RUNNER_TEMP/ubi-store" -type f | sort
+      - name: ubi9 trust store, main
+        run: bash verify/theia-certificate-labels/ubi-292.sh "$RUNNER_TEMP/theia-main-bin" "$RUNNER_TEMP/ubi-store"
+      - name: ubi9 trust store, with the patch
+        run: bash verify/theia-certificate-labels/ubi-292.sh "$RUNNER_TEMP/theia-patched-bin" "$RUNNER_TEMP/ubi-store"
+      - name: Build both images with theia's Dockerfile
+        run: |
+          docker build -q -t theia-main:local "$RUNNER_TEMP/theia-main"
+          docker build -q -t theia-patched:local "$RUNNER_TEMP/theia-patched"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - name: Scan every planted case with both builds
+        run: |
+          python -I verify/theia-certificate-labels/scan_with_image.py theia-main:local --out "$RUNNER_TEMP/out-main" 2> "$RUNNER_TEMP/main.log"
+          python -I verify/theia-certificate-labels/scan_with_image.py theia-patched:local --out "$RUNNER_TEMP/out-patched" 2> "$RUNNER_TEMP/patched.log"
+          echo "### what moved, main -> patched"
+          python -I verify/theia-certificate-labels/compare_rows.py "$RUNNER_TEMP/out-main/cbomkit-theia.rows.json" "$RUNNER_TEMP/out-patched/cbomkit-theia.rows.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-theia-certificate-labels
+          path: |
+            ${{ runner.temp }}/out-*
+            ${{ runner.temp }}/repro-*
+            ${{ runner.temp }}/*.log
