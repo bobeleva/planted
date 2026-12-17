@@ -80,8 +80,15 @@ jobs:
           docker pull -q registry.access.redhat.com/ubi9/ubi-minimal
           docker image inspect registry.access.redhat.com/ubi9/ubi-minimal --format '{{index .RepoDigests 0}}'
           id="$(docker create registry.access.redhat.com/ubi9/ubi-minimal)"
-          docker cp -L "$id:/etc/pki/ca-trust/extracted" "$RUNNER_TEMP/ubi-store"
+          mkdir "$RUNNER_TEMP/ubi-root"
+          docker export "$id" | tar -x -C "$RUNNER_TEMP/ubi-root" \
+            etc/pki/ca-trust/extracted/openssl/ca-bundle.trust.crt \
+            etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem \
+            etc/pki/ca-trust/extracted/pem/email-ca-bundle.pem \
+            etc/pki/ca-trust/extracted/pem/objsign-ca-bundle.pem
           docker rm "$id" > /dev/null
+          mv "$RUNNER_TEMP/ubi-root/etc/pki/ca-trust/extracted" "$RUNNER_TEMP/ubi-store"
+          grep -c -- '-----BEGIN CERTIFICATE-----' "$RUNNER_TEMP"/ubi-store/pem/*.pem
           find "$RUNNER_TEMP/ubi-store" -type f | sort
       - name: ubi9 trust store, main
         run: bash verify/theia-certificate-labels/ubi-292.sh "$RUNNER_TEMP/theia-main-bin" "$RUNNER_TEMP/ubi-store"
