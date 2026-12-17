@@ -56,8 +56,8 @@ jobs:
             cat "$RUNNER_TEMP/control.log"; echo "CONTROL FAILED: the new test passes without the fix"; exit 1
           fi
           grep -E -- '--- (PASS|FAIL)' "$RUNNER_TEMP/control.log"
-          for c in trusted.crt trusted-roots trusted-without-settings.pem legacy.pem legacy-roots all-labels.crt \
-                   trusted-truncated.pem key-only.pem request-only.crt; do
+          for c in trusted.crt trusted-roots trusted-without-settings.pem trusted-full-settings.crt key-and-trusted.pem \
+                   legacy.pem legacy-roots all-labels.crt trusted-truncated.pem key-only.pem request-only.crt; do
             grep -q -- "--- FAIL: TestIssue292_CertificatePEMLabels/$c " "$RUNNER_TEMP/control.log" || { echo "expected FAIL: $c"; exit 1; }
           done
           for c in binary.crt unreadable.crt; do
