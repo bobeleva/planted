@@ -1,10 +1,10 @@
-fix(certificates): read TRUSTED CERTIFICATE and X509 CERTIFICATE PEM blocks
+fix(certificates): read TRUSTED and X509 CERTIFICATE PEM blocks
 
 The certificates plugin accepted only PEM blocks labelled CERTIFICATE.
 Two other labels hold X.509 certificates: X509 CERTIFICATE, a legacy
 label for the same contents, and TRUSTED CERTIFICATE, OpenSSL's form of
 a certificate followed by its trust settings (X509_AUX). RHEL, Fedora
-and UBI images ship their trust store in that form, as
+and UBI images ship a copy of their trust store in that form, as
 /etc/pki/ca-trust/extracted/openssl/ca-bundle.trust.crt. Files with a
 certificate extension fell back to DER parsing and logged "x509:
 malformed certificate"; other files gave no output.
@@ -16,6 +16,6 @@ after it are not recorded.
 A file with a certificate extension that holds PEM blocks but no
 certificate block, such as a private key or a certificate request, is
 no longer parsed as binary DER, so it no longer logs "x509: malformed
-certificate".
+certificate"; it leaves a debug line instead.
 
 Fixes #292
