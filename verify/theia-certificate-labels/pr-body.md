@@ -34,7 +34,7 @@ certificates: 3
 
 ## Verification
 
-Run in GitHub Actions on Go 1.26.11 with OpenSSL 3.5.5, against `main` at 1ff4cb2: https://github.com/bobeleva/planted/actions/runs/49987892945
+Run in GitHub Actions on Go 1.26.11 with OpenSSL 3.5.5, against `main` at 1ff4cb2: https://github.com/bobeleva/planted/actions/runs/49991230901
 
 - `go vet ./...`, `go build ./...`, `go test ./...` and the `exhaustive` check from `build.yml` pass.
 - New test: `TestIssue292_CertificatePEMLabels` in the certificates plugin, thirteen cases. With `pem.go` and `certificates.go` as on `main`, eleven fail (the two labels, and files without a certificate block), and the two that pin unchanged behavior pass (binary DER in a `.crt`; an unreadable `.crt`, which still warns). The trust settings in the test are built by hand; the example above uses certificates written by `openssl x509 -trustout`.
