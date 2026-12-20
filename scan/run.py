@@ -161,6 +161,10 @@ class CbomkitCli(Tool):
     plain Ubuntu image, so that the tool runs as the others do: in a container
     with no network and the target read-only. It writes its report readable by
     its own user only, so it runs as the user who reads the report here.
+
+    The image sets no locale, and in the POSIX locale 3.0.0-beta.3 stops at the
+    first file whose name is not ASCII (repro/cbomkit-cli/certificate-file-name.sh).
+    It is given C.UTF-8, so that a case measures what it finds.
     """
 
     archive: str = ""
@@ -196,6 +200,7 @@ class CbomkitCli(Tool):
         kind = "code" if given == ["source"] else "dir"
         return (
             ["docker", "run", "--rm", "--network", "none", "--user", f"{os.getuid()}:{os.getgid()}",
+             "--env", "LC_ALL=C.UTF-8",
              "--mount", f"type=bind,source={getattr(self, 'bundle', 'cbomkit')},target=/opt/cbomkit,readonly",
              "--mount", f"type=bind,source={target},target=/scan,readonly",
              "-v", f"{out_dir}:/out:rw",
