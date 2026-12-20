@@ -69,3 +69,18 @@ jobs:
           mkdir named && echo text > "named/$(printf 'F\305\221tan\303\272s.txt')"
           env -u LANG LC_ALL=C JAVA_TOOL_OPTIONS=-Xlog:exceptions=info:stdout "$PWD/bundle/cbomkit/bin/cbomkit" scan dir named -o named.json > trace.txt 2>&1 || true
           grep -a -A3 "InvalidPathException" trace.txt | grep -a "thrown\|thread" | grep -ao "method <{method}.*" | cut -c1-260 | uniq | head -30
+      - name: The commands of the report, as written there
+        run: |
+          export PATH="$PWD/bundle/cbomkit/bin:$PATH"; unset LANG; mkdir report; cd report
+          set +e
+          echo "--- 1"; mkdir d1 && echo text > d1/é.txt
+          LC_ALL=C cbomkit scan dir d1 -o d1.json; echo "exit $?"; ls d1.json
+          LC_ALL=C.UTF-8 cbomkit scan dir d1 -o d1.json; echo "exit $?"
+          export LC_ALL=C.UTF-8
+          echo "--- 2"; mkdir d2
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 2>/dev/null | openssl pkey -outform DER -out d2/rsa.der
+          cbomkit scan dir d2 -o d2.json; jq '.components | length' d2.json
+          echo "--- Theia on the same two"
+          for d in d1 d2; do docker run --rm -v "$PWD/$d:/scan:ro" ghcr.io/cbomkit/cbomkit-theia:latest dir /scan 2>/dev/null | jq -c '[.components[]? | .name]'; done
+          echo "--- links in alpine:3.22"
+          docker run --rm alpine:3.22 sh -c 'apk add -q openssl ca-certificates; find /usr/share/apk/keys -mindepth 2 ! -type d | wc -l; find /usr/share/apk/keys -mindepth 2 ! -type d ! -type l | wc -l; ls -l /etc/ssl/cert.pem /etc/ssl1.1/cert.pem'
