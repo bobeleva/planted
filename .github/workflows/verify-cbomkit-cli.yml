@@ -68,4 +68,4 @@ jobs:
         run: |
           mkdir named && echo text > "named/$(printf 'F\305\221tan\303\272s.txt')"
           env -u LANG LC_ALL=C JAVA_TOOL_OPTIONS=-Xlog:exceptions=info:stdout "$PWD/bundle/cbomkit/bin/cbomkit" scan dir named -o named.json > trace.txt 2>&1 || true
-          grep -a "InvalidPathException" trace.txt | cut -c1-400 | head -40
+          grep -a -A3 "InvalidPathException" trace.txt | grep -a "thrown\|thread" | grep -ao "method <{method}.*" | cut -c1-260 | uniq | head -30
