@@ -84,3 +84,5 @@ jobs:
           for d in d1 d2; do docker run --rm -v "$PWD/$d:/scan:ro" ghcr.io/cbomkit/cbomkit-theia:latest dir /scan 2>/dev/null | jq -c '[.components[]? | .name]'; done
           echo "--- links in alpine:3.22"
           docker run --rm alpine:3.22 sh -c 'apk add -q openssl ca-certificates; find /usr/share/apk/keys -mindepth 2 ! -type d | wc -l; find /usr/share/apk/keys -mindepth 2 ! -type d ! -type l | wc -l; ls -l /etc/ssl/cert.pem /etc/ssl1.1/cert.pem'
+          echo "--- /etc/ssl/certs in the Java cases"
+          docker run --rm eclipse-temurin:21-jre-alpine sh -c 'find /etc/ssl/certs -type l | wc -l; find /etc/ssl/certs -type f'
