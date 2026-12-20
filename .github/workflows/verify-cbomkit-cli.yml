@@ -12,6 +12,7 @@ permissions:
 
 jobs:
   scan:
+    if: ${{ !contains(github.event.head_commit.message, '[repro only]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -63,3 +64,8 @@ jobs:
               echo "LC_ALL=$locale scan $scan: exit $status, $([ -f bom.json ] && echo "$(wc -c < bom.json) bytes" || echo no report)"; tail -2 err
             done
           done
+      - name: Where the file name becomes a path again
+        run: |
+          mkdir named && echo text > "named/$(printf 'F\305\221tan\303\272s.txt')"
+          env -u LANG LC_ALL=C JAVA_TOOL_OPTIONS=-Xlog:exceptions=info:stdout "$PWD/bundle/cbomkit/bin/cbomkit" scan dir named -o named.json > trace.txt 2>&1 || true
+          grep -a "InvalidPathException" trace.txt | cut -c1-400 | head -40
