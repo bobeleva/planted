@@ -1,0 +1,47 @@
+name: verify cbomkit-cli
+
+# Runs on this branch only: the beta of CBOMkit's command-line tool and
+# cbomkit-theia on the same cases, without seeds and with them.
+
+on:
+  push:
+    branches: ["verify/cbomkit-cli-3.0.0-beta.3"]
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [cbomkit-cli, cbomkit-theia]
+        seeds: ["0", "40"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - name: Run ${{ matrix.tool }} with ${{ matrix.seeds }} seeds
+        run: python -m scan.run --tool "${{ matrix.tool }}" --out out --seeds "${{ matrix.seeds }}" --rng 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scan-${{ matrix.tool }}-seeds${{ matrix.seeds }}
+          path: out/
+
+  repro:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the release and check its digest
+        run: |
+          curl -fsSL -o cbomkit.tar.gz https://github.com/cbomkit/cbomkit/releases/download/3.0.0-beta.3/cbomkit-linux-x64.tar.gz
+          echo "58c5f8ab0a378e29f52463acdcb2e64d30acf26e969af4d8f4ec772cb6ff1b21  cbomkit.tar.gz" | sha256sum --check
+          mkdir bundle && tar -xzf cbomkit.tar.gz -C bundle && ls bundle
+      - name: Kubernetes values in a List
+        run: CBOMKIT="$PWD/bundle/cbomkit/bin/cbomkit" sh repro/cbomkit-cli/kubernetes-list.sh

@@ -24,14 +24,17 @@ Needs docker. Nothing here is specific to CI.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
+import urllib.request
 import zlib
 from collections import Counter
 from contextlib import contextmanager
@@ -66,6 +69,13 @@ class Tool:
         `given` is what the target is: ["source"], or the vantages served by an exported image.
         """
         raise NotImplementedError
+
+    def prepare(self, work: Path) -> None:
+        """Fetch what the tool needs besides its image. Called once, before the first case."""
+
+    def declines(self, case_dir: Path, given: list[str]) -> str:
+        """Why the tool is not for this case, by its own documentation; empty when it is."""
+        return ""
 
     def findings(self, output: dict | list, place: str) -> list[dict]:
         """What the tool's output says, in the findings format. `place` is the port, for a tool given one."""
@@ -144,6 +154,51 @@ class CbomkitTheia(Tool):
 
 
 @dataclass(frozen=True)
+class CbomkitCli(Tool):
+    """The `cbomkit` command of CBOMkit 3.x, which is published as an archive and not as an image.
+
+    The archive is checked against the digest written here and mounted into a
+    plain Ubuntu image, so that the tool runs as the others do: in a container
+    with no network and the target read-only.
+    """
+
+    archive: str = ""
+    sha256: str = ""
+    #: the languages `scan code` reads: file suffix -> name of the language
+    languages: tuple[tuple[str, str], ...] = ((".java", "java"), (".py", "python"), (".cs", "csharp"))
+
+    def prepare(self, work: Path) -> None:
+        packed = work / "cbomkit.tar.gz"
+        urllib.request.urlretrieve(self.archive, packed)
+        digest = hashlib.sha256(packed.read_bytes()).hexdigest()
+        if digest != self.sha256:
+            raise RuntimeError(f"{self.archive}: sha256 is {digest}, expected {self.sha256}")
+        with tarfile.open(packed) as tar:
+            tar.extractall(work / "bundle", filter="data")
+        subprocess.run(["chmod", "-R", "go+rX", str(work)], check=True)
+        object.__setattr__(self, "bundle", work / "bundle" / "cbomkit")
+
+    def declines(self, case_dir: Path, given: list[str]) -> str:
+        if "source" not in given:
+            return ""
+        suffixes = {path.suffix for path in (case_dir / "src").rglob("*") if path.is_file()}
+        if suffixes & {suffix for suffix, _ in self.languages}:
+            return ""
+        return "not applicable: `scan code` reads " + ", ".join(name for _, name in self.languages)
+
+    def command(self, image: str, target: Path, out_dir: Path, given: list[str]) -> tuple[list[str], Path | None]:
+        kind = "code" if given == ["source"] else "dir"
+        return (
+            ["docker", "run", "--rm", "--network", "none",
+             "--mount", f"type=bind,source={getattr(self, 'bundle', 'cbomkit')},target=/opt/cbomkit,readonly",
+             "--mount", f"type=bind,source={target},target=/scan,readonly",
+             "-v", f"{out_dir}:/out:rw",
+             image, "/opt/cbomkit/bin/cbomkit", "scan", kind, "/scan", "-o", "/out/bom.json"],
+            out_dir / "bom.json",
+        )
+
+
+@dataclass(frozen=True)
 class Cdxgen(Tool):
     """cdxgen's `cbom` command, as docs/PQC_MIGRATION.md gives it:
 
@@ -177,6 +232,16 @@ TOOLS: dict[str, Tool] = {
         # a directory scan reads keys, certificates and configuration files
         takes=frozenset({"filesystem", "config"}),
         documented_at="https://github.com/cbomkit/cbomkit-theia#readme",
+    ),
+    "cbomkit-cli": CbomkitCli(
+        name="cbomkit-cli",
+        product="cbomkit",
+        image="ubuntu:24.04",
+        takes=frozenset({"filesystem", "config", "source"}),
+        documented_at="https://github.com/cbomkit/cbomkit/blob/3.0.0-beta.3/docs/scanning.md",
+        archive="https://github.com/cbomkit/cbomkit/releases/download/3.0.0-beta.3/cbomkit-linux-x64.tar.gz",
+        sha256="58c5f8ab0a378e29f52463acdcb2e64d30acf26e969af4d8f4ec772cb6ff1b21",
+        note="The command-line tool of CBOMkit 3.x, a beta, run from its release archive in the image below.",
     ),
     "cdxgen": Cdxgen(
         name="cdxgen",
@@ -333,6 +398,10 @@ def run_case(tool: Tool, image: str, image_version: str, case_dir: Path, out: Pa
     if not given:
         row["status"] = "not applicable"
         return row
+    declined = tool.declines(case_dir, given)
+    if declined:
+        row["status"] = declined
+        return row
 
     work = Path(tempfile.mkdtemp(prefix=f"planted-{case_dir.name}-"))
     try:
@@ -407,6 +476,8 @@ def record(tool: Tool, image_version: str, case_dir: Path, manifest: dict, given
         print(describe_port(findings["findings"]), file=sys.stderr, flush=True)
     else:
         print(describe(output, findings["findings"]), file=sys.stderr, flush=True)
+        if proc.stderr:
+            print("  the tool said on stderr:\n" + proc.stderr[-3000:], file=sys.stderr, flush=True)
         print(raw_at_planted(output, manifest, given), file=sys.stderr, flush=True)
     (dest / f"{case_dir.name}.score.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     if seeded:
@@ -589,6 +660,8 @@ def main(argv: list[str] | None = None) -> int:
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     image, image_version = resolve_image(tool.image)
+    prepared = Path(tempfile.mkdtemp(prefix="planted-tool-"))
+    tool.prepare(prepared)
 
     wanted = set(args.case or [])
     rows = []

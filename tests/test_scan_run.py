@@ -182,3 +182,26 @@ def test_port_findings_are_listed_in_the_log():
     text = describe_port([{"algorithm": "X25519MLKEM768", "locator": "tcp/8443"}])
     assert "findings at the port: 1" in text
     assert "'X25519MLKEM768' '' at tcp/8443" in text
+
+
+def test_cbomkit_cli_declines_source_in_a_language_it_does_not_read(tmp_path):
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src/app.js").write_text("")
+    tool = TOOLS["cbomkit-cli"]
+    assert "python" in tool.declines(tmp_path, ["source"])
+    assert tool.declines(tmp_path, ["filesystem"]) == ""
+    (tmp_path / "src/app.py").write_text("")
+    assert tool.declines(tmp_path, ["source"]) == ""
+
+
+def test_cbomkit_cli_refuses_an_archive_with_another_digest(tmp_path):
+    from dataclasses import replace
+
+    import pytest
+
+    packed = tmp_path / "bundle.tar.gz"
+    packed.write_bytes(b"not the release")
+    (tmp_path / "work").mkdir()
+    tool = replace(TOOLS["cbomkit-cli"], archive=packed.as_uri())
+    with pytest.raises(RuntimeError, match="sha256"):
+        tool.prepare(tmp_path / "work")
