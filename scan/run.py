@@ -165,6 +165,8 @@ class CbomkitCli(Tool):
 
     archive: str = ""
     sha256: str = ""
+    #: its report names CBOMkit and no version, so the version is the one of the archive
+    release: str = ""
     #: the languages `scan code` reads: file suffix -> name of the language
     languages: tuple[tuple[str, str], ...] = ((".java", "java"), (".py", "python"), (".cs", "csharp"))
 
@@ -178,6 +180,9 @@ class CbomkitCli(Tool):
             tar.extractall(work / "bundle", filter="data")
         subprocess.run(["chmod", "-R", "go+rX", str(work)], check=True)
         object.__setattr__(self, "bundle", work / "bundle" / "cbomkit")
+
+    def version(self, output: dict | list) -> str | None:
+        return self.release
 
     def declines(self, case_dir: Path, given: list[str]) -> str:
         if "source" not in given:
@@ -240,6 +245,7 @@ TOOLS: dict[str, Tool] = {
         image="ubuntu:24.04",
         takes=frozenset({"filesystem", "config", "source"}),
         documented_at="https://github.com/cbomkit/cbomkit/blob/3.0.0-beta.3/docs/scanning.md",
+        release="3.0.0-beta.3",
         archive="https://github.com/cbomkit/cbomkit/releases/download/3.0.0-beta.3/cbomkit-linux-x64.tar.gz",
         sha256="58c5f8ab0a378e29f52463acdcb2e64d30acf26e969af4d8f4ec772cb6ff1b21",
         note="The command-line tool of CBOMkit 3.x, a beta, run from its release archive in the image below.",

@@ -45,3 +45,21 @@ jobs:
           mkdir bundle && tar -xzf cbomkit.tar.gz -C bundle && ls bundle
       - name: Kubernetes values in a List
         run: CBOMKIT="$PWD/bundle/cbomkit/bin/cbomkit" sh repro/cbomkit-cli/kubernetes-list.sh
+      - name: A certificate whose file name is not ASCII
+        run: CBOMKIT="$PWD/bundle/cbomkit/bin/cbomkit" sh repro/cbomkit-cli/certificate-file-name.sh
+      - name: Private keys in DER
+        run: CBOMKIT="$PWD/bundle/cbomkit/bin/cbomkit" sh repro/cbomkit-cli/der-private-keys.sh
+      - name: The same image, as a registry image and as an exported directory, in both locales
+        run: |
+          cbomkit="$PWD/bundle/cbomkit/bin/cbomkit"; "$cbomkit" --version || true
+          ref=docker.io/library/eclipse-temurin:21-jre-alpine
+          docker pull -q "$ref"; id="$(docker create "$ref")"; mkdir rootfs; docker export "$id" | tar -x -C rootfs --exclude='dev/*' 2>/dev/null || true
+          chmod -R u+rwX,go+rX rootfs; ls rootfs/usr/share/ca-certificates/mozilla | grep -i netlock
+          docker image inspect --format '{{index .RepoDigests 0}}' "$ref"
+          for locale in C.UTF-8 C; do
+            for scan in "image $ref" "dir rootfs"; do
+              rm -f bom.json; set +e
+              env -u LANG LC_ALL=$locale "$cbomkit" scan $scan -o bom.json 2> err; status=$?; set -e
+              echo "LC_ALL=$locale scan $scan: exit $status, $([ -f bom.json ] && echo "$(wc -c < bom.json) bytes" || echo no report)"; tail -2 err
+            done
+          done

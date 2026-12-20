@@ -67,7 +67,9 @@ def normalize(algorithm: str, parameter: str | None = None) -> tuple[str | None,
 
     curve = _curve(raw)
     bare_curve = curve is not None and any(name == s for s in _CURVES[curve])
-    if "ECDSA" in name or "ECDH" in name or name in _EC_NAMES or bare_curve:
+    # "EC-secp256r1": the family and the curve in one name, with no scheme
+    ec_and_curve = curve is not None and any(name == "EC" + s for s in _CURVES[curve])
+    if "ECDSA" in name or "ECDH" in name or name in _EC_NAMES or bare_curve or ec_and_curve:
         return "EC", curve
     if "RSA" in name:
         return "RSA", _pick(_RSA_SIZES.pattern, raw)

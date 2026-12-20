@@ -25,6 +25,8 @@ from planted.normalize import FAMILIES, normalize
         ("ffdhe2048", None, ("DH", "2048")),
         ("RSAPublicKey", "2048", ("RSA", "2048")),
         ("ECPublicKey", "secp256r1", ("EC", "P-256")),
+        ("EC-secp256r1", "nist/P-256", ("EC", "P-256")),
+        ("EC-secp384r1", None, ("EC", "P-384")),
         ("x25519", None, ("X25519", None)),
         ("SecP256r1MLKEM768", None, (None, None)),
         ("(none named)", "2048", (None, None)),
