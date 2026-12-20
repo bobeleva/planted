@@ -159,7 +159,8 @@ class CbomkitCli(Tool):
 
     The archive is checked against the digest written here and mounted into a
     plain Ubuntu image, so that the tool runs as the others do: in a container
-    with no network and the target read-only.
+    with no network and the target read-only. It writes its report readable by
+    its own user only, so it runs as the user who reads the report here.
     """
 
     archive: str = ""
@@ -189,7 +190,7 @@ class CbomkitCli(Tool):
     def command(self, image: str, target: Path, out_dir: Path, given: list[str]) -> tuple[list[str], Path | None]:
         kind = "code" if given == ["source"] else "dir"
         return (
-            ["docker", "run", "--rm", "--network", "none",
+            ["docker", "run", "--rm", "--network", "none", "--user", f"{os.getuid()}:{os.getgid()}",
              "--mount", f"type=bind,source={getattr(self, 'bundle', 'cbomkit')},target=/opt/cbomkit,readonly",
              "--mount", f"type=bind,source={target},target=/scan,readonly",
              "-v", f"{out_dir}:/out:rw",
