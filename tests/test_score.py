@@ -3,13 +3,21 @@ from planted.score import score
 
 
 def findings(case, vantages, *items):
+    """Each item reported at every place the case plants something seen from these vantages."""
+    places = sorted({s["locator"] for a in load_case(case)["assets"] for s in a["seen_from"]
+                     if s["vantage"] in vantages and s.get("locator")})
     return {
         "tool": "example",
         "version": "0",
         "case": case,
         "vantages": list(vantages),
-        "findings": [{"algorithm": a, **({"parameter": p} if p else {})} for a, p in items],
+        "findings": [{"algorithm": a, **({"parameter": p} if p else {}), "locator": where} for a, p in items for where in places],
     }
+
+
+def placeless(case, vantages, *items):
+    return {"tool": "example", "version": "0", "case": case, "vantages": list(vantages),
+            "findings": [{"algorithm": a, **({"parameter": p} if p else {})} for a, p in items]}
 
 
 def test_curve_missing_is_found_not_exact():
@@ -29,15 +37,14 @@ def test_only_assets_in_view_are_judged():
 
     result = score(case, findings("tls-rsa2048", ["network"], ("RSA-2048", None), ("X25519", None)))
     assert result["in_view"] == 3
-    assert result["missed"] == ["kex-p256"]
-    assert result["missed_quantum_vulnerable"] == ["kex-p256"]
+    assert result["noticed"] == ["kex-p256"] and result["missed"] == []
 
 
-def test_fallback_missed_while_hybrid_found():
+def test_fallback_noticed_while_hybrid_found():
     case = load_case("tls-hybrid-mlkem-config")
     result = score(case, findings("tls-hybrid-mlkem-config", ["config"], ("X25519MLKEM768", None)))
     assert result["exact"] == ["kex-hybrid"]
-    assert result["missed"] == ["kex-x25519-fallback"]
+    assert result["noticed"] == ["kex-x25519-fallback"] and result["wrong"] == []
 
 
 def test_extra_and_unrecognised_are_counted_apart():
@@ -49,8 +56,9 @@ def test_extra_and_unrecognised_are_counted_apart():
     assert result["exact"] == ["py-rsa-2048"]
     assert result["extra"] == 1
     assert result["unrecognised"] == 1
-    assert sorted(result["missed"]) == ["py-aes-256", "py-ecdsa-p256", "py-sha-256"]
-    assert result["missed_quantum_vulnerable"] == ["py-ecdsa-p256"]
+    # RSA is planted in app.py, so the other assets of the file are noticed, not wrong
+    assert sorted(result["noticed"]) == ["py-aes-256", "py-ecdsa-p256", "py-sha-256"]
+    assert result["wrong"] == [] and result["missed"] == []
 
 
 def located(case, vantages, *items):
@@ -130,7 +138,7 @@ def test_a_file_listed_without_an_algorithm_is_noticed():
     assert result["missed"] == [] and result["missed_quantum_vulnerable"] == []
 
 
-def test_another_family_at_the_place_is_noticed_and_a_family_match_still_wins():
+def test_another_family_at_the_place_is_wrong_and_a_family_match_still_wins():
     case = load_case("keys-on-disk")
     result = score(
         case,
@@ -142,7 +150,7 @@ def test_another_family_at_the_place_is_noticed_and_a_family_match_still_wins():
             ("ec-p256.sec1.pem", None, "/scan/srv/app/keys/ec-p256.sec1.pem"),
         ),
     )
-    assert result["noticed"] == ["ed25519"]
+    assert result["wrong"] == ["ed25519"] and result["noticed"] == []
     assert result["found"] == ["ec-p256-sec1"]
     assert sorted(result["missed"]) == ["cert-ec-p256", "ec-p256-pkcs8", "rsa-4096"]
 
@@ -154,16 +162,28 @@ def test_nothing_is_noticed_without_a_place():
     assert sorted(result["missed"]) == ["svc-ec", "svc-rsa"]
 
 
-def test_a_finding_without_a_place_still_counts_for_its_family():
+def test_a_finding_without_a_place_counts_for_nothing():
     case = load_case("keystore-java")
     result = score(case, located("keystore-java", ["filesystem"], ("RSA", "3072", None), ("EC", None, None)))
-    assert result["exact"] == ["svc-rsa"]
-    assert result["found"] == ["svc-ec"]
+    assert result["exact"] == [] and result["found"] == []
+    assert result["placed"] is False
+    assert sorted(result["missed"]) == ["svc-ec", "svc-rsa"]
+
+
+def test_a_list_of_common_algorithms_read_from_no_file_scores_nothing():
+    # the panel's probe of 21.12: ten families, no places, on every case
+    common = [("RSA", "2048"), ("RSA", "3072"), ("RSA", "4096"), ("EC", "P-256"), ("EC", "P-384"), ("Ed25519", None),
+              ("X25519", None), ("AES", "256"), ("SHA-2", "256"), ("X25519MLKEM768", None)]
+    for name in ("keys-on-disk", "k8s-secret-pem", "keystore-jks-jceks", "keystore-java", "tls-rsa2048"):
+        case = load_case(name)
+        vantages = sorted({s["vantage"] for a in case["assets"] for s in a["seen_from"]})
+        result = score(case, placeless(name, vantages, *common))
+        assert result["exact"] == [] and result["found"] == [] and result["placed"] is False
 
 
 def test_a_placeless_finding_does_not_count_when_the_tool_places_its_other_findings():
     case = load_case("keys-on-disk")
-    doc = findings("keys-on-disk", ["filesystem"], ("SHA256-RSA", None), ("ECDSA", None))
+    doc = placeless("keys-on-disk", ["filesystem"], ("SHA256-RSA", None), ("ECDSA", None))
     doc["findings"].append({"algorithm": "RSA", "parameter": "4096", "locator": "/app/etc/ssl/certs/ca-certificates.crt"})
     result = score(case, doc)
     assert result["exact"] == [] and result["found"] == []

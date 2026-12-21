@@ -49,16 +49,18 @@ def _same_place(reported: str, planted: str) -> bool:
 def score(case: dict, findings_doc: dict) -> dict:
     """Compare what a tool reported with what is planted in the case.
 
-    A finding that says where it was seen is credited only to the asset planted
-    there. A finding with no place is credited to a planted asset of its family
-    only when the tool gave no place for anything: a tool that says where it
-    saw 161 keys and lists "SHA256-RSA" with no place did not see an RSA key at
-    the planted path.
+    A finding is credited only to the asset planted where it says it was seen.
+    A finding with no place is credited to nothing: a list of common algorithms
+    with no places would otherwise score as well as a tool that read the files.
+    A tool that gives no place for any finding is listed, not scored (`placed`
+    is false).
 
     An asset is noticed when the tool wrote an entry at its place that names no
-    algorithm of the asset's family. The tool read the directory and listed the
-    file; it did not say what the file holds. That is not a miss of the same
-    kind as a file the tool never came to.
+    algorithm it recognises: it read the directory and listed the file, and did
+    not say what the file holds. It is wrong when every algorithm the tool named
+    at its place is of a family nothing planted there has: that is an error,
+    not a softer miss. Where several assets share a place (a port, a source
+    file), a family planted there names one of them, so the rest are noticed.
     """
     vantages = set(findings_doc["vantages"])
     reported = []
@@ -67,15 +69,18 @@ def score(case: dict, findings_doc: dict) -> dict:
         reported.append((family, parameter, finding.get("locator")))
     unrecognised = sum(1 for family, _, _ in reported if family is None)
     recognised = [r for r in reported if r[0] is not None]
-    unplaced = [(family, parameter) for family, parameter, locator in recognised if not locator]
-    if any(locator for _, _, locator in recognised):
-        unplaced = []
+    placed = any(locator for _, _, locator in recognised) or not recognised
 
     in_view = [a for a in case["assets"] if any(s["vantage"] in vantages for s in a["seen_from"])]
     planted_places = [
         s["locator"] for a in in_view for s in a["seen_from"] if s["vantage"] in vantages and s.get("locator")
     ]
-    exact, found, noticed, missed = [], [], [], []
+    def families_at(places):
+        """The families planted at these places: at a port, a certificate key and a key-exchange group share one."""
+        return {a["algorithm"] for a in in_view for s in a["seen_from"]
+                if s["vantage"] in vantages and s.get("locator") and any(_same_place(s["locator"], p) for p in places)}
+
+    exact, found, noticed, wrong, missed = [], [], [], [], []
     for asset in in_view:
         places = [s["locator"] for s in asset["seen_from"] if s["vantage"] in vantages and s.get("locator")]
         here = [
@@ -83,12 +88,13 @@ def score(case: dict, findings_doc: dict) -> dict:
             for family, parameter, locator in recognised
             if locator and any(_same_place(locator, place) for place in places)
         ]
-        candidates = here or unplaced
         key = (asset["algorithm"], asset.get("parameter"))
-        if key in candidates:
+        if key in here:
             exact.append(asset["id"])
-        elif any(family == asset["algorithm"] for family, _ in candidates):
+        elif any(family == asset["algorithm"] for family, _ in here):
             found.append(asset["id"])
+        elif here and all(family not in families_at(places) for family, _ in here):
+            wrong.append(asset["id"])
         elif any(locator and any(_same_place(locator, place) for place in places) for _, _, locator in reported):
             noticed.append(asset["id"])
         else:
@@ -107,10 +113,12 @@ def score(case: dict, findings_doc: dict) -> dict:
         "version": findings_doc["version"],
         "case": case["id"],
         "vantages": sorted(vantages),
+        "placed": placed,
         "in_view": len(in_view),
         "exact": exact,
         "found": found,
         "noticed": noticed,
+        "wrong": wrong,
         "missed": missed,
         "missed_quantum_vulnerable": [
             a["id"] for a in in_view if a["id"] in missed and a["quantum_vulnerable"]

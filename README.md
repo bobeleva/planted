@@ -90,13 +90,15 @@ CI does the same for every case on every change.
    python -m planted.score findings.json
    ```
 
-Each asset in view comes out as one of four:
+Each asset in view comes out as one of five:
 
 - **exact**: the tool reported the family and the parameter (RSA, 2048);
 - **found**: the family without the parameter (an EC key with no curve);
 - **noticed**: the tool listed something at the asset's place and named no
   algorithm of its family (a key file with no algorithm, a keystore it could
   not open);
+- **wrong**: every algorithm the tool named at the asset's place is of a
+  family nothing planted there has (RSA-2048 for an Ed25519 key);
 - **missed**: nothing of that family and nothing at that place.
 
 Noticed is not a softer word for missed. The tool came to the file and did
@@ -109,8 +111,11 @@ The name of a file is not read as an algorithm. A tool that lists
 `rsa-4096.pem` as a private key and says nothing else has noticed the key; it
 has not found RSA-4096.
 
-A finding that says where it was seen is credited only to the asset planted
-at that place. The CA bundle of a base image holds RSA and EC certificates of
+A finding is credited only to the asset planted where it says it was seen. A
+finding with no location is never credited to a planted asset, and a tool that
+reports no locations is listed, not scored: a list of common algorithms read
+from no file would otherwise score as well as a tool that read them. Curves are
+matched by their whole name, so brainpoolP256r1 and secp256k1 are not P-256. The CA bundle of a base image holds RSA and EC certificates of
 its own; they do not count for the planted keys.
 
 `extra` counts findings of a family that is not planted in the case, and
@@ -204,9 +209,6 @@ that need only docker. The `repro` workflow runs them.
 - The truth lists public-key algorithms with their parameters, AES and the SHA
   families. It does not yet list cipher suites, signature hashes, protocol
   versions or the algorithms that protect a keystore.
-- A finding with no location is matched by algorithm family and parameter
-  alone, and only when the tool gave no location for any finding. One such
-  finding then counts for every planted key of that kind.
 - A finding does not say what kind of asset it is. At a port, a certificate
   key on P-256 and a P-256 key-exchange group would be one finding, counted
   for both. No case plants that pair.

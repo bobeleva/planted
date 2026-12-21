@@ -17,13 +17,16 @@ def test_every_tool_says_what_it_takes_and_where_its_command_is_documented():
 
 def test_summary_lists_scored_and_unscored_cases():
     rows = [
-        {"case": "a", "given": ["filesystem"], "status": "scored", "in_view": 3, "exact": ["x"], "found": [],
-         "noticed": ["z"], "missed": ["y"], "extra": 0},
+        {"case": "a", "given": ["filesystem"], "status": "scored", "placed": True, "in_view": 3, "exact": ["x"],
+         "found": [], "noticed": ["z"], "wrong": [], "missed": ["y"], "extra": 0},
         {"case": "b", "given": [], "status": "not applicable"},
+        {"case": "c", "given": ["filesystem"], "status": "scored", "placed": False, "in_view": 2, "exact": [],
+         "found": [], "noticed": [], "wrong": [], "missed": ["p", "q"], "extra": 4},
     ]
     text = summary(rows, "example@sha256:0")
-    assert "| a | filesystem | 3 | 1 | 0 | z | y | 0 | |" in text
-    assert "| b | nothing | | | | | | | not applicable |" in text
+    assert "| a | filesystem | 3 | 1 | 0 | z | none | y | 0 | |" in text
+    assert "| b | nothing | | | | | | | | not applicable |" in text
+    assert "| c | filesystem | 2 | | | | | | 4 | listed, not scored: no finding says where it was seen |" in text
 
 
 def test_absolute_symlinks_are_kept_inside_the_unpacked_tree(tmp_path):

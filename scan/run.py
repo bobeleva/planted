@@ -420,8 +420,8 @@ def record(tool: Tool, image_version: str, case_dir: Path, manifest: dict, given
         print(seed_lines(seed_result), file=sys.stderr, flush=True)
     row.update(status="scored", version=version, given=given, **{
         k: result[k]
-        for k in ("in_view", "exact", "found", "noticed", "missed", "missed_quantum_vulnerable", "extra",
-                  "elsewhere", "unrecognised")
+        for k in ("placed", "in_view", "exact", "found", "noticed", "wrong", "missed", "missed_quantum_vulnerable",
+                  "extra", "elsewhere", "unrecognised")
     })
     return row
 
@@ -487,21 +487,26 @@ def summary(rows: list[dict], image: str) -> str:
     lines = [
         f"Image: `{image}`",
         "",
-        "Noticed: the tool listed the file and named no algorithm of the planted family.",
+        "Noticed: the tool listed the file and named no algorithm it recognises. Wrong: it named, at the place, "
+        "only algorithms of other families.",
         "",
-        "| Case | Given | In view | Exact | Found | Noticed | Missed | Extra | Note |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| Case | Given | In view | Exact | Found | Noticed | Wrong | Missed | Extra | Note |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for row in rows:
-        if row["status"] == "scored":
+        if row["status"] == "scored" and not row.get("placed", True):
+            lines.append(f"| {row['case']} | {', '.join(row['given'])} | {row['in_view']} | | | | | | {row['extra']} "
+                         "| listed, not scored: no finding says where it was seen |")
+        elif row["status"] == "scored":
             noticed = ", ".join(row.get("noticed", [])) or "none"
+            wrong = ", ".join(row.get("wrong", [])) or "none"
             missed = ", ".join(row["missed"]) or "none"
             lines.append(
                 f"| {row['case']} | {', '.join(row['given'])} | {row['in_view']} | {len(row['exact'])} "
-                f"| {len(row['found'])} | {noticed} | {missed} | {row['extra']} | |"
+                f"| {len(row['found'])} | {noticed} | {wrong} | {missed} | {row['extra']} | |"
             )
         else:
-            lines.append(f"| {row['case']} | {', '.join(row['given']) or 'nothing'} | | | | | | | {row['status']} |")
+            lines.append(f"| {row['case']} | {', '.join(row['given']) or 'nothing'} | | | | | | | | {row['status']} |")
     return "\n".join(lines) + "\n"
 
 

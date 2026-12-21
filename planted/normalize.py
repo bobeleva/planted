@@ -34,9 +34,12 @@ def _squash(text: str) -> str:
 
 
 def _curve(text: str) -> str | None:
-    squashed = _squash(text)
+    """The curve a text names, by a whole word: P-256, secp256r1, prime256v1, or the same after EC, ECDSA,
+    ECDH or NIST. brainpoolP256r1 and secp256k1 are other curves, and name none of these."""
+    words = [_squash(w) for w in re.split(r"[^A-Za-z0-9-]+", text.replace("-", "")) if w]
     for canonical, spellings in _CURVES.items():
-        if any(s in squashed for s in spellings):
+        pattern = re.compile(r"(?:EC|ECDSA|ECDH|NIST)?(?:%s)" % "|".join(spellings))
+        if any(pattern.fullmatch(w) for w in words):
             return canonical
     return None
 
@@ -66,7 +69,7 @@ def normalize(algorithm: str, parameter: str | None = None) -> tuple[str | None,
         return "X25519", None
 
     curve = _curve(raw)
-    bare_curve = curve is not None and any(name == s for s in _CURVES[curve])
+    bare_curve = curve is not None and re.fullmatch(r"(?:EC|ECDSA|ECDH|NIST)?(?:%s)" % "|".join(_CURVES[curve]), name)
     if "ECDSA" in name or "ECDH" in name or name in _EC_NAMES or bare_curve:
         return "EC", curve
     if "RSA" in name:
