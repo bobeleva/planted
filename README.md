@@ -208,8 +208,10 @@ that need only docker. The `repro` workflow runs them.
 
 `labs/` holds larger experiments about one tool, in the format that tool's
 authors ask for. `labs/rootfs-certificates` asks whether cdxgen's image scan
-names fewer certificates when its trustinspector plugin is installed. A lab
-brings its own generator, oracle, controls and raw results.
+names fewer certificates when its trustinspector plugin is installed.
+`labs/kubernetes-lists` asks whether cdxgen finds the certificate of a TLS
+Secret that is an item of a Kubernetes list. A lab brings its own generator,
+oracle, controls and raw results.
 
 ## What v0 does not do
 

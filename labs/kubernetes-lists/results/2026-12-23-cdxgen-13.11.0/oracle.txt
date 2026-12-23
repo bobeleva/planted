@@ -1,0 +1,13 @@
+70 files, 120 certificates, 14 controls
+70 files read with PyYAML and kubectl, 0 disagreement(s)
+noticed The Secret in a list gets another certificate. [PyYAML, kubectl]
+noticed A list loses its second Secret. [PyYAML, kubectl]
+noticed The Secret in a list is no longer of type kubernetes.io/tls. [PyYAML, kubectl]
+noticed The Secret in a list becomes a ConfigMap. [PyYAML, kubectl]
+noticed A SecretList whose items have no kind becomes a ConfigMapList. [PyYAML, kubectl]
+noticed The Secret in a list gets another name. [PyYAML, kubectl]
+noticed The CA certificate moves from ca.crt to an entry that is not one of a TLS Secret. [PyYAML, kubectl]
+noticed The certificate of a single Secret loses characters in the middle. [PyYAML, kubectl]
+noticed The control with an empty tls.crt gets a certificate. [PyYAML, kubectl]
+noticed The control with a certificate request gets a certificate. [PyYAML, kubectl]
+10 mutants, readers: PyYAML, kubectl, missed: 0

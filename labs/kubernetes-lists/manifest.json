@@ -1,0 +1,2241 @@
+{
+ "about": "kubernetes.io/tls Secrets in YAML files: on their own, and inside the lists that kubectl and the API server write. expect.certificates lists each certificate of the file by the SHA-256 of its DER, with the Secret and the entry that hold it. A CBOM must name each of them once at that file, with that Secret and that entry, and no other, however the Secret is wrapped. sha256 is the digest of the file.",
+ "authors": [
+  {
+   "name": "Anastasia Bobeleva",
+   "github": "bobeleva"
+  }
+ ],
+ "license": "Apache-2.0",
+ "seed": "planted/kubernetes-lists/1",
+ "generator": {
+  "command": "python generate.py",
+  "sha256": "542d2fc9004a46f183e98abf25f34076d495c7428e7fb0e9c49af3eafc4be365",
+  "pyca/cryptography": "50.0.1"
+ },
+ "oracles": [
+  {
+   "name": "openssl",
+   "version": "OpenSSL 3.5.5 27 Jan 2026"
+  },
+  {
+   "name": "PyYAML",
+   "version": "6.0.3"
+  },
+  {
+   "name": "kubectl",
+   "version": "Client Version: v1.37.4"
+  }
+ ],
+ "axes": {
+  "wrapper": [
+   "document",
+   "documents",
+   "list-one",
+   "list-mixed",
+   "documents-list",
+   "secretlist",
+   "secretlist-bare"
+  ],
+  "entry": [
+   "data",
+   "stringdata",
+   "ca",
+   "applied",
+   "empty",
+   "request",
+   "prose",
+   "no-items"
+  ],
+  "syntax": [
+   "block",
+   "json"
+  ]
+ },
+ "cases": [
+  {
+   "file": "out/tree/srv/manifests/document-data-block.yaml",
+   "axes": {
+    "wrapper": "document",
+    "entry": "data",
+    "syntax": "block"
+   },
+   "sha256": "6a49743d2091f350d72c19fbf85b98bf2f1cbfd17b14c65d77d2dededcb95bc9",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "499382ee82f8aae01e15ed299980b00bf3b4bcc09323043cb3db7c946d81fd0e",
+      "secret": "document-data-block-1",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "499382ee82f8aae01e15ed299980b00bf3b4bcc09323043cb3db7c946d81fd0e"
+    ],
+    "kubectl": [
+     "499382ee82f8aae01e15ed299980b00bf3b4bcc09323043cb3db7c946d81fd0e"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/document-stringdata-block.yaml",
+   "axes": {
+    "wrapper": "document",
+    "entry": "stringdata",
+    "syntax": "block"
+   },
+   "sha256": "65b6462be103c258a05b64988ce9b5d206ef203017d0079149f7087f502cb4b9",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "841219eea55bfa737679b5863f1f1c27572aece1edcf858ddddf2b82bde3431a",
+      "secret": "document-stringdata-block-1",
+      "entry": "stringData.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "841219eea55bfa737679b5863f1f1c27572aece1edcf858ddddf2b82bde3431a"
+    ],
+    "kubectl": [
+     "841219eea55bfa737679b5863f1f1c27572aece1edcf858ddddf2b82bde3431a"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/document-ca-block.yaml",
+   "axes": {
+    "wrapper": "document",
+    "entry": "ca",
+    "syntax": "block"
+   },
+   "sha256": "9f9ca8f3d53b53942204ddd091c2208dc6d1e70bd2492f11cef0a920b1b8774c",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "ce85aca3268680322db540493d9f317a4e9e2d8b84caaad4879d108fa41c7f63",
+      "secret": "document-ca-block-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "2985c9a2b8d2d2f723645504fb20f19084c0a2d08dc0cbab26ae7ab983b11fb6",
+      "secret": "document-ca-block-1",
+      "entry": "data.ca.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "2985c9a2b8d2d2f723645504fb20f19084c0a2d08dc0cbab26ae7ab983b11fb6",
+     "ce85aca3268680322db540493d9f317a4e9e2d8b84caaad4879d108fa41c7f63"
+    ],
+    "kubectl": [
+     "2985c9a2b8d2d2f723645504fb20f19084c0a2d08dc0cbab26ae7ab983b11fb6",
+     "ce85aca3268680322db540493d9f317a4e9e2d8b84caaad4879d108fa41c7f63"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/document-applied-block.yaml",
+   "axes": {
+    "wrapper": "document",
+    "entry": "applied",
+    "syntax": "block"
+   },
+   "sha256": "60ddcc5997b4358b4263b38211fad9ac916d9947f53efa4aff8fa653c09eddf0",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "15c9043732630eec0c2a0b6a8967a2c73af10ee615ab3c23581b0b08363697a6",
+      "secret": "document-applied-block-1",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "15c9043732630eec0c2a0b6a8967a2c73af10ee615ab3c23581b0b08363697a6"
+    ],
+    "kubectl": [
+     "15c9043732630eec0c2a0b6a8967a2c73af10ee615ab3c23581b0b08363697a6"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/documents-data-block.yaml",
+   "axes": {
+    "wrapper": "documents",
+    "entry": "data",
+    "syntax": "block"
+   },
+   "sha256": "e8ab8a9d574168203087cb7f156c9818386cada9ce810b206f1653f7037b272a",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "59bc011c7ea7cb579072888bb6570e26e07cb85df6d95d5e2f598c52970e261c",
+      "secret": "documents-data-block-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "72c57e0a1bbf6a0486b4f6a278105ecb7034c4ab2c8a9d214ed1006b09709f2b",
+      "secret": "documents-data-block-2",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "59bc011c7ea7cb579072888bb6570e26e07cb85df6d95d5e2f598c52970e261c",
+     "72c57e0a1bbf6a0486b4f6a278105ecb7034c4ab2c8a9d214ed1006b09709f2b"
+    ],
+    "kubectl": [
+     "59bc011c7ea7cb579072888bb6570e26e07cb85df6d95d5e2f598c52970e261c",
+     "72c57e0a1bbf6a0486b4f6a278105ecb7034c4ab2c8a9d214ed1006b09709f2b"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/documents-stringdata-block.yaml",
+   "axes": {
+    "wrapper": "documents",
+    "entry": "stringdata",
+    "syntax": "block"
+   },
+   "sha256": "9b812f7713b9943e198c8a6d76a0b661d66cf4f47a7a736a899ddb4bffac431b",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "d79477371aa1856f4e20452cd937df8dca18db9af693ece790bdda6d66b30ad8",
+      "secret": "documents-stringdata-block-1",
+      "entry": "stringData.tls.crt"
+     },
+     {
+      "sha256": "aa28e595562402fac2d0208355f5adb36344dbb0891e7e40fb56654a30082b1f",
+      "secret": "documents-stringdata-block-2",
+      "entry": "stringData.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "d79477371aa1856f4e20452cd937df8dca18db9af693ece790bdda6d66b30ad8",
+     "aa28e595562402fac2d0208355f5adb36344dbb0891e7e40fb56654a30082b1f"
+    ],
+    "kubectl": [
+     "d79477371aa1856f4e20452cd937df8dca18db9af693ece790bdda6d66b30ad8",
+     "aa28e595562402fac2d0208355f5adb36344dbb0891e7e40fb56654a30082b1f"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/documents-ca-block.yaml",
+   "axes": {
+    "wrapper": "documents",
+    "entry": "ca",
+    "syntax": "block"
+   },
+   "sha256": "c0d1e2abedf868111cd1f04d389819f00b08c21cfb76d13181fb02e9c7cbcd53",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "86277f8551c6a7326cd62f45a3ee42775ee7ec4652355d90a6669d64587b4128",
+      "secret": "documents-ca-block-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "3b535de7c6521c3ccff2541ca258f3e7f8cd11911cb7dcaa8290e8e04988a8dd",
+      "secret": "documents-ca-block-1",
+      "entry": "data.ca.crt"
+     },
+     {
+      "sha256": "fb0eded9c240c815d7069141503437f25043fdad1a340fc6a4f6a8ca891a4aa2",
+      "secret": "documents-ca-block-2",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "0a8b733abf5f012f74b55af706dd5007524008c7ee6399e4d03d4149621f9064",
+      "secret": "documents-ca-block-2",
+      "entry": "data.ca.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "3b535de7c6521c3ccff2541ca258f3e7f8cd11911cb7dcaa8290e8e04988a8dd",
+     "86277f8551c6a7326cd62f45a3ee42775ee7ec4652355d90a6669d64587b4128",
+     "0a8b733abf5f012f74b55af706dd5007524008c7ee6399e4d03d4149621f9064",
+     "fb0eded9c240c815d7069141503437f25043fdad1a340fc6a4f6a8ca891a4aa2"
+    ],
+    "kubectl": [
+     "3b535de7c6521c3ccff2541ca258f3e7f8cd11911cb7dcaa8290e8e04988a8dd",
+     "86277f8551c6a7326cd62f45a3ee42775ee7ec4652355d90a6669d64587b4128",
+     "0a8b733abf5f012f74b55af706dd5007524008c7ee6399e4d03d4149621f9064",
+     "fb0eded9c240c815d7069141503437f25043fdad1a340fc6a4f6a8ca891a4aa2"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/documents-applied-block.yaml",
+   "axes": {
+    "wrapper": "documents",
+    "entry": "applied",
+    "syntax": "block"
+   },
+   "sha256": "2fceeea5a9137b30c7c7e5c8d554babeb7cb415f10a12dc93f749d2fcc2f8a98",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "41f6c5d9fbfb059e50b1d74b7cd607d7753dd598264324cf5cd4f15e606d6120",
+      "secret": "documents-applied-block-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "0459a38356ed57c27c660d0e2d05b9abc4fe75aab49d7a743daedd2374bd2fa7",
+      "secret": "documents-applied-block-2",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "41f6c5d9fbfb059e50b1d74b7cd607d7753dd598264324cf5cd4f15e606d6120",
+     "0459a38356ed57c27c660d0e2d05b9abc4fe75aab49d7a743daedd2374bd2fa7"
+    ],
+    "kubectl": [
+     "41f6c5d9fbfb059e50b1d74b7cd607d7753dd598264324cf5cd4f15e606d6120",
+     "0459a38356ed57c27c660d0e2d05b9abc4fe75aab49d7a743daedd2374bd2fa7"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-one-data-block.yaml",
+   "axes": {
+    "wrapper": "list-one",
+    "entry": "data",
+    "syntax": "block"
+   },
+   "sha256": "6efde352b1e6e4531d8e8eef457c23b6e501f42dedf2e506ccfe3e797df593f8",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "fbebd4d07e40eeba2ba3597d226af9ed42d37f1629d2a6b3236863029ae1ffd2",
+      "secret": "list-one-data-block-1",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "fbebd4d07e40eeba2ba3597d226af9ed42d37f1629d2a6b3236863029ae1ffd2"
+    ],
+    "kubectl": [
+     "fbebd4d07e40eeba2ba3597d226af9ed42d37f1629d2a6b3236863029ae1ffd2"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-one-stringdata-block.yaml",
+   "axes": {
+    "wrapper": "list-one",
+    "entry": "stringdata",
+    "syntax": "block"
+   },
+   "sha256": "7a4c006c8ecf9a07e548a2d305c0ad5fb85281d33962eb0f21a8e1d1ebd59969",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "8b1b59fdafd503e4035e943af46eb92560b3c108b39575c95caff266b6f36aba",
+      "secret": "list-one-stringdata-block-1",
+      "entry": "stringData.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "8b1b59fdafd503e4035e943af46eb92560b3c108b39575c95caff266b6f36aba"
+    ],
+    "kubectl": [
+     "8b1b59fdafd503e4035e943af46eb92560b3c108b39575c95caff266b6f36aba"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-one-ca-block.yaml",
+   "axes": {
+    "wrapper": "list-one",
+    "entry": "ca",
+    "syntax": "block"
+   },
+   "sha256": "ac5addffdecc8910aa4d418fa9005a4ce9860629ad9f1f8b303e2d9a1eb4ef1a",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "8c1299e8ad4d3aa86a1a856ae86f930d4431e48f454a5ae3d7b4d752c9b0531e",
+      "secret": "list-one-ca-block-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "23c9d8e66bc30f96dc1316c38517265a8cb90d76360923c089bc86bf69b209bb",
+      "secret": "list-one-ca-block-1",
+      "entry": "data.ca.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "23c9d8e66bc30f96dc1316c38517265a8cb90d76360923c089bc86bf69b209bb",
+     "8c1299e8ad4d3aa86a1a856ae86f930d4431e48f454a5ae3d7b4d752c9b0531e"
+    ],
+    "kubectl": [
+     "23c9d8e66bc30f96dc1316c38517265a8cb90d76360923c089bc86bf69b209bb",
+     "8c1299e8ad4d3aa86a1a856ae86f930d4431e48f454a5ae3d7b4d752c9b0531e"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-one-applied-block.yaml",
+   "axes": {
+    "wrapper": "list-one",
+    "entry": "applied",
+    "syntax": "block"
+   },
+   "sha256": "0c6d328648d054b9b9265b68ee998cb47b7e773bb5b74d1eed5232604f767bbe",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "246a7e05ef6db96d40ba9ec697db43cc618664751ef2a69d98b2d74f12690fd4",
+      "secret": "list-one-applied-block-1",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "246a7e05ef6db96d40ba9ec697db43cc618664751ef2a69d98b2d74f12690fd4"
+    ],
+    "kubectl": [
+     "246a7e05ef6db96d40ba9ec697db43cc618664751ef2a69d98b2d74f12690fd4"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-mixed-data-block.yaml",
+   "axes": {
+    "wrapper": "list-mixed",
+    "entry": "data",
+    "syntax": "block"
+   },
+   "sha256": "66c8a1272de8210072155f1de917c0a0880befe9ab8906539647d59eb239b211",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "e22cc5f8e2252df1854257c072e6b32efddac0ea09e332d1cfe195e82591eb0d",
+      "secret": "list-mixed-data-block-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "84a784bc1716aa4d3195684f1b2e617f7dcaa624ac4e71357d90a715e2190969",
+      "secret": "list-mixed-data-block-2",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "e22cc5f8e2252df1854257c072e6b32efddac0ea09e332d1cfe195e82591eb0d",
+     "84a784bc1716aa4d3195684f1b2e617f7dcaa624ac4e71357d90a715e2190969"
+    ],
+    "kubectl": [
+     "e22cc5f8e2252df1854257c072e6b32efddac0ea09e332d1cfe195e82591eb0d",
+     "84a784bc1716aa4d3195684f1b2e617f7dcaa624ac4e71357d90a715e2190969"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-mixed-stringdata-block.yaml",
+   "axes": {
+    "wrapper": "list-mixed",
+    "entry": "stringdata",
+    "syntax": "block"
+   },
+   "sha256": "a93db8844c37e4b7480bdecb91c0c54ed4f394a77bb15c658b767234ce438cee",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "4e0b73e4926209ad021814b668277bffd646fc78cbfc3c5d15015524fb05f485",
+      "secret": "list-mixed-stringdata-block-1",
+      "entry": "stringData.tls.crt"
+     },
+     {
+      "sha256": "cbf3c9178afcc78600b985ee3a95dacf3ec4ee6cd9f5d5b7c274d41d0885b35a",
+      "secret": "list-mixed-stringdata-block-2",
+      "entry": "stringData.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "4e0b73e4926209ad021814b668277bffd646fc78cbfc3c5d15015524fb05f485",
+     "cbf3c9178afcc78600b985ee3a95dacf3ec4ee6cd9f5d5b7c274d41d0885b35a"
+    ],
+    "kubectl": [
+     "4e0b73e4926209ad021814b668277bffd646fc78cbfc3c5d15015524fb05f485",
+     "cbf3c9178afcc78600b985ee3a95dacf3ec4ee6cd9f5d5b7c274d41d0885b35a"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-mixed-ca-block.yaml",
+   "axes": {
+    "wrapper": "list-mixed",
+    "entry": "ca",
+    "syntax": "block"
+   },
+   "sha256": "0c8ed85f886761f9fda045bc6f532cd9489e29b72761e7e6690c5c4410881eac",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "a661d294d1ad95ba90e735e949b8834ce1f3c8214c56da5a7bd1435b7b4bf12d",
+      "secret": "list-mixed-ca-block-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "35ce57f3151df0aba2b3a5bde870ab6752dca6aa41531b89deb8ed6fdf488ac7",
+      "secret": "list-mixed-ca-block-1",
+      "entry": "data.ca.crt"
+     },
+     {
+      "sha256": "400ecb5174d6e2a19031e94437304cc75db97f6ee41d2e8e1307ebf73f7a0fe7",
+      "secret": "list-mixed-ca-block-2",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "662e561f596e281eea954fb32fc03eeaf36afb4c435e8766c9422bdaac54ef80",
+      "secret": "list-mixed-ca-block-2",
+      "entry": "data.ca.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "35ce57f3151df0aba2b3a5bde870ab6752dca6aa41531b89deb8ed6fdf488ac7",
+     "a661d294d1ad95ba90e735e949b8834ce1f3c8214c56da5a7bd1435b7b4bf12d",
+     "662e561f596e281eea954fb32fc03eeaf36afb4c435e8766c9422bdaac54ef80",
+     "400ecb5174d6e2a19031e94437304cc75db97f6ee41d2e8e1307ebf73f7a0fe7"
+    ],
+    "kubectl": [
+     "35ce57f3151df0aba2b3a5bde870ab6752dca6aa41531b89deb8ed6fdf488ac7",
+     "a661d294d1ad95ba90e735e949b8834ce1f3c8214c56da5a7bd1435b7b4bf12d",
+     "662e561f596e281eea954fb32fc03eeaf36afb4c435e8766c9422bdaac54ef80",
+     "400ecb5174d6e2a19031e94437304cc75db97f6ee41d2e8e1307ebf73f7a0fe7"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-mixed-applied-block.yaml",
+   "axes": {
+    "wrapper": "list-mixed",
+    "entry": "applied",
+    "syntax": "block"
+   },
+   "sha256": "8f6d26d38f25c9c63fdea43d45325fd9d470b150c43a86847016babc1b684a9b",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "fdcee648248430f9bcf87b959d0925f6488f20f2fd0b0b4220ddd6a239f17487",
+      "secret": "list-mixed-applied-block-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "005864f663b84b4a6030a4648a17c89710b1a8acbe11e2a013628e1aa9a9b7e2",
+      "secret": "list-mixed-applied-block-2",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "fdcee648248430f9bcf87b959d0925f6488f20f2fd0b0b4220ddd6a239f17487",
+     "005864f663b84b4a6030a4648a17c89710b1a8acbe11e2a013628e1aa9a9b7e2"
+    ],
+    "kubectl": [
+     "fdcee648248430f9bcf87b959d0925f6488f20f2fd0b0b4220ddd6a239f17487",
+     "005864f663b84b4a6030a4648a17c89710b1a8acbe11e2a013628e1aa9a9b7e2"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/documents-list-data-block.yaml",
+   "axes": {
+    "wrapper": "documents-list",
+    "entry": "data",
+    "syntax": "block"
+   },
+   "sha256": "0861f6f7b1ee902b3c61c2d38d90ed7f1567d242bfda93b816dd85b89764441e",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "331e23ce0e2a77de3e0104b8ea74b57cbefd299d28d285e87e9da9adfc6efb20",
+      "secret": "documents-list-data-block-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "edd57a3780616eb5cd9f77207f2c79e7838234937bc8232dd58594e46821bd5f",
+      "secret": "documents-list-data-block-2",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "331e23ce0e2a77de3e0104b8ea74b57cbefd299d28d285e87e9da9adfc6efb20",
+     "edd57a3780616eb5cd9f77207f2c79e7838234937bc8232dd58594e46821bd5f"
+    ],
+    "kubectl": [
+     "331e23ce0e2a77de3e0104b8ea74b57cbefd299d28d285e87e9da9adfc6efb20",
+     "edd57a3780616eb5cd9f77207f2c79e7838234937bc8232dd58594e46821bd5f"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/documents-list-stringdata-block.yaml",
+   "axes": {
+    "wrapper": "documents-list",
+    "entry": "stringdata",
+    "syntax": "block"
+   },
+   "sha256": "5f0614cfa113256386f8830502351db8679166dabf7c2bc8e853c84da417b5b8",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "3e281db38e1f98b2e6e055cc6b8a0ccab86dcf2cdde65e688855807391b160f0",
+      "secret": "documents-list-stringdata-block-1",
+      "entry": "stringData.tls.crt"
+     },
+     {
+      "sha256": "0728932db3011981a28a29efa50f1b161a888f87097f65e40bdca507f0280ef5",
+      "secret": "documents-list-stringdata-block-2",
+      "entry": "stringData.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "3e281db38e1f98b2e6e055cc6b8a0ccab86dcf2cdde65e688855807391b160f0",
+     "0728932db3011981a28a29efa50f1b161a888f87097f65e40bdca507f0280ef5"
+    ],
+    "kubectl": [
+     "3e281db38e1f98b2e6e055cc6b8a0ccab86dcf2cdde65e688855807391b160f0",
+     "0728932db3011981a28a29efa50f1b161a888f87097f65e40bdca507f0280ef5"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/documents-list-ca-block.yaml",
+   "axes": {
+    "wrapper": "documents-list",
+    "entry": "ca",
+    "syntax": "block"
+   },
+   "sha256": "3188e6bb9022afd48d14569b5b3fd69da2b960b7e34ab3c83fafd7b59e5ed740",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "10f4ef53cf4e1a29b416e27a1dab6c6a3f819c28e5d5a4f051494bbe26b4904d",
+      "secret": "documents-list-ca-block-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "8dd4552f87be0e7270747db4c4a723eefc12e0305bfe44a3031e56228fb3288c",
+      "secret": "documents-list-ca-block-1",
+      "entry": "data.ca.crt"
+     },
+     {
+      "sha256": "dd5da4c54075718610fd4b3cd79270e9afe59e2ae6ff1408217556b9c8ad91fd",
+      "secret": "documents-list-ca-block-2",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "b6bb74265be815885ae27639f862ef43ac38af797c1247ede95a94d55e2080d7",
+      "secret": "documents-list-ca-block-2",
+      "entry": "data.ca.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "8dd4552f87be0e7270747db4c4a723eefc12e0305bfe44a3031e56228fb3288c",
+     "10f4ef53cf4e1a29b416e27a1dab6c6a3f819c28e5d5a4f051494bbe26b4904d",
+     "b6bb74265be815885ae27639f862ef43ac38af797c1247ede95a94d55e2080d7",
+     "dd5da4c54075718610fd4b3cd79270e9afe59e2ae6ff1408217556b9c8ad91fd"
+    ],
+    "kubectl": [
+     "8dd4552f87be0e7270747db4c4a723eefc12e0305bfe44a3031e56228fb3288c",
+     "10f4ef53cf4e1a29b416e27a1dab6c6a3f819c28e5d5a4f051494bbe26b4904d",
+     "b6bb74265be815885ae27639f862ef43ac38af797c1247ede95a94d55e2080d7",
+     "dd5da4c54075718610fd4b3cd79270e9afe59e2ae6ff1408217556b9c8ad91fd"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/documents-list-applied-block.yaml",
+   "axes": {
+    "wrapper": "documents-list",
+    "entry": "applied",
+    "syntax": "block"
+   },
+   "sha256": "265353b0a2bf00f053a74fdfab6176865178acb45dfe7467c25aa374c0598ae4",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "83bba4aa8d0a3a2877955fbd973d4ccc7cf5080d749dba4d8315918ffe4f58f8",
+      "secret": "documents-list-applied-block-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "36f93556e6200ef78d920e33039247e71c366f61b84d66addbe8c2f50e354cf7",
+      "secret": "documents-list-applied-block-2",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "83bba4aa8d0a3a2877955fbd973d4ccc7cf5080d749dba4d8315918ffe4f58f8",
+     "36f93556e6200ef78d920e33039247e71c366f61b84d66addbe8c2f50e354cf7"
+    ],
+    "kubectl": [
+     "83bba4aa8d0a3a2877955fbd973d4ccc7cf5080d749dba4d8315918ffe4f58f8",
+     "36f93556e6200ef78d920e33039247e71c366f61b84d66addbe8c2f50e354cf7"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/secretlist-data-block.yaml",
+   "axes": {
+    "wrapper": "secretlist",
+    "entry": "data",
+    "syntax": "block"
+   },
+   "sha256": "5c535e57814266fe2e7fd907533243ba1ec1546faabc5a0a1d7b514a415af278",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "1e85a7c8386fbb039df08d9a0a2520a5fa4ecd2a5700ae3eb7067e9a136f0cfd",
+      "secret": "secretlist-data-block-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "b6cb997dc4a8921d4278e4fc3586c3990f8aa894db0ffc85d19b828be16c5e6b",
+      "secret": "secretlist-data-block-2",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "1e85a7c8386fbb039df08d9a0a2520a5fa4ecd2a5700ae3eb7067e9a136f0cfd",
+     "b6cb997dc4a8921d4278e4fc3586c3990f8aa894db0ffc85d19b828be16c5e6b"
+    ],
+    "kubectl": [
+     "1e85a7c8386fbb039df08d9a0a2520a5fa4ecd2a5700ae3eb7067e9a136f0cfd",
+     "b6cb997dc4a8921d4278e4fc3586c3990f8aa894db0ffc85d19b828be16c5e6b"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/secretlist-stringdata-block.yaml",
+   "axes": {
+    "wrapper": "secretlist",
+    "entry": "stringdata",
+    "syntax": "block"
+   },
+   "sha256": "f1036c1d057d13a363941beeabfd981018a6842589ec37c628b0657aedfd01c1",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "0e835c10562339d5aa3dab64b157295ded72c37bf0615908ec475ec9261aeb88",
+      "secret": "secretlist-stringdata-block-1",
+      "entry": "stringData.tls.crt"
+     },
+     {
+      "sha256": "5205b9a0bce7a30f4a7a721219194ef2c56127a9b67d77099e626d90ee3e95d1",
+      "secret": "secretlist-stringdata-block-2",
+      "entry": "stringData.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "0e835c10562339d5aa3dab64b157295ded72c37bf0615908ec475ec9261aeb88",
+     "5205b9a0bce7a30f4a7a721219194ef2c56127a9b67d77099e626d90ee3e95d1"
+    ],
+    "kubectl": [
+     "0e835c10562339d5aa3dab64b157295ded72c37bf0615908ec475ec9261aeb88",
+     "5205b9a0bce7a30f4a7a721219194ef2c56127a9b67d77099e626d90ee3e95d1"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/secretlist-ca-block.yaml",
+   "axes": {
+    "wrapper": "secretlist",
+    "entry": "ca",
+    "syntax": "block"
+   },
+   "sha256": "bbbb997f2771a43c943a08f1b810185d38a15ea113073df5ac6348a75b78a60b",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "7ac23f1df0379de4dcb2fa8617d8da95901ed6d0f04c0479eab1926d7717d5dd",
+      "secret": "secretlist-ca-block-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "8d8c5ddc46b6030c77219527eed42347ec49cf25893844250b6e202b49aca3b4",
+      "secret": "secretlist-ca-block-1",
+      "entry": "data.ca.crt"
+     },
+     {
+      "sha256": "a30b95bfe417e72eabdc97c46cfce1f7eb66ec404fa46770da5fc1ffb50a1bfc",
+      "secret": "secretlist-ca-block-2",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "aa26238e158cac7c176d958586252f259b9bf83906719581bbe64deccbee11b8",
+      "secret": "secretlist-ca-block-2",
+      "entry": "data.ca.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "8d8c5ddc46b6030c77219527eed42347ec49cf25893844250b6e202b49aca3b4",
+     "7ac23f1df0379de4dcb2fa8617d8da95901ed6d0f04c0479eab1926d7717d5dd",
+     "aa26238e158cac7c176d958586252f259b9bf83906719581bbe64deccbee11b8",
+     "a30b95bfe417e72eabdc97c46cfce1f7eb66ec404fa46770da5fc1ffb50a1bfc"
+    ],
+    "kubectl": [
+     "8d8c5ddc46b6030c77219527eed42347ec49cf25893844250b6e202b49aca3b4",
+     "7ac23f1df0379de4dcb2fa8617d8da95901ed6d0f04c0479eab1926d7717d5dd",
+     "aa26238e158cac7c176d958586252f259b9bf83906719581bbe64deccbee11b8",
+     "a30b95bfe417e72eabdc97c46cfce1f7eb66ec404fa46770da5fc1ffb50a1bfc"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/secretlist-applied-block.yaml",
+   "axes": {
+    "wrapper": "secretlist",
+    "entry": "applied",
+    "syntax": "block"
+   },
+   "sha256": "e910d676f7de1fe018fb64db23747c99136ad571ba726fa8c71eefc04b3bec0a",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "888d7aaff73a73c327e90602987131eb81b74f7bbafda7e41a057eeeb3a141cc",
+      "secret": "secretlist-applied-block-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "9ac829b4ebc3d4a2fbad41cc8d90979e0287dd0f0739a3a31de25674b0d107f0",
+      "secret": "secretlist-applied-block-2",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "888d7aaff73a73c327e90602987131eb81b74f7bbafda7e41a057eeeb3a141cc",
+     "9ac829b4ebc3d4a2fbad41cc8d90979e0287dd0f0739a3a31de25674b0d107f0"
+    ],
+    "kubectl": [
+     "888d7aaff73a73c327e90602987131eb81b74f7bbafda7e41a057eeeb3a141cc",
+     "9ac829b4ebc3d4a2fbad41cc8d90979e0287dd0f0739a3a31de25674b0d107f0"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/secretlist-bare-data-block.yaml",
+   "axes": {
+    "wrapper": "secretlist-bare",
+    "entry": "data",
+    "syntax": "block"
+   },
+   "sha256": "6643eb66ca1f04de1ef0ce7bb3de0b7851c41f9ebe559e8485b560876c847540",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "03e391c52d914e0351ba70335fa289ba7fbac80c6d131f485b3f668d9e7dd426",
+      "secret": "secretlist-bare-data-block-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "16372814ff2ef41bd756d5bb7ef98849a42e88ab840d1d64ddf3b105cf8bc41f",
+      "secret": "secretlist-bare-data-block-2",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "03e391c52d914e0351ba70335fa289ba7fbac80c6d131f485b3f668d9e7dd426",
+     "16372814ff2ef41bd756d5bb7ef98849a42e88ab840d1d64ddf3b105cf8bc41f"
+    ],
+    "kubectl": [
+     "03e391c52d914e0351ba70335fa289ba7fbac80c6d131f485b3f668d9e7dd426",
+     "16372814ff2ef41bd756d5bb7ef98849a42e88ab840d1d64ddf3b105cf8bc41f"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/secretlist-bare-stringdata-block.yaml",
+   "axes": {
+    "wrapper": "secretlist-bare",
+    "entry": "stringdata",
+    "syntax": "block"
+   },
+   "sha256": "92dbdf36bc7e7dd66bf7f2ecf3fbf53568ecd471f15af2b4b5fd504d43b08dd1",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "a5e1015b4acea15bd7dc24bcbef09312907fa0769874253971ccfeb5fad327fb",
+      "secret": "secretlist-bare-stringdata-block-1",
+      "entry": "stringData.tls.crt"
+     },
+     {
+      "sha256": "da62a9a8a120255838d3fa05e951e4d1d54d5b2a3efff879c173510dfb058c29",
+      "secret": "secretlist-bare-stringdata-block-2",
+      "entry": "stringData.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "a5e1015b4acea15bd7dc24bcbef09312907fa0769874253971ccfeb5fad327fb",
+     "da62a9a8a120255838d3fa05e951e4d1d54d5b2a3efff879c173510dfb058c29"
+    ],
+    "kubectl": [
+     "a5e1015b4acea15bd7dc24bcbef09312907fa0769874253971ccfeb5fad327fb",
+     "da62a9a8a120255838d3fa05e951e4d1d54d5b2a3efff879c173510dfb058c29"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/secretlist-bare-ca-block.yaml",
+   "axes": {
+    "wrapper": "secretlist-bare",
+    "entry": "ca",
+    "syntax": "block"
+   },
+   "sha256": "36395b575c262c4d129d87669218b718f0652ac35bd03597eb4fc9cb27bbf0c5",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "5510e540632d94e77183163dc29d9cc5de055336ecff1f7a79ffd3483164cd08",
+      "secret": "secretlist-bare-ca-block-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "d00b1bc17c8e745e30aadd6d55dc9a485662a682fca3c93c6f1471d769cdbb0c",
+      "secret": "secretlist-bare-ca-block-1",
+      "entry": "data.ca.crt"
+     },
+     {
+      "sha256": "eec3ae50e459bc19094866d465b93b79c8e9ca818f2041f1121cfea387fa0fd6",
+      "secret": "secretlist-bare-ca-block-2",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "70318fed16e31ae4008bf2741c7c7855ac500f0758bde5e190beabcb64d59942",
+      "secret": "secretlist-bare-ca-block-2",
+      "entry": "data.ca.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "d00b1bc17c8e745e30aadd6d55dc9a485662a682fca3c93c6f1471d769cdbb0c",
+     "5510e540632d94e77183163dc29d9cc5de055336ecff1f7a79ffd3483164cd08",
+     "70318fed16e31ae4008bf2741c7c7855ac500f0758bde5e190beabcb64d59942",
+     "eec3ae50e459bc19094866d465b93b79c8e9ca818f2041f1121cfea387fa0fd6"
+    ],
+    "kubectl": [
+     "d00b1bc17c8e745e30aadd6d55dc9a485662a682fca3c93c6f1471d769cdbb0c",
+     "5510e540632d94e77183163dc29d9cc5de055336ecff1f7a79ffd3483164cd08",
+     "70318fed16e31ae4008bf2741c7c7855ac500f0758bde5e190beabcb64d59942",
+     "eec3ae50e459bc19094866d465b93b79c8e9ca818f2041f1121cfea387fa0fd6"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/secretlist-bare-applied-block.yaml",
+   "axes": {
+    "wrapper": "secretlist-bare",
+    "entry": "applied",
+    "syntax": "block"
+   },
+   "sha256": "72e365b81089df1e0fa5f27a0fb8c4ddb05f74e9610f0bdaf948870a3d2ec5eb",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "c90e266b40f7916d305ef7d614d6ae69e3c2524c519e8b225327d1b67792e4bf",
+      "secret": "secretlist-bare-applied-block-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "c99d8d3699272475bb9f68f0e8cae0c41f1c548ee1184298f0b964374f8de7a6",
+      "secret": "secretlist-bare-applied-block-2",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "c90e266b40f7916d305ef7d614d6ae69e3c2524c519e8b225327d1b67792e4bf",
+     "c99d8d3699272475bb9f68f0e8cae0c41f1c548ee1184298f0b964374f8de7a6"
+    ],
+    "kubectl": [
+     "c90e266b40f7916d305ef7d614d6ae69e3c2524c519e8b225327d1b67792e4bf",
+     "c99d8d3699272475bb9f68f0e8cae0c41f1c548ee1184298f0b964374f8de7a6"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/document-empty-block.yaml",
+   "axes": {
+    "wrapper": "document",
+    "entry": "empty",
+    "syntax": "block"
+   },
+   "sha256": "f8c17a49614ebb4a907b2631081eb4ad7474f25be8683471993ca0c743bf95ce",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "PyYAML": [],
+    "kubectl": []
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-one-empty-block.yaml",
+   "axes": {
+    "wrapper": "list-one",
+    "entry": "empty",
+    "syntax": "block"
+   },
+   "sha256": "5216d790ec35c35407befc787810af05a6c2716558b98ff2d4eb0fae88813fee",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "PyYAML": [],
+    "kubectl": []
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/document-request-block.yaml",
+   "axes": {
+    "wrapper": "document",
+    "entry": "request",
+    "syntax": "block"
+   },
+   "sha256": "c0d3ec483c3fa8c89db083a7579826b98a35a4b5e3282a8ab418d7d05df40037",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "PyYAML": [],
+    "kubectl": []
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-one-request-block.yaml",
+   "axes": {
+    "wrapper": "list-one",
+    "entry": "request",
+    "syntax": "block"
+   },
+   "sha256": "55bff031b52a493b84bc5f9a21b370f770050306b019e8ef1988aabcdb3fe3a0",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "PyYAML": [],
+    "kubectl": []
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/document-prose-block.yaml",
+   "axes": {
+    "wrapper": "document",
+    "entry": "prose",
+    "syntax": "block"
+   },
+   "sha256": "3d002f8b6c1741ac792a5e4b899456847df9c5d2538b595f5352c121d05ea623",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "PyYAML": [],
+    "kubectl": []
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-one-prose-block.yaml",
+   "axes": {
+    "wrapper": "list-one",
+    "entry": "prose",
+    "syntax": "block"
+   },
+   "sha256": "432a44ae4da9e983161973718eb0448ec315119e432b338f9cf3190f8f605ccb",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "PyYAML": [],
+    "kubectl": []
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-one-no-items-block.yaml",
+   "axes": {
+    "wrapper": "list-one",
+    "entry": "no-items",
+    "syntax": "block"
+   },
+   "sha256": "7c650c33abd8cec8058c6b61c259bf58790c2586d87ac2146903d8eeaa175dde",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "PyYAML": [],
+    "kubectl": []
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/document-data-json.yaml",
+   "axes": {
+    "wrapper": "document",
+    "entry": "data",
+    "syntax": "json"
+   },
+   "sha256": "92f640ff21abafe1cc97b39b86eff3bffc390fe334b3d9a0b7b66d34bf31a5bf",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "e4a254a03bb66078c709312de10d499d70d268efd9fb246350b6f17f7798ae88",
+      "secret": "document-data-json-1",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "e4a254a03bb66078c709312de10d499d70d268efd9fb246350b6f17f7798ae88"
+    ],
+    "kubectl": [
+     "e4a254a03bb66078c709312de10d499d70d268efd9fb246350b6f17f7798ae88"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/document-stringdata-json.yaml",
+   "axes": {
+    "wrapper": "document",
+    "entry": "stringdata",
+    "syntax": "json"
+   },
+   "sha256": "f9daafbfaf6f24df49453c4ba482f14c694b77e6c1cc35e7a5c582b47fb6204e",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "3012c3e3419b78baa599654edc1c860f54b31bb0f584108d2fe9e7bd28a65323",
+      "secret": "document-stringdata-json-1",
+      "entry": "stringData.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "3012c3e3419b78baa599654edc1c860f54b31bb0f584108d2fe9e7bd28a65323"
+    ],
+    "kubectl": [
+     "3012c3e3419b78baa599654edc1c860f54b31bb0f584108d2fe9e7bd28a65323"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/document-ca-json.yaml",
+   "axes": {
+    "wrapper": "document",
+    "entry": "ca",
+    "syntax": "json"
+   },
+   "sha256": "9d263b544158ca87153d7001a2e49f7c9244c0d9d396133d2b852a54e2238922",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "f00e9b9d8f26dadc9533c6d5ebefcaa03556191b3625550b9278890b110eefa0",
+      "secret": "document-ca-json-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "e69d6baed43ed8edc5eab2d9bc59b3465b3b63936f663695a663ab65677d2aad",
+      "secret": "document-ca-json-1",
+      "entry": "data.ca.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "e69d6baed43ed8edc5eab2d9bc59b3465b3b63936f663695a663ab65677d2aad",
+     "f00e9b9d8f26dadc9533c6d5ebefcaa03556191b3625550b9278890b110eefa0"
+    ],
+    "kubectl": [
+     "e69d6baed43ed8edc5eab2d9bc59b3465b3b63936f663695a663ab65677d2aad",
+     "f00e9b9d8f26dadc9533c6d5ebefcaa03556191b3625550b9278890b110eefa0"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/document-applied-json.yaml",
+   "axes": {
+    "wrapper": "document",
+    "entry": "applied",
+    "syntax": "json"
+   },
+   "sha256": "9d39afb852087d5d5b3bf11923dba96c3b0e91bbf490cbf20e27798eeb5660a3",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "665b7fd5c4f671d52e4fa0b2c17ad54aa554c29bc92d9f8fdc4045288ac9f1d2",
+      "secret": "document-applied-json-1",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "665b7fd5c4f671d52e4fa0b2c17ad54aa554c29bc92d9f8fdc4045288ac9f1d2"
+    ],
+    "kubectl": [
+     "665b7fd5c4f671d52e4fa0b2c17ad54aa554c29bc92d9f8fdc4045288ac9f1d2"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/documents-data-json.yaml",
+   "axes": {
+    "wrapper": "documents",
+    "entry": "data",
+    "syntax": "json"
+   },
+   "sha256": "8fa57e7bb808dd52b9a0e24e734a2d7f84fdb8a75f1bb63842d93b36ead89e2f",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "59b2be024136296f5d379242cd0c2dfd35c7ed345ce702aa72999415e5496878",
+      "secret": "documents-data-json-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "f3dec264e4dab40d217f018a485212db3335ac3103b75077a40289c3d2d888ac",
+      "secret": "documents-data-json-2",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "59b2be024136296f5d379242cd0c2dfd35c7ed345ce702aa72999415e5496878",
+     "f3dec264e4dab40d217f018a485212db3335ac3103b75077a40289c3d2d888ac"
+    ],
+    "kubectl": [
+     "59b2be024136296f5d379242cd0c2dfd35c7ed345ce702aa72999415e5496878",
+     "f3dec264e4dab40d217f018a485212db3335ac3103b75077a40289c3d2d888ac"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/documents-stringdata-json.yaml",
+   "axes": {
+    "wrapper": "documents",
+    "entry": "stringdata",
+    "syntax": "json"
+   },
+   "sha256": "2be5d3247a2dca32e38c5372769c012b82715d021fe0f6b844f8d27c21a82775",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "91dbaf2929a20aa3604187f88ba0766095b0182c95803012168af4d631cc8799",
+      "secret": "documents-stringdata-json-1",
+      "entry": "stringData.tls.crt"
+     },
+     {
+      "sha256": "66265cf547c0b95ab4b80f06551f68d61d0c7fc57f724583e616baf7c32cf532",
+      "secret": "documents-stringdata-json-2",
+      "entry": "stringData.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "91dbaf2929a20aa3604187f88ba0766095b0182c95803012168af4d631cc8799",
+     "66265cf547c0b95ab4b80f06551f68d61d0c7fc57f724583e616baf7c32cf532"
+    ],
+    "kubectl": [
+     "91dbaf2929a20aa3604187f88ba0766095b0182c95803012168af4d631cc8799",
+     "66265cf547c0b95ab4b80f06551f68d61d0c7fc57f724583e616baf7c32cf532"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/documents-ca-json.yaml",
+   "axes": {
+    "wrapper": "documents",
+    "entry": "ca",
+    "syntax": "json"
+   },
+   "sha256": "15e86bf62ca3ff8eafd8cda1fa2c930c2fca2b4add6ab0cbd6199ee16dd6909a",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "b5851f9466429693df3b424255a4b8567efbde25036ec4eb6275ddbf4710de69",
+      "secret": "documents-ca-json-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "52577f7cbf1c30da680ca4bf7a4390a7a6d501e08c0e19712ac7cc9ecfe528a0",
+      "secret": "documents-ca-json-1",
+      "entry": "data.ca.crt"
+     },
+     {
+      "sha256": "57bf3eb846068b8d5759c70ac8765ebe22e4ff826dac016cdb3ebf15719e1578",
+      "secret": "documents-ca-json-2",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "b21d607da535310c876421e2b3c34e48d69d91a38281da95414cc5c3d4d43be7",
+      "secret": "documents-ca-json-2",
+      "entry": "data.ca.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "52577f7cbf1c30da680ca4bf7a4390a7a6d501e08c0e19712ac7cc9ecfe528a0",
+     "b5851f9466429693df3b424255a4b8567efbde25036ec4eb6275ddbf4710de69",
+     "b21d607da535310c876421e2b3c34e48d69d91a38281da95414cc5c3d4d43be7",
+     "57bf3eb846068b8d5759c70ac8765ebe22e4ff826dac016cdb3ebf15719e1578"
+    ],
+    "kubectl": [
+     "52577f7cbf1c30da680ca4bf7a4390a7a6d501e08c0e19712ac7cc9ecfe528a0",
+     "b5851f9466429693df3b424255a4b8567efbde25036ec4eb6275ddbf4710de69",
+     "b21d607da535310c876421e2b3c34e48d69d91a38281da95414cc5c3d4d43be7",
+     "57bf3eb846068b8d5759c70ac8765ebe22e4ff826dac016cdb3ebf15719e1578"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/documents-applied-json.yaml",
+   "axes": {
+    "wrapper": "documents",
+    "entry": "applied",
+    "syntax": "json"
+   },
+   "sha256": "2408b89e62baff347dadd32080e4f34db33b2af45821bf5002580a470daa9412",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "17ed6a4b6d97ad73b877e4e715102c907156ecb36da2b748f761c170b103f31e",
+      "secret": "documents-applied-json-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "ab971b71abb26514068f09ece00ccf370ff49f8f24ee4153b15ef5d129fd2084",
+      "secret": "documents-applied-json-2",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "17ed6a4b6d97ad73b877e4e715102c907156ecb36da2b748f761c170b103f31e",
+     "ab971b71abb26514068f09ece00ccf370ff49f8f24ee4153b15ef5d129fd2084"
+    ],
+    "kubectl": [
+     "17ed6a4b6d97ad73b877e4e715102c907156ecb36da2b748f761c170b103f31e",
+     "ab971b71abb26514068f09ece00ccf370ff49f8f24ee4153b15ef5d129fd2084"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-one-data-json.yaml",
+   "axes": {
+    "wrapper": "list-one",
+    "entry": "data",
+    "syntax": "json"
+   },
+   "sha256": "de2d034d427b29139ccf94bab1c256864e3c2af49623f97384324accdabc1541",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "59f51698e9cfa121daf41fbd976d137b0f79f22ae0e16212d30c3f120dcc244d",
+      "secret": "list-one-data-json-1",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "59f51698e9cfa121daf41fbd976d137b0f79f22ae0e16212d30c3f120dcc244d"
+    ],
+    "kubectl": [
+     "59f51698e9cfa121daf41fbd976d137b0f79f22ae0e16212d30c3f120dcc244d"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-one-stringdata-json.yaml",
+   "axes": {
+    "wrapper": "list-one",
+    "entry": "stringdata",
+    "syntax": "json"
+   },
+   "sha256": "37eb7b215ae4b7fb1839fe670a67f76eb9e101ba071074caffab200ea6a010bc",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "4a4d17568a7b12c5496c30f57bacb14d4971150a04633fd2d44615cf042cfa2d",
+      "secret": "list-one-stringdata-json-1",
+      "entry": "stringData.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "4a4d17568a7b12c5496c30f57bacb14d4971150a04633fd2d44615cf042cfa2d"
+    ],
+    "kubectl": [
+     "4a4d17568a7b12c5496c30f57bacb14d4971150a04633fd2d44615cf042cfa2d"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-one-ca-json.yaml",
+   "axes": {
+    "wrapper": "list-one",
+    "entry": "ca",
+    "syntax": "json"
+   },
+   "sha256": "c3aae643ab6c16fae532fcd26e80bc6e98dd4ea18604b5c32324bde5603b78e6",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "716b90d87e19f07f26b708af2febbfe54c1862c0a78259102bd892f06e4ea23a",
+      "secret": "list-one-ca-json-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "a7b6e0120353547f900d774adbad53fc4be9f990121d4e10f54aece66dea5e4c",
+      "secret": "list-one-ca-json-1",
+      "entry": "data.ca.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "a7b6e0120353547f900d774adbad53fc4be9f990121d4e10f54aece66dea5e4c",
+     "716b90d87e19f07f26b708af2febbfe54c1862c0a78259102bd892f06e4ea23a"
+    ],
+    "kubectl": [
+     "a7b6e0120353547f900d774adbad53fc4be9f990121d4e10f54aece66dea5e4c",
+     "716b90d87e19f07f26b708af2febbfe54c1862c0a78259102bd892f06e4ea23a"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-one-applied-json.yaml",
+   "axes": {
+    "wrapper": "list-one",
+    "entry": "applied",
+    "syntax": "json"
+   },
+   "sha256": "907a7cab941837e04ea7f3ff4a0e00ed1a13306cf9bfb676feeeb1c3578d7e6d",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "068bb535611eb024ebff625cd2fa432c7bda9cfe93ee59923650e2638c973099",
+      "secret": "list-one-applied-json-1",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "068bb535611eb024ebff625cd2fa432c7bda9cfe93ee59923650e2638c973099"
+    ],
+    "kubectl": [
+     "068bb535611eb024ebff625cd2fa432c7bda9cfe93ee59923650e2638c973099"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-mixed-data-json.yaml",
+   "axes": {
+    "wrapper": "list-mixed",
+    "entry": "data",
+    "syntax": "json"
+   },
+   "sha256": "37709711f7dbd275d7149894a84b57cf3e0c39101df59465cc5f5b4384933f9d",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "1a722a623dcb4e68537d3b0a056d006fa7d9c20cc27c18a0685942854f911739",
+      "secret": "list-mixed-data-json-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "403f25728b201b2b70066045ea3b49fd5d3cdc6f83de7675c75f1f134d4445bf",
+      "secret": "list-mixed-data-json-2",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "1a722a623dcb4e68537d3b0a056d006fa7d9c20cc27c18a0685942854f911739",
+     "403f25728b201b2b70066045ea3b49fd5d3cdc6f83de7675c75f1f134d4445bf"
+    ],
+    "kubectl": [
+     "1a722a623dcb4e68537d3b0a056d006fa7d9c20cc27c18a0685942854f911739",
+     "403f25728b201b2b70066045ea3b49fd5d3cdc6f83de7675c75f1f134d4445bf"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-mixed-stringdata-json.yaml",
+   "axes": {
+    "wrapper": "list-mixed",
+    "entry": "stringdata",
+    "syntax": "json"
+   },
+   "sha256": "9d3b687a209ab47c07e3477571b095655a3a9943ff44fd9a423cee41bcf47bc2",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "fc49d70e29c13cbf1d70b65ff873f59e1cc373ac1aeb347c66fba318bc4279c5",
+      "secret": "list-mixed-stringdata-json-1",
+      "entry": "stringData.tls.crt"
+     },
+     {
+      "sha256": "5a3f39c1817bb7de45962d2d1cedab74e6ea38730181864b106534b557881548",
+      "secret": "list-mixed-stringdata-json-2",
+      "entry": "stringData.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "fc49d70e29c13cbf1d70b65ff873f59e1cc373ac1aeb347c66fba318bc4279c5",
+     "5a3f39c1817bb7de45962d2d1cedab74e6ea38730181864b106534b557881548"
+    ],
+    "kubectl": [
+     "fc49d70e29c13cbf1d70b65ff873f59e1cc373ac1aeb347c66fba318bc4279c5",
+     "5a3f39c1817bb7de45962d2d1cedab74e6ea38730181864b106534b557881548"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-mixed-ca-json.yaml",
+   "axes": {
+    "wrapper": "list-mixed",
+    "entry": "ca",
+    "syntax": "json"
+   },
+   "sha256": "7b775af8504b3c9c59c3ffd8671963835d7881d9bca59713c94212996dc59a66",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "46a7e2076e7ff81464696caeac0686fab62083433cbd9f7b3013c3ef0c689531",
+      "secret": "list-mixed-ca-json-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "e021d683a45b3b637b39b47d26e7326d80cf29937a74f38c85d65c12cfacc3b0",
+      "secret": "list-mixed-ca-json-1",
+      "entry": "data.ca.crt"
+     },
+     {
+      "sha256": "7c3d52adcb33293957a32afdb3e0744c689eb42708e582ddbdb20cb85a0de6ef",
+      "secret": "list-mixed-ca-json-2",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "d4b167e09eefcdb069d98885c9259f617183419391cecee25152c03b481f9785",
+      "secret": "list-mixed-ca-json-2",
+      "entry": "data.ca.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "e021d683a45b3b637b39b47d26e7326d80cf29937a74f38c85d65c12cfacc3b0",
+     "46a7e2076e7ff81464696caeac0686fab62083433cbd9f7b3013c3ef0c689531",
+     "d4b167e09eefcdb069d98885c9259f617183419391cecee25152c03b481f9785",
+     "7c3d52adcb33293957a32afdb3e0744c689eb42708e582ddbdb20cb85a0de6ef"
+    ],
+    "kubectl": [
+     "e021d683a45b3b637b39b47d26e7326d80cf29937a74f38c85d65c12cfacc3b0",
+     "46a7e2076e7ff81464696caeac0686fab62083433cbd9f7b3013c3ef0c689531",
+     "d4b167e09eefcdb069d98885c9259f617183419391cecee25152c03b481f9785",
+     "7c3d52adcb33293957a32afdb3e0744c689eb42708e582ddbdb20cb85a0de6ef"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-mixed-applied-json.yaml",
+   "axes": {
+    "wrapper": "list-mixed",
+    "entry": "applied",
+    "syntax": "json"
+   },
+   "sha256": "fc39c1be517d61b4225236f9390b146d9e57f9f090c36e1343d801159b7ba257",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "d21f5cdb29537f5b3047e07f25ab041ab0eb5c0420bb6871645e5aaf49fbe60a",
+      "secret": "list-mixed-applied-json-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "26a7920f0456234910cd7c274bbcc6d41e5d9d6ed4cc43aa9d09589c7629c303",
+      "secret": "list-mixed-applied-json-2",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "d21f5cdb29537f5b3047e07f25ab041ab0eb5c0420bb6871645e5aaf49fbe60a",
+     "26a7920f0456234910cd7c274bbcc6d41e5d9d6ed4cc43aa9d09589c7629c303"
+    ],
+    "kubectl": [
+     "d21f5cdb29537f5b3047e07f25ab041ab0eb5c0420bb6871645e5aaf49fbe60a",
+     "26a7920f0456234910cd7c274bbcc6d41e5d9d6ed4cc43aa9d09589c7629c303"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/documents-list-data-json.yaml",
+   "axes": {
+    "wrapper": "documents-list",
+    "entry": "data",
+    "syntax": "json"
+   },
+   "sha256": "a7bd6469bc460c90fd6dd8da082bb3f7a1436bfcf8491edfc2990ca8bf3f1595",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "9509b0e25004350d27d0665e4d15a1c097859a0f5c2908576443e41a7844c9fc",
+      "secret": "documents-list-data-json-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "bda5b7a89ff3a954ef830b21cbda6b0f7e6293b5613f8bcdf1435a76db4f0235",
+      "secret": "documents-list-data-json-2",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "9509b0e25004350d27d0665e4d15a1c097859a0f5c2908576443e41a7844c9fc",
+     "bda5b7a89ff3a954ef830b21cbda6b0f7e6293b5613f8bcdf1435a76db4f0235"
+    ],
+    "kubectl": [
+     "9509b0e25004350d27d0665e4d15a1c097859a0f5c2908576443e41a7844c9fc",
+     "bda5b7a89ff3a954ef830b21cbda6b0f7e6293b5613f8bcdf1435a76db4f0235"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/documents-list-stringdata-json.yaml",
+   "axes": {
+    "wrapper": "documents-list",
+    "entry": "stringdata",
+    "syntax": "json"
+   },
+   "sha256": "3f153716ee6cd2bb39ff204f6f0f5afdb0d8bfaafe7a0b63bb39ff3c9b447d3a",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "c30c15edcb09b69629c94d0a5598019c98ed4e320e4af46cd332c0c6f73000cc",
+      "secret": "documents-list-stringdata-json-1",
+      "entry": "stringData.tls.crt"
+     },
+     {
+      "sha256": "f5b297a39de63eeff543b442ca911413ad8ec26948dfb2049fb223aeb5a01d76",
+      "secret": "documents-list-stringdata-json-2",
+      "entry": "stringData.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "c30c15edcb09b69629c94d0a5598019c98ed4e320e4af46cd332c0c6f73000cc",
+     "f5b297a39de63eeff543b442ca911413ad8ec26948dfb2049fb223aeb5a01d76"
+    ],
+    "kubectl": [
+     "c30c15edcb09b69629c94d0a5598019c98ed4e320e4af46cd332c0c6f73000cc",
+     "f5b297a39de63eeff543b442ca911413ad8ec26948dfb2049fb223aeb5a01d76"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/documents-list-ca-json.yaml",
+   "axes": {
+    "wrapper": "documents-list",
+    "entry": "ca",
+    "syntax": "json"
+   },
+   "sha256": "825ff8c35974e4b8a52afb8765415956f8e075d20706cb9520a478c350625161",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "ac6f1531525688b88bf62edcfd0b7a9cafac33686565a4a772cf870409dfe0f0",
+      "secret": "documents-list-ca-json-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "f5b7432b9bf9da42163ef9b72ffc674f5243d1cf6b1e257498384b3f083b3c9b",
+      "secret": "documents-list-ca-json-1",
+      "entry": "data.ca.crt"
+     },
+     {
+      "sha256": "3a3d855572490e52ad1c413fa65e89c99569d7c6bebd3e453ef39ea69f5cab21",
+      "secret": "documents-list-ca-json-2",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "74b7374bf84049e8783c101733ee35465aa6cd8f7c074e4fb99ae3579112a5c2",
+      "secret": "documents-list-ca-json-2",
+      "entry": "data.ca.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "f5b7432b9bf9da42163ef9b72ffc674f5243d1cf6b1e257498384b3f083b3c9b",
+     "ac6f1531525688b88bf62edcfd0b7a9cafac33686565a4a772cf870409dfe0f0",
+     "74b7374bf84049e8783c101733ee35465aa6cd8f7c074e4fb99ae3579112a5c2",
+     "3a3d855572490e52ad1c413fa65e89c99569d7c6bebd3e453ef39ea69f5cab21"
+    ],
+    "kubectl": [
+     "f5b7432b9bf9da42163ef9b72ffc674f5243d1cf6b1e257498384b3f083b3c9b",
+     "ac6f1531525688b88bf62edcfd0b7a9cafac33686565a4a772cf870409dfe0f0",
+     "74b7374bf84049e8783c101733ee35465aa6cd8f7c074e4fb99ae3579112a5c2",
+     "3a3d855572490e52ad1c413fa65e89c99569d7c6bebd3e453ef39ea69f5cab21"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/documents-list-applied-json.yaml",
+   "axes": {
+    "wrapper": "documents-list",
+    "entry": "applied",
+    "syntax": "json"
+   },
+   "sha256": "6959f6106ae285fc8c4636d32904363a7eac421fecedc3adcf9c393fc9ba61fc",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "8186ed4c22e7dc0d5ec364627b83ccabae5dbdac84f38fe795cfd97b73278152",
+      "secret": "documents-list-applied-json-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "04420390f86dbcbe7f6a7a16e923b49908f5ce717f0b21afacac2a1b8baa634e",
+      "secret": "documents-list-applied-json-2",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "8186ed4c22e7dc0d5ec364627b83ccabae5dbdac84f38fe795cfd97b73278152",
+     "04420390f86dbcbe7f6a7a16e923b49908f5ce717f0b21afacac2a1b8baa634e"
+    ],
+    "kubectl": [
+     "8186ed4c22e7dc0d5ec364627b83ccabae5dbdac84f38fe795cfd97b73278152",
+     "04420390f86dbcbe7f6a7a16e923b49908f5ce717f0b21afacac2a1b8baa634e"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/secretlist-data-json.yaml",
+   "axes": {
+    "wrapper": "secretlist",
+    "entry": "data",
+    "syntax": "json"
+   },
+   "sha256": "6e65e8c38fbc179d42799c918b47edfa895b122f586e1f305f32e0a1d5c96a6a",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "ae3f5e32d240313bfbb3f76dd5173ac73abcdd19fcbe2a5a5b6d29da8257e7c6",
+      "secret": "secretlist-data-json-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "14b18bc5d1da8bdfa6663fbae78665d5288eb1154d6f808f7e8ae41842ff192a",
+      "secret": "secretlist-data-json-2",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "ae3f5e32d240313bfbb3f76dd5173ac73abcdd19fcbe2a5a5b6d29da8257e7c6",
+     "14b18bc5d1da8bdfa6663fbae78665d5288eb1154d6f808f7e8ae41842ff192a"
+    ],
+    "kubectl": [
+     "ae3f5e32d240313bfbb3f76dd5173ac73abcdd19fcbe2a5a5b6d29da8257e7c6",
+     "14b18bc5d1da8bdfa6663fbae78665d5288eb1154d6f808f7e8ae41842ff192a"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/secretlist-stringdata-json.yaml",
+   "axes": {
+    "wrapper": "secretlist",
+    "entry": "stringdata",
+    "syntax": "json"
+   },
+   "sha256": "df4f506a4ca9fada98273f552b4b21a9c3892d6e56b5796ffe86e3816fd2998e",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "8eda4ed80104160f951355e3ac8db8047f2bfe0d2cd9d4eb3b67da3f7b45ca24",
+      "secret": "secretlist-stringdata-json-1",
+      "entry": "stringData.tls.crt"
+     },
+     {
+      "sha256": "2f627347a2e2d170bcd4c8345b73faa59871ed949e497db2349f5060766dc4d9",
+      "secret": "secretlist-stringdata-json-2",
+      "entry": "stringData.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "8eda4ed80104160f951355e3ac8db8047f2bfe0d2cd9d4eb3b67da3f7b45ca24",
+     "2f627347a2e2d170bcd4c8345b73faa59871ed949e497db2349f5060766dc4d9"
+    ],
+    "kubectl": [
+     "8eda4ed80104160f951355e3ac8db8047f2bfe0d2cd9d4eb3b67da3f7b45ca24",
+     "2f627347a2e2d170bcd4c8345b73faa59871ed949e497db2349f5060766dc4d9"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/secretlist-ca-json.yaml",
+   "axes": {
+    "wrapper": "secretlist",
+    "entry": "ca",
+    "syntax": "json"
+   },
+   "sha256": "985e24a1d3503c9d16e5bc8c732217ae931352193e1a5b5e6dbfcdc31f06010c",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "f28f0b80484363d545c33afdd686c186fde6dc767753aa98b8371ceb035fcbae",
+      "secret": "secretlist-ca-json-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "f1e8a4cdfbdab5e9e6649e8aaa20845fbbf7e82d73b28d80e1b4e1be710220be",
+      "secret": "secretlist-ca-json-1",
+      "entry": "data.ca.crt"
+     },
+     {
+      "sha256": "b4a8b6837d2376a4069c6e76255ca54dac37ed97dbfc86ae4035975dd9e348b4",
+      "secret": "secretlist-ca-json-2",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "d8492381053b4dd57dcb6f9faae06281ab351ea92bb92fd9745d56958415e494",
+      "secret": "secretlist-ca-json-2",
+      "entry": "data.ca.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "f1e8a4cdfbdab5e9e6649e8aaa20845fbbf7e82d73b28d80e1b4e1be710220be",
+     "f28f0b80484363d545c33afdd686c186fde6dc767753aa98b8371ceb035fcbae",
+     "d8492381053b4dd57dcb6f9faae06281ab351ea92bb92fd9745d56958415e494",
+     "b4a8b6837d2376a4069c6e76255ca54dac37ed97dbfc86ae4035975dd9e348b4"
+    ],
+    "kubectl": [
+     "f1e8a4cdfbdab5e9e6649e8aaa20845fbbf7e82d73b28d80e1b4e1be710220be",
+     "f28f0b80484363d545c33afdd686c186fde6dc767753aa98b8371ceb035fcbae",
+     "d8492381053b4dd57dcb6f9faae06281ab351ea92bb92fd9745d56958415e494",
+     "b4a8b6837d2376a4069c6e76255ca54dac37ed97dbfc86ae4035975dd9e348b4"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/secretlist-applied-json.yaml",
+   "axes": {
+    "wrapper": "secretlist",
+    "entry": "applied",
+    "syntax": "json"
+   },
+   "sha256": "2c191834457ed68d9db8ea9c2aeeb58dd54d026dc39769f22990448bd4696ff7",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "288bdea867f4f2a2bcd5b7a0b261f624c38b9ce73422820e1db07f7ca0aa1b21",
+      "secret": "secretlist-applied-json-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "05333db109584d2bb907b31e0ec9acafb3fce0e13e16f5fe32234de17c3d65f1",
+      "secret": "secretlist-applied-json-2",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "288bdea867f4f2a2bcd5b7a0b261f624c38b9ce73422820e1db07f7ca0aa1b21",
+     "05333db109584d2bb907b31e0ec9acafb3fce0e13e16f5fe32234de17c3d65f1"
+    ],
+    "kubectl": [
+     "288bdea867f4f2a2bcd5b7a0b261f624c38b9ce73422820e1db07f7ca0aa1b21",
+     "05333db109584d2bb907b31e0ec9acafb3fce0e13e16f5fe32234de17c3d65f1"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/secretlist-bare-data-json.yaml",
+   "axes": {
+    "wrapper": "secretlist-bare",
+    "entry": "data",
+    "syntax": "json"
+   },
+   "sha256": "4d91915d05222463b112955e29b9cea015f48e2d656e1de1d279bb8f5c1c90c1",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "96c569627e7f5284aef576cf0cbaa19ba00c7690067151ed11b8fd37970050ca",
+      "secret": "secretlist-bare-data-json-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "f4b815ac45fb97e39ba04c795fe5c50a02cc09a5fb031877f6961778073ed4a0",
+      "secret": "secretlist-bare-data-json-2",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "96c569627e7f5284aef576cf0cbaa19ba00c7690067151ed11b8fd37970050ca",
+     "f4b815ac45fb97e39ba04c795fe5c50a02cc09a5fb031877f6961778073ed4a0"
+    ],
+    "kubectl": [
+     "96c569627e7f5284aef576cf0cbaa19ba00c7690067151ed11b8fd37970050ca",
+     "f4b815ac45fb97e39ba04c795fe5c50a02cc09a5fb031877f6961778073ed4a0"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/secretlist-bare-stringdata-json.yaml",
+   "axes": {
+    "wrapper": "secretlist-bare",
+    "entry": "stringdata",
+    "syntax": "json"
+   },
+   "sha256": "3f91bab021ffd0be06edd5cc2f779959cd15d8047463e24b62dbaae01a3d5bae",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "fa77258eb219d49302e326ff81b68dc5a6a465d57a37adbb7ebe5f73d4bb0e63",
+      "secret": "secretlist-bare-stringdata-json-1",
+      "entry": "stringData.tls.crt"
+     },
+     {
+      "sha256": "85410350cf9a6b9aea38eff9689618636e6609c7ec2daede782ec162b94b91ce",
+      "secret": "secretlist-bare-stringdata-json-2",
+      "entry": "stringData.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "fa77258eb219d49302e326ff81b68dc5a6a465d57a37adbb7ebe5f73d4bb0e63",
+     "85410350cf9a6b9aea38eff9689618636e6609c7ec2daede782ec162b94b91ce"
+    ],
+    "kubectl": [
+     "fa77258eb219d49302e326ff81b68dc5a6a465d57a37adbb7ebe5f73d4bb0e63",
+     "85410350cf9a6b9aea38eff9689618636e6609c7ec2daede782ec162b94b91ce"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/secretlist-bare-ca-json.yaml",
+   "axes": {
+    "wrapper": "secretlist-bare",
+    "entry": "ca",
+    "syntax": "json"
+   },
+   "sha256": "c8bc70d941c4c3805ea34ea6e1fe61d53b69da1dc3d0f6a20b3429c6c4e341a6",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "b6940a29b29c6513d2aed9dd6632885c56bfbe027d93a96d19406af857fc19b2",
+      "secret": "secretlist-bare-ca-json-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "133679d62b914e6acd5d2dd97f69d232119b3cf3815c4aec7fc34f65c1188626",
+      "secret": "secretlist-bare-ca-json-1",
+      "entry": "data.ca.crt"
+     },
+     {
+      "sha256": "d340abd677ac4555310b99cce32191d486e7b7b8e4c59d169bd75a3dc1909197",
+      "secret": "secretlist-bare-ca-json-2",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "5bac3fae28a5ccc2b9ba8047a29257b856b96162ce3f9575e800414d210f281d",
+      "secret": "secretlist-bare-ca-json-2",
+      "entry": "data.ca.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "133679d62b914e6acd5d2dd97f69d232119b3cf3815c4aec7fc34f65c1188626",
+     "b6940a29b29c6513d2aed9dd6632885c56bfbe027d93a96d19406af857fc19b2",
+     "5bac3fae28a5ccc2b9ba8047a29257b856b96162ce3f9575e800414d210f281d",
+     "d340abd677ac4555310b99cce32191d486e7b7b8e4c59d169bd75a3dc1909197"
+    ],
+    "kubectl": [
+     "133679d62b914e6acd5d2dd97f69d232119b3cf3815c4aec7fc34f65c1188626",
+     "b6940a29b29c6513d2aed9dd6632885c56bfbe027d93a96d19406af857fc19b2",
+     "5bac3fae28a5ccc2b9ba8047a29257b856b96162ce3f9575e800414d210f281d",
+     "d340abd677ac4555310b99cce32191d486e7b7b8e4c59d169bd75a3dc1909197"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/secretlist-bare-applied-json.yaml",
+   "axes": {
+    "wrapper": "secretlist-bare",
+    "entry": "applied",
+    "syntax": "json"
+   },
+   "sha256": "b6799527b76edd9f5dc0cccbe389bd883679fa9c779abceedd92ccdf7ac41017",
+   "expect": {
+    "certificates": [
+     {
+      "sha256": "c499b712aa9aa8aed134ea8c0c1c28827937c6e5a573bc20f0f0e0157956bc0d",
+      "secret": "secretlist-bare-applied-json-1",
+      "entry": "data.tls.crt"
+     },
+     {
+      "sha256": "8fb0ca0ca51d055f7850a8731ea8f5704d63c32b37e00524ea6247bcf63fba08",
+      "secret": "secretlist-bare-applied-json-2",
+      "entry": "data.tls.crt"
+     }
+    ]
+   },
+   "oracle": {
+    "PyYAML": [
+     "c499b712aa9aa8aed134ea8c0c1c28827937c6e5a573bc20f0f0e0157956bc0d",
+     "8fb0ca0ca51d055f7850a8731ea8f5704d63c32b37e00524ea6247bcf63fba08"
+    ],
+    "kubectl": [
+     "c499b712aa9aa8aed134ea8c0c1c28827937c6e5a573bc20f0f0e0157956bc0d",
+     "8fb0ca0ca51d055f7850a8731ea8f5704d63c32b37e00524ea6247bcf63fba08"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/document-empty-json.yaml",
+   "axes": {
+    "wrapper": "document",
+    "entry": "empty",
+    "syntax": "json"
+   },
+   "sha256": "9906b5e5f742a88af551b68795531303cd853b92f946a6f103e6f9d2ca48078b",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "PyYAML": [],
+    "kubectl": []
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-one-empty-json.yaml",
+   "axes": {
+    "wrapper": "list-one",
+    "entry": "empty",
+    "syntax": "json"
+   },
+   "sha256": "fb9fef3afbc7e9c5d0de3cf44dcca2ed8add1839b7017cfb77cdd95ed9e13e43",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "PyYAML": [],
+    "kubectl": []
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/document-request-json.yaml",
+   "axes": {
+    "wrapper": "document",
+    "entry": "request",
+    "syntax": "json"
+   },
+   "sha256": "42c7f152e940dffb74e93e5e39456357e12facd6db835ea5dce648691d1be8ec",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "PyYAML": [],
+    "kubectl": []
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-one-request-json.yaml",
+   "axes": {
+    "wrapper": "list-one",
+    "entry": "request",
+    "syntax": "json"
+   },
+   "sha256": "96af448a9bde3c8faf3cbca417c141bada1fe129d8d7bd230dd55586bc21b734",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "PyYAML": [],
+    "kubectl": []
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/document-prose-json.yaml",
+   "axes": {
+    "wrapper": "document",
+    "entry": "prose",
+    "syntax": "json"
+   },
+   "sha256": "c27e440eace300631fa52b731c73cc0e8fd0f748f46b1653f2553e8ac1a7192a",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "PyYAML": [],
+    "kubectl": []
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-one-prose-json.yaml",
+   "axes": {
+    "wrapper": "list-one",
+    "entry": "prose",
+    "syntax": "json"
+   },
+   "sha256": "95ca85fce79a9433274164cd2d4b78651f588cd2897cfa43adeccc3c1bc1bd4d",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "PyYAML": [],
+    "kubectl": []
+   }
+  },
+  {
+   "file": "out/tree/srv/manifests/list-one-no-items-json.yaml",
+   "axes": {
+    "wrapper": "list-one",
+    "entry": "no-items",
+    "syntax": "json"
+   },
+   "sha256": "02c27e161b033491ee8d238d8ca93bd50c6a4c4a7f506e816ccdf61fb16b5371",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "PyYAML": [],
+    "kubectl": []
+   }
+  }
+ ]
+}

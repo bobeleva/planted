@@ -22,9 +22,13 @@ jobs:
 
   labs:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lab: [rootfs-certificates, kubernetes-lists]
     defaults:
       run:
-        working-directory: labs/rootfs-certificates
+        working-directory: labs/${{ matrix.lab }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -1,0 +1,12 @@
+== what the files are
+Client Version: v1.37.4
+Kustomize Version: v5.8.1
+Server Version: v1.37.0
+one-by-one.yaml:5:kind: Secret
+one-by-one.yaml:18:kind: Secret
+get-secrets.yaml:27:kind: List
+api.yaml: SecretList with 2 items, kind of the first: None
+== certificates cdxgen names
+one-by-one.yaml: 2 of 2 ['first', 'second']
+get-secrets.yaml: 0 of 2 []
+api.yaml: 0 of 2 []
