@@ -1,0 +1,3853 @@
+{
+ "about": "Certificates in an image: sixteen directories, seven forms, and controls that hold no certificate. expect.certificates lists the SHA-256 of the DER of every certificate in the file. A CBOM of the tree or of the image must not name any other there, and installing the trustinspector plugin must not take away one that is named without it. group says which reader of cdxgen 13.11.0 covers the directory in a rootfs scan and is not part of the expected answer. sha256 is the digest of the file; PKCS#12 files have none because their salts are random.",
+ "authors": [
+  {
+   "name": "Anastasia Bobeleva",
+   "github": "bobeleva"
+  }
+ ],
+ "license": "Apache-2.0",
+ "seed": "planted/rootfs-certificates/1",
+ "generator": {
+  "command": "python generate.py",
+  "sha256": "4d6d66e51206b15e73ef7121893a088c08be3f35a152d66cba8d339c29b6deda",
+  "pyca/cryptography": "50.0.1"
+ },
+ "oracles": [
+  {
+   "name": "openssl",
+   "version": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)"
+  },
+  {
+   "name": "keytool",
+   "version": "openjdk version \"21.0.13.1\" 2026-11-17"
+  }
+ ],
+ "axes": {
+  "place": [
+   "etc/ssl/certs",
+   "etc/pki/tls/certs",
+   "etc/nginx/tls",
+   "etc/letsencrypt/live/app",
+   "etc/kubernetes/pki",
+   "opt/app/certs",
+   "app/certs",
+   "home/app/certs",
+   "var/lib/app/certs",
+   "etc/tls",
+   "etc/app",
+   "etc/postgresql/ssl",
+   "srv/app/certs",
+   "data/certs",
+   "usr/local/app/certs",
+   "run/secrets/app"
+  ],
+  "form": [
+   "pem",
+   "der",
+   "bundle",
+   "pkcs7",
+   "pkcs12",
+   "k8s-data",
+   "k8s-stringdata",
+   "key",
+   "csr",
+   "prose",
+   "k8s-empty"
+  ]
+ },
+ "cases": [
+  {
+   "file": "out/tree/etc/ssl/certs/etc-ssl-certs-pem.crt",
+   "axes": {
+    "place": "etc/ssl/certs",
+    "form": "pem"
+   },
+   "group": "plugin",
+   "sha256": "c8497f62f26e77c9f80e8dfe2bfdbc5349624490a4f24a65fed20caf47e3a0bc",
+   "expect": {
+    "certificates": [
+     "7aa01f1f0ebe0c3b487ff5ef22c3e36fced691f64127357adf01efaa289de4e3"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "7aa01f1f0ebe0c3b487ff5ef22c3e36fced691f64127357adf01efaa289de4e3"
+    ],
+    "keytool": [
+     "7aa01f1f0ebe0c3b487ff5ef22c3e36fced691f64127357adf01efaa289de4e3"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/ssl/certs/etc-ssl-certs-der.der",
+   "axes": {
+    "place": "etc/ssl/certs",
+    "form": "der"
+   },
+   "group": "plugin",
+   "sha256": "2424ca1caa49b5e00b79c201f512bbd56c9eeb3aba06162896429614f1006964",
+   "expect": {
+    "certificates": [
+     "2424ca1caa49b5e00b79c201f512bbd56c9eeb3aba06162896429614f1006964"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "2424ca1caa49b5e00b79c201f512bbd56c9eeb3aba06162896429614f1006964"
+    ],
+    "keytool": [
+     "2424ca1caa49b5e00b79c201f512bbd56c9eeb3aba06162896429614f1006964"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/ssl/certs/etc-ssl-certs-bundle.pem",
+   "axes": {
+    "place": "etc/ssl/certs",
+    "form": "bundle"
+   },
+   "group": "plugin",
+   "sha256": "249a0a04e2214594a41aa660d8067dbd969c05ecb7db31b77b2375527e9345e7",
+   "expect": {
+    "certificates": [
+     "042c7186277257b5d5329461ebdd7af0d57b12faf6c4032d8bf50e408d2029b7",
+     "fa9e910bab5b84ea3d2ecf8a956bb3c742e13b8f3d068c891d661ed8fd90c91b"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "042c7186277257b5d5329461ebdd7af0d57b12faf6c4032d8bf50e408d2029b7",
+     "fa9e910bab5b84ea3d2ecf8a956bb3c742e13b8f3d068c891d661ed8fd90c91b"
+    ],
+    "keytool": [
+     "042c7186277257b5d5329461ebdd7af0d57b12faf6c4032d8bf50e408d2029b7",
+     "fa9e910bab5b84ea3d2ecf8a956bb3c742e13b8f3d068c891d661ed8fd90c91b"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/ssl/certs/etc-ssl-certs-pkcs7.p7b",
+   "axes": {
+    "place": "etc/ssl/certs",
+    "form": "pkcs7"
+   },
+   "group": "plugin",
+   "sha256": "76b303e5e4bc1c30b1349d2e24035b21fd16e75e63a18b301ef4e6fb1cb37aea",
+   "expect": {
+    "certificates": [
+     "0d2580aec6a040a68c6e9846ac0c0813d604ff497e19eeb8c05474cbe712d773"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "0d2580aec6a040a68c6e9846ac0c0813d604ff497e19eeb8c05474cbe712d773"
+    ],
+    "keytool": [
+     "0d2580aec6a040a68c6e9846ac0c0813d604ff497e19eeb8c05474cbe712d773"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/ssl/certs/etc-ssl-certs-pkcs12.p12",
+   "axes": {
+    "place": "etc/ssl/certs",
+    "form": "pkcs12"
+   },
+   "group": "plugin",
+   "expect": {
+    "certificates": [
+     "87f41bbfd0330c22818c60879d288c292bf16c3aa5ca3a8bbdef3c2f7dc2f802"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "87f41bbfd0330c22818c60879d288c292bf16c3aa5ca3a8bbdef3c2f7dc2f802"
+    ],
+    "keytool": [
+     "87f41bbfd0330c22818c60879d288c292bf16c3aa5ca3a8bbdef3c2f7dc2f802"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/ssl/certs/etc-ssl-certs-k8s-data.yaml",
+   "axes": {
+    "place": "etc/ssl/certs",
+    "form": "k8s-data"
+   },
+   "group": "plugin",
+   "sha256": "92d222d8b8a09bd24fb043737cf79a42bbb1b2812487d6c6e701f71c9d826d3c",
+   "expect": {
+    "certificates": [
+     "bee670301b64d10a8d0be7cc2544a7a37cc17b40e0e260675304a5625f0b1149"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "bee670301b64d10a8d0be7cc2544a7a37cc17b40e0e260675304a5625f0b1149"
+    ],
+    "keytool": [
+     "bee670301b64d10a8d0be7cc2544a7a37cc17b40e0e260675304a5625f0b1149"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/ssl/certs/etc-ssl-certs-k8s-stringdata.yaml",
+   "axes": {
+    "place": "etc/ssl/certs",
+    "form": "k8s-stringdata"
+   },
+   "group": "plugin",
+   "sha256": "799347d282e539a8ec89e511fc27d0f7eaaa151006e88d08b4403efc715de266",
+   "expect": {
+    "certificates": [
+     "97285ad49dde50007d8e59718cf3dd03d61bb827b8f99ed03be6e0f98bca0498"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "97285ad49dde50007d8e59718cf3dd03d61bb827b8f99ed03be6e0f98bca0498"
+    ],
+    "keytool": [
+     "97285ad49dde50007d8e59718cf3dd03d61bb827b8f99ed03be6e0f98bca0498"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/ssl/certs/etc-ssl-certs-key.key",
+   "axes": {
+    "place": "etc/ssl/certs",
+    "form": "key"
+   },
+   "group": "plugin",
+   "sha256": "9cb3c8554c912a25e9524c3e65596c39b12fe4f9bc17ef3112aeab9856bda901",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ],
+    "privateKey": true
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/ssl/certs/etc-ssl-certs-csr.csr",
+   "axes": {
+    "place": "etc/ssl/certs",
+    "form": "csr"
+   },
+   "group": "plugin",
+   "sha256": "2cd1d57264028647c73460430333fcc4f8053a71adffa1978beed2e17154e6f0",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/ssl/certs/etc-ssl-certs-prose.txt",
+   "axes": {
+    "place": "etc/ssl/certs",
+    "form": "prose"
+   },
+   "group": "plugin",
+   "sha256": "efaf9f2e8f27af81684066fce62912f6bea311b9e619b005a41ec5ed7514a65b",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/ssl/certs/etc-ssl-certs-k8s-empty.yaml",
+   "axes": {
+    "place": "etc/ssl/certs",
+    "form": "k8s-empty"
+   },
+   "group": "plugin",
+   "sha256": "4790bad70097165e60c433a17351ec1674b5ecb2dd5933f41d4350efbaa34799",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/pki/tls/certs/etc-pki-tls-certs-pem.crt",
+   "axes": {
+    "place": "etc/pki/tls/certs",
+    "form": "pem"
+   },
+   "group": "plugin",
+   "sha256": "94f57680d8035e1a74b72308ec90505a9a9ec6b549fb459e206a9df63fbb2264",
+   "expect": {
+    "certificates": [
+     "9959d24de9ca53cf23152a4ae6ca2261a395ac74c1b44783ff9dda74c23c39ca"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "9959d24de9ca53cf23152a4ae6ca2261a395ac74c1b44783ff9dda74c23c39ca"
+    ],
+    "keytool": [
+     "9959d24de9ca53cf23152a4ae6ca2261a395ac74c1b44783ff9dda74c23c39ca"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/pki/tls/certs/etc-pki-tls-certs-der.der",
+   "axes": {
+    "place": "etc/pki/tls/certs",
+    "form": "der"
+   },
+   "group": "plugin",
+   "sha256": "920c85328f69fc031c759fa5c23b3ddccc2d75b9458cd1279c908d82d7d750b9",
+   "expect": {
+    "certificates": [
+     "920c85328f69fc031c759fa5c23b3ddccc2d75b9458cd1279c908d82d7d750b9"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "920c85328f69fc031c759fa5c23b3ddccc2d75b9458cd1279c908d82d7d750b9"
+    ],
+    "keytool": [
+     "920c85328f69fc031c759fa5c23b3ddccc2d75b9458cd1279c908d82d7d750b9"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/pki/tls/certs/etc-pki-tls-certs-bundle.pem",
+   "axes": {
+    "place": "etc/pki/tls/certs",
+    "form": "bundle"
+   },
+   "group": "plugin",
+   "sha256": "9159fb35f76e104d346af40a3fdfcffb2ae5f52f3792462ce124f1b4d384fd1f",
+   "expect": {
+    "certificates": [
+     "6d569de9945b3c6e82939b9b3f202c4d7778a20bb06077077743fbb2652edda4",
+     "12c22cfffe2298e5880db80c653e8b269c9b58037939069c920d6250940837d7"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "6d569de9945b3c6e82939b9b3f202c4d7778a20bb06077077743fbb2652edda4",
+     "12c22cfffe2298e5880db80c653e8b269c9b58037939069c920d6250940837d7"
+    ],
+    "keytool": [
+     "6d569de9945b3c6e82939b9b3f202c4d7778a20bb06077077743fbb2652edda4",
+     "12c22cfffe2298e5880db80c653e8b269c9b58037939069c920d6250940837d7"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/pki/tls/certs/etc-pki-tls-certs-pkcs7.p7b",
+   "axes": {
+    "place": "etc/pki/tls/certs",
+    "form": "pkcs7"
+   },
+   "group": "plugin",
+   "sha256": "3f11259e7c9c34a167174a4291e24eda68c196baf0353582268616fa4b3f7fba",
+   "expect": {
+    "certificates": [
+     "481cb95511af5cece7f6ff21f379a71c00486b1a9ec47cddb68fe5c5ee1b425a"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "481cb95511af5cece7f6ff21f379a71c00486b1a9ec47cddb68fe5c5ee1b425a"
+    ],
+    "keytool": [
+     "481cb95511af5cece7f6ff21f379a71c00486b1a9ec47cddb68fe5c5ee1b425a"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/pki/tls/certs/etc-pki-tls-certs-pkcs12.p12",
+   "axes": {
+    "place": "etc/pki/tls/certs",
+    "form": "pkcs12"
+   },
+   "group": "plugin",
+   "expect": {
+    "certificates": [
+     "556a8bc0279cd05266c2ec75f17ccc9a35e224b44b1b02738f8e43a599969e4e"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "556a8bc0279cd05266c2ec75f17ccc9a35e224b44b1b02738f8e43a599969e4e"
+    ],
+    "keytool": [
+     "556a8bc0279cd05266c2ec75f17ccc9a35e224b44b1b02738f8e43a599969e4e"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/pki/tls/certs/etc-pki-tls-certs-k8s-data.yaml",
+   "axes": {
+    "place": "etc/pki/tls/certs",
+    "form": "k8s-data"
+   },
+   "group": "plugin",
+   "sha256": "5e342041f4f4f882fc245149cca3cdbf90c9f32de0d5e930f73489f37d746cda",
+   "expect": {
+    "certificates": [
+     "8c3c38896f5a1c1138f429044dcad7ceba9edeffc28b58fe32639eab923bfd5e"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "8c3c38896f5a1c1138f429044dcad7ceba9edeffc28b58fe32639eab923bfd5e"
+    ],
+    "keytool": [
+     "8c3c38896f5a1c1138f429044dcad7ceba9edeffc28b58fe32639eab923bfd5e"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/pki/tls/certs/etc-pki-tls-certs-k8s-stringdata.yaml",
+   "axes": {
+    "place": "etc/pki/tls/certs",
+    "form": "k8s-stringdata"
+   },
+   "group": "plugin",
+   "sha256": "ee301ec4ca4aabe769b54fe29ceddfc50125119cf7deb33d5fbfed05e8032976",
+   "expect": {
+    "certificates": [
+     "516cb0f0a166f8cb710f07c58bf1c2aa704bdf3129f8795fd7b49013e275683b"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "516cb0f0a166f8cb710f07c58bf1c2aa704bdf3129f8795fd7b49013e275683b"
+    ],
+    "keytool": [
+     "516cb0f0a166f8cb710f07c58bf1c2aa704bdf3129f8795fd7b49013e275683b"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/pki/tls/certs/etc-pki-tls-certs-key.key",
+   "axes": {
+    "place": "etc/pki/tls/certs",
+    "form": "key"
+   },
+   "group": "plugin",
+   "sha256": "3d872a6ea5644d84429d19bece39059df30e1470a3168e5fa2a748d7f28643c8",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ],
+    "privateKey": true
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/pki/tls/certs/etc-pki-tls-certs-csr.csr",
+   "axes": {
+    "place": "etc/pki/tls/certs",
+    "form": "csr"
+   },
+   "group": "plugin",
+   "sha256": "5ab41753593cf5fff6f7d0d6bd5a122c080c363cfb2c6dd5b83ad31395516ef1",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/pki/tls/certs/etc-pki-tls-certs-prose.txt",
+   "axes": {
+    "place": "etc/pki/tls/certs",
+    "form": "prose"
+   },
+   "group": "plugin",
+   "sha256": "efaf9f2e8f27af81684066fce62912f6bea311b9e619b005a41ec5ed7514a65b",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/pki/tls/certs/etc-pki-tls-certs-k8s-empty.yaml",
+   "axes": {
+    "place": "etc/pki/tls/certs",
+    "form": "k8s-empty"
+   },
+   "group": "plugin",
+   "sha256": "9b2e1a9f1680e53ff1b150b895ea4da5005aa1fe7db6fc9a094eb419565c3435",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/nginx/tls/etc-nginx-tls-pem.crt",
+   "axes": {
+    "place": "etc/nginx/tls",
+    "form": "pem"
+   },
+   "group": "plugin",
+   "sha256": "7883e962561dd494721216ddd7b28b4f0f5dbe4d42b31c8e5faf4e980b3add83",
+   "expect": {
+    "certificates": [
+     "438139e786b634eb84e686009c8542f0197a9b2fa5e1d5e8e8f209ab3b8e245c"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "438139e786b634eb84e686009c8542f0197a9b2fa5e1d5e8e8f209ab3b8e245c"
+    ],
+    "keytool": [
+     "438139e786b634eb84e686009c8542f0197a9b2fa5e1d5e8e8f209ab3b8e245c"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/nginx/tls/etc-nginx-tls-der.der",
+   "axes": {
+    "place": "etc/nginx/tls",
+    "form": "der"
+   },
+   "group": "plugin",
+   "sha256": "b938babfe9c59305ef188950f2cd275998d5dd0b1eca399ab8f20310fbb4b328",
+   "expect": {
+    "certificates": [
+     "b938babfe9c59305ef188950f2cd275998d5dd0b1eca399ab8f20310fbb4b328"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "b938babfe9c59305ef188950f2cd275998d5dd0b1eca399ab8f20310fbb4b328"
+    ],
+    "keytool": [
+     "b938babfe9c59305ef188950f2cd275998d5dd0b1eca399ab8f20310fbb4b328"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/nginx/tls/etc-nginx-tls-bundle.pem",
+   "axes": {
+    "place": "etc/nginx/tls",
+    "form": "bundle"
+   },
+   "group": "plugin",
+   "sha256": "fb6eb30a51d7eed706153407e328e6bad4230b8fc5d7a79f32ab549de16d5d8d",
+   "expect": {
+    "certificates": [
+     "1f0a7bb244a1569b34b78291026780a2c29a5b86df4d9a7f8e8ad5f4615163c6",
+     "6048c055ae380615a819b653b1a585ec23d8be45bea7f3b21cb4ac33e8cdf6e4"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "1f0a7bb244a1569b34b78291026780a2c29a5b86df4d9a7f8e8ad5f4615163c6",
+     "6048c055ae380615a819b653b1a585ec23d8be45bea7f3b21cb4ac33e8cdf6e4"
+    ],
+    "keytool": [
+     "1f0a7bb244a1569b34b78291026780a2c29a5b86df4d9a7f8e8ad5f4615163c6",
+     "6048c055ae380615a819b653b1a585ec23d8be45bea7f3b21cb4ac33e8cdf6e4"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/nginx/tls/etc-nginx-tls-pkcs7.p7b",
+   "axes": {
+    "place": "etc/nginx/tls",
+    "form": "pkcs7"
+   },
+   "group": "plugin",
+   "sha256": "8d1c7453eead5b5a87712237aab7aae52cb40a151beb32ded7897096364d0c32",
+   "expect": {
+    "certificates": [
+     "9a7e2f13c319c6639c8e99fe856b2a160ef3d27d9cb3e0ebc4b44aed1435b93e"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "9a7e2f13c319c6639c8e99fe856b2a160ef3d27d9cb3e0ebc4b44aed1435b93e"
+    ],
+    "keytool": [
+     "9a7e2f13c319c6639c8e99fe856b2a160ef3d27d9cb3e0ebc4b44aed1435b93e"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/nginx/tls/etc-nginx-tls-pkcs12.p12",
+   "axes": {
+    "place": "etc/nginx/tls",
+    "form": "pkcs12"
+   },
+   "group": "plugin",
+   "expect": {
+    "certificates": [
+     "7fbc67e27066259a7f9efbea8895d9d1ebf4ef6a44c16f7021e00a61722684eb"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "7fbc67e27066259a7f9efbea8895d9d1ebf4ef6a44c16f7021e00a61722684eb"
+    ],
+    "keytool": [
+     "7fbc67e27066259a7f9efbea8895d9d1ebf4ef6a44c16f7021e00a61722684eb"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/nginx/tls/etc-nginx-tls-k8s-data.yaml",
+   "axes": {
+    "place": "etc/nginx/tls",
+    "form": "k8s-data"
+   },
+   "group": "plugin",
+   "sha256": "48e8309d9eb27bf343fa42ed6f5621df056e15eca25b5c6bc1886758b998b559",
+   "expect": {
+    "certificates": [
+     "aeaefde38df76186af29ce9a6d7c38a9080008d323ff869bf310e5c402a99618"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "aeaefde38df76186af29ce9a6d7c38a9080008d323ff869bf310e5c402a99618"
+    ],
+    "keytool": [
+     "aeaefde38df76186af29ce9a6d7c38a9080008d323ff869bf310e5c402a99618"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/nginx/tls/etc-nginx-tls-k8s-stringdata.yaml",
+   "axes": {
+    "place": "etc/nginx/tls",
+    "form": "k8s-stringdata"
+   },
+   "group": "plugin",
+   "sha256": "e2efe4afa6051525d6973e358ecf5b40fb315796caf503c500fe40a3292fa035",
+   "expect": {
+    "certificates": [
+     "f89a044a28e3405532272b7d49ec166ae7a493f180f040e98bf79abb9c40f36c"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "f89a044a28e3405532272b7d49ec166ae7a493f180f040e98bf79abb9c40f36c"
+    ],
+    "keytool": [
+     "f89a044a28e3405532272b7d49ec166ae7a493f180f040e98bf79abb9c40f36c"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/nginx/tls/etc-nginx-tls-key.key",
+   "axes": {
+    "place": "etc/nginx/tls",
+    "form": "key"
+   },
+   "group": "plugin",
+   "sha256": "fcf230483aa6301a4268e08140940e0d9bdba47844b71ab9391fafa09dfdbe52",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ],
+    "privateKey": true
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/nginx/tls/etc-nginx-tls-csr.csr",
+   "axes": {
+    "place": "etc/nginx/tls",
+    "form": "csr"
+   },
+   "group": "plugin",
+   "sha256": "f4704834c80beb54d9324a138b7fcf29f7815968161a79628b8654b6f466bf17",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/nginx/tls/etc-nginx-tls-prose.txt",
+   "axes": {
+    "place": "etc/nginx/tls",
+    "form": "prose"
+   },
+   "group": "plugin",
+   "sha256": "efaf9f2e8f27af81684066fce62912f6bea311b9e619b005a41ec5ed7514a65b",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/nginx/tls/etc-nginx-tls-k8s-empty.yaml",
+   "axes": {
+    "place": "etc/nginx/tls",
+    "form": "k8s-empty"
+   },
+   "group": "plugin",
+   "sha256": "f61dcbb7b279738dd3f9d6ba0ae434c1715439d3f8b78b4467f0e834aef4e835",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/letsencrypt/live/app/etc-letsencrypt-live-app-pem.crt",
+   "axes": {
+    "place": "etc/letsencrypt/live/app",
+    "form": "pem"
+   },
+   "group": "plugin",
+   "sha256": "91b668472ebb03e8ce3334ec032047c6be4ac2161d71dd92f1986c6601a7e090",
+   "expect": {
+    "certificates": [
+     "72c623ce4071d3caf9f8b63cdef67d395e046663fcf6aefddbc0cf8f2e7d32ac"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "72c623ce4071d3caf9f8b63cdef67d395e046663fcf6aefddbc0cf8f2e7d32ac"
+    ],
+    "keytool": [
+     "72c623ce4071d3caf9f8b63cdef67d395e046663fcf6aefddbc0cf8f2e7d32ac"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/letsencrypt/live/app/etc-letsencrypt-live-app-der.der",
+   "axes": {
+    "place": "etc/letsencrypt/live/app",
+    "form": "der"
+   },
+   "group": "plugin",
+   "sha256": "4383f0ee0a042a61ee1f5c65c6a43a8a6f6bf760e191a894c7c36ba197f27731",
+   "expect": {
+    "certificates": [
+     "4383f0ee0a042a61ee1f5c65c6a43a8a6f6bf760e191a894c7c36ba197f27731"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "4383f0ee0a042a61ee1f5c65c6a43a8a6f6bf760e191a894c7c36ba197f27731"
+    ],
+    "keytool": [
+     "4383f0ee0a042a61ee1f5c65c6a43a8a6f6bf760e191a894c7c36ba197f27731"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/letsencrypt/live/app/etc-letsencrypt-live-app-bundle.pem",
+   "axes": {
+    "place": "etc/letsencrypt/live/app",
+    "form": "bundle"
+   },
+   "group": "plugin",
+   "sha256": "4262db7c9a0b9c49ad7eb1fb85fc746e390a593875eb388f03654b040b5ff8f7",
+   "expect": {
+    "certificates": [
+     "c486437dae6822cb680f5ae01047367f3f142355027a7013bbd03609d610f371",
+     "ad679f24d17d77d21ae21fd46a8b3e67e49f0379ee8a15d0b744bd5d5932d677"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "c486437dae6822cb680f5ae01047367f3f142355027a7013bbd03609d610f371",
+     "ad679f24d17d77d21ae21fd46a8b3e67e49f0379ee8a15d0b744bd5d5932d677"
+    ],
+    "keytool": [
+     "c486437dae6822cb680f5ae01047367f3f142355027a7013bbd03609d610f371",
+     "ad679f24d17d77d21ae21fd46a8b3e67e49f0379ee8a15d0b744bd5d5932d677"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/letsencrypt/live/app/etc-letsencrypt-live-app-pkcs7.p7b",
+   "axes": {
+    "place": "etc/letsencrypt/live/app",
+    "form": "pkcs7"
+   },
+   "group": "plugin",
+   "sha256": "7cc5bad1c36fb06bda6c8fcef44f13e102deae6aceb8f2545f100cd8a9960794",
+   "expect": {
+    "certificates": [
+     "49581fed8b811e34af39d3566be2a365f183de8dd524600acfa48c908cf4d1ed"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "49581fed8b811e34af39d3566be2a365f183de8dd524600acfa48c908cf4d1ed"
+    ],
+    "keytool": [
+     "49581fed8b811e34af39d3566be2a365f183de8dd524600acfa48c908cf4d1ed"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/letsencrypt/live/app/etc-letsencrypt-live-app-pkcs12.p12",
+   "axes": {
+    "place": "etc/letsencrypt/live/app",
+    "form": "pkcs12"
+   },
+   "group": "plugin",
+   "expect": {
+    "certificates": [
+     "293f83b886a88c519d036aa9322afdfb657cbfd0d4ef47299df5b60042720fd9"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "293f83b886a88c519d036aa9322afdfb657cbfd0d4ef47299df5b60042720fd9"
+    ],
+    "keytool": [
+     "293f83b886a88c519d036aa9322afdfb657cbfd0d4ef47299df5b60042720fd9"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/letsencrypt/live/app/etc-letsencrypt-live-app-k8s-data.yaml",
+   "axes": {
+    "place": "etc/letsencrypt/live/app",
+    "form": "k8s-data"
+   },
+   "group": "plugin",
+   "sha256": "f595bdc0eff0858e6b0a4049ace093f536ede11afac1267da7b712447ff28731",
+   "expect": {
+    "certificates": [
+     "e07229f4a05cc2454917d1321b1072c7c75cf934cea10bc190771b1ee69a72e9"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "e07229f4a05cc2454917d1321b1072c7c75cf934cea10bc190771b1ee69a72e9"
+    ],
+    "keytool": [
+     "e07229f4a05cc2454917d1321b1072c7c75cf934cea10bc190771b1ee69a72e9"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/letsencrypt/live/app/etc-letsencrypt-live-app-k8s-stringdata.yaml",
+   "axes": {
+    "place": "etc/letsencrypt/live/app",
+    "form": "k8s-stringdata"
+   },
+   "group": "plugin",
+   "sha256": "7e4e60f21af6ddb044fe7fbadfca0b4adbc05e8ac6d80a5e3234a423ded46374",
+   "expect": {
+    "certificates": [
+     "b2b53da0d52ab613c0d0e1673a69112fbbcec2e27274728bcb90248b2009c7f5"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "b2b53da0d52ab613c0d0e1673a69112fbbcec2e27274728bcb90248b2009c7f5"
+    ],
+    "keytool": [
+     "b2b53da0d52ab613c0d0e1673a69112fbbcec2e27274728bcb90248b2009c7f5"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/letsencrypt/live/app/etc-letsencrypt-live-app-key.key",
+   "axes": {
+    "place": "etc/letsencrypt/live/app",
+    "form": "key"
+   },
+   "group": "plugin",
+   "sha256": "2164c87959549449ca27da70a16c87528b5ffd12970bcb8b32aa80041cccb9ba",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ],
+    "privateKey": true
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/letsencrypt/live/app/etc-letsencrypt-live-app-csr.csr",
+   "axes": {
+    "place": "etc/letsencrypt/live/app",
+    "form": "csr"
+   },
+   "group": "plugin",
+   "sha256": "26800f30dce8a7cf1b239fe19874d0e74f4beb8836ff69de785df362d598fde2",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/letsencrypt/live/app/etc-letsencrypt-live-app-prose.txt",
+   "axes": {
+    "place": "etc/letsencrypt/live/app",
+    "form": "prose"
+   },
+   "group": "plugin",
+   "sha256": "efaf9f2e8f27af81684066fce62912f6bea311b9e619b005a41ec5ed7514a65b",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/letsencrypt/live/app/etc-letsencrypt-live-app-k8s-empty.yaml",
+   "axes": {
+    "place": "etc/letsencrypt/live/app",
+    "form": "k8s-empty"
+   },
+   "group": "plugin",
+   "sha256": "b6548e2e0d6626a6f7c0ce3fc3b70ca5fb8a1a196f73522f8072813773a77a43",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/kubernetes/pki/etc-kubernetes-pki-pem.crt",
+   "axes": {
+    "place": "etc/kubernetes/pki",
+    "form": "pem"
+   },
+   "group": "plugin",
+   "sha256": "b143837a67264912229442e9bf174d09b2cb78a4567b040300a02e30ff47fd02",
+   "expect": {
+    "certificates": [
+     "a86d4c149b58b313f84dce34751fda204c331bfe788fde1526aea56ffb608943"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "a86d4c149b58b313f84dce34751fda204c331bfe788fde1526aea56ffb608943"
+    ],
+    "keytool": [
+     "a86d4c149b58b313f84dce34751fda204c331bfe788fde1526aea56ffb608943"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/kubernetes/pki/etc-kubernetes-pki-der.der",
+   "axes": {
+    "place": "etc/kubernetes/pki",
+    "form": "der"
+   },
+   "group": "plugin",
+   "sha256": "4511390fc9ad64f927a0c50cb788c8f68f81dbf64f63275beb37a7b2c9570546",
+   "expect": {
+    "certificates": [
+     "4511390fc9ad64f927a0c50cb788c8f68f81dbf64f63275beb37a7b2c9570546"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "4511390fc9ad64f927a0c50cb788c8f68f81dbf64f63275beb37a7b2c9570546"
+    ],
+    "keytool": [
+     "4511390fc9ad64f927a0c50cb788c8f68f81dbf64f63275beb37a7b2c9570546"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/kubernetes/pki/etc-kubernetes-pki-bundle.pem",
+   "axes": {
+    "place": "etc/kubernetes/pki",
+    "form": "bundle"
+   },
+   "group": "plugin",
+   "sha256": "9ab2ae045dd7319a25f1124e4aa37b3c119e5011eb49ec6ed39ad5181476374a",
+   "expect": {
+    "certificates": [
+     "7f306f2e8ff9bfa4b4177f3bdba50893d0d0cf2fd41901cb9e2cead6c28ba125",
+     "3363fd637af02254aabacc5b56ac8f007cdf08385316b4cb66af2726382bbb3a"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "7f306f2e8ff9bfa4b4177f3bdba50893d0d0cf2fd41901cb9e2cead6c28ba125",
+     "3363fd637af02254aabacc5b56ac8f007cdf08385316b4cb66af2726382bbb3a"
+    ],
+    "keytool": [
+     "7f306f2e8ff9bfa4b4177f3bdba50893d0d0cf2fd41901cb9e2cead6c28ba125",
+     "3363fd637af02254aabacc5b56ac8f007cdf08385316b4cb66af2726382bbb3a"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/kubernetes/pki/etc-kubernetes-pki-pkcs7.p7b",
+   "axes": {
+    "place": "etc/kubernetes/pki",
+    "form": "pkcs7"
+   },
+   "group": "plugin",
+   "sha256": "8fc34af55f530a7899e3e08bf085f09694f7dd89468bac517fb3cd053734cb74",
+   "expect": {
+    "certificates": [
+     "8386d7a3d5e144dd3ac38bf7917281f38ae7477758499982af2265b7f3be7da0"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "8386d7a3d5e144dd3ac38bf7917281f38ae7477758499982af2265b7f3be7da0"
+    ],
+    "keytool": [
+     "8386d7a3d5e144dd3ac38bf7917281f38ae7477758499982af2265b7f3be7da0"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/kubernetes/pki/etc-kubernetes-pki-pkcs12.p12",
+   "axes": {
+    "place": "etc/kubernetes/pki",
+    "form": "pkcs12"
+   },
+   "group": "plugin",
+   "expect": {
+    "certificates": [
+     "407931d3d29c9e2c3e9b96d378e2d84037ab70b64bcbc818a7e2a6075e2761a4"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "407931d3d29c9e2c3e9b96d378e2d84037ab70b64bcbc818a7e2a6075e2761a4"
+    ],
+    "keytool": [
+     "407931d3d29c9e2c3e9b96d378e2d84037ab70b64bcbc818a7e2a6075e2761a4"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/kubernetes/pki/etc-kubernetes-pki-k8s-data.yaml",
+   "axes": {
+    "place": "etc/kubernetes/pki",
+    "form": "k8s-data"
+   },
+   "group": "plugin",
+   "sha256": "da59da70fd2b9a39541066e4cd6e847ffc37d1c780376a31ef1275d91a30fa20",
+   "expect": {
+    "certificates": [
+     "3b296a88c68cc3ab4e51614d1ef5c310d89f93657467498e04e4ed5ed0452f76"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "3b296a88c68cc3ab4e51614d1ef5c310d89f93657467498e04e4ed5ed0452f76"
+    ],
+    "keytool": [
+     "3b296a88c68cc3ab4e51614d1ef5c310d89f93657467498e04e4ed5ed0452f76"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/kubernetes/pki/etc-kubernetes-pki-k8s-stringdata.yaml",
+   "axes": {
+    "place": "etc/kubernetes/pki",
+    "form": "k8s-stringdata"
+   },
+   "group": "plugin",
+   "sha256": "ecc0a018288fed37a4076a6f5c6e2d3a2b8e5fbc727d4e2afba0828f6533bf82",
+   "expect": {
+    "certificates": [
+     "b22d0d6aa9909e14a55e414483757e0353ae9a29caf915801aee63c230a98738"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "b22d0d6aa9909e14a55e414483757e0353ae9a29caf915801aee63c230a98738"
+    ],
+    "keytool": [
+     "b22d0d6aa9909e14a55e414483757e0353ae9a29caf915801aee63c230a98738"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/kubernetes/pki/etc-kubernetes-pki-key.key",
+   "axes": {
+    "place": "etc/kubernetes/pki",
+    "form": "key"
+   },
+   "group": "plugin",
+   "sha256": "23846b0980e0a0bdfdb4a5662adaef028ec8034e48cf2fd94a5102c1bec1cc8c",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ],
+    "privateKey": true
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/kubernetes/pki/etc-kubernetes-pki-csr.csr",
+   "axes": {
+    "place": "etc/kubernetes/pki",
+    "form": "csr"
+   },
+   "group": "plugin",
+   "sha256": "c0adf867a3fdeea132a5075c07fcde5208d4764d31387dc8e928f52ca65fedae",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/kubernetes/pki/etc-kubernetes-pki-prose.txt",
+   "axes": {
+    "place": "etc/kubernetes/pki",
+    "form": "prose"
+   },
+   "group": "plugin",
+   "sha256": "efaf9f2e8f27af81684066fce62912f6bea311b9e619b005a41ec5ed7514a65b",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/kubernetes/pki/etc-kubernetes-pki-k8s-empty.yaml",
+   "axes": {
+    "place": "etc/kubernetes/pki",
+    "form": "k8s-empty"
+   },
+   "group": "plugin",
+   "sha256": "eaddffa38252cb1c89245c0bdf4f7b4fca45d3a95f1594793d2e41946c91c378",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/opt/app/certs/opt-app-certs-pem.crt",
+   "axes": {
+    "place": "opt/app/certs",
+    "form": "pem"
+   },
+   "group": "application",
+   "sha256": "455d14244e7dd4ffb02cd11edcf27cf23e0ee40a7d34966d643a7a5d23db0f5e",
+   "expect": {
+    "certificates": [
+     "b6505dd1745b8b034d2b4feed98b0d3d74c4197dd390257625715413746bdf5f"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "b6505dd1745b8b034d2b4feed98b0d3d74c4197dd390257625715413746bdf5f"
+    ],
+    "keytool": [
+     "b6505dd1745b8b034d2b4feed98b0d3d74c4197dd390257625715413746bdf5f"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/opt/app/certs/opt-app-certs-der.der",
+   "axes": {
+    "place": "opt/app/certs",
+    "form": "der"
+   },
+   "group": "application",
+   "sha256": "580c7c828e1665dfdf223527bd4a190c340edc4324f133c3673c5f8147b840f6",
+   "expect": {
+    "certificates": [
+     "580c7c828e1665dfdf223527bd4a190c340edc4324f133c3673c5f8147b840f6"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "580c7c828e1665dfdf223527bd4a190c340edc4324f133c3673c5f8147b840f6"
+    ],
+    "keytool": [
+     "580c7c828e1665dfdf223527bd4a190c340edc4324f133c3673c5f8147b840f6"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/opt/app/certs/opt-app-certs-bundle.pem",
+   "axes": {
+    "place": "opt/app/certs",
+    "form": "bundle"
+   },
+   "group": "application",
+   "sha256": "8fb0422ae6bb25f3816673aa74e430a258797d7edac3fe6592fd1d2b381479e1",
+   "expect": {
+    "certificates": [
+     "3b8ee9b8f46b03b69aebe78755042861e56b4323c2dbc421fbd1093bfcb10cb1",
+     "db3c6b0ff6244dcdbc75ec7a9ee3db603cce48025a6d4ec3c3212412f815b261"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "3b8ee9b8f46b03b69aebe78755042861e56b4323c2dbc421fbd1093bfcb10cb1",
+     "db3c6b0ff6244dcdbc75ec7a9ee3db603cce48025a6d4ec3c3212412f815b261"
+    ],
+    "keytool": [
+     "3b8ee9b8f46b03b69aebe78755042861e56b4323c2dbc421fbd1093bfcb10cb1",
+     "db3c6b0ff6244dcdbc75ec7a9ee3db603cce48025a6d4ec3c3212412f815b261"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/opt/app/certs/opt-app-certs-pkcs7.p7b",
+   "axes": {
+    "place": "opt/app/certs",
+    "form": "pkcs7"
+   },
+   "group": "application",
+   "sha256": "456d253b0bf92f30c24360e09132cdd256ceb2d36b8123fc7c2c284feea0672b",
+   "expect": {
+    "certificates": [
+     "99352865c3b5ea9197ea285e67b9321d7f96e5711387c178d699cb65ebc00edd"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "99352865c3b5ea9197ea285e67b9321d7f96e5711387c178d699cb65ebc00edd"
+    ],
+    "keytool": [
+     "99352865c3b5ea9197ea285e67b9321d7f96e5711387c178d699cb65ebc00edd"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/opt/app/certs/opt-app-certs-pkcs12.p12",
+   "axes": {
+    "place": "opt/app/certs",
+    "form": "pkcs12"
+   },
+   "group": "application",
+   "expect": {
+    "certificates": [
+     "bc7a031a67f4481aa1ee940904c5355f395ae26ee1320adbb89a45520c41b8de"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "bc7a031a67f4481aa1ee940904c5355f395ae26ee1320adbb89a45520c41b8de"
+    ],
+    "keytool": [
+     "bc7a031a67f4481aa1ee940904c5355f395ae26ee1320adbb89a45520c41b8de"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/opt/app/certs/opt-app-certs-k8s-data.yaml",
+   "axes": {
+    "place": "opt/app/certs",
+    "form": "k8s-data"
+   },
+   "group": "application",
+   "sha256": "c5ac84ef8a0d3be00215a0e97f7e340acf05fb04e85d18c9c0de56f22579a2be",
+   "expect": {
+    "certificates": [
+     "690afcb0106719816e3d6ee0d3d6ecc84a24eb6a18361da864b1946464f7b37d"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "690afcb0106719816e3d6ee0d3d6ecc84a24eb6a18361da864b1946464f7b37d"
+    ],
+    "keytool": [
+     "690afcb0106719816e3d6ee0d3d6ecc84a24eb6a18361da864b1946464f7b37d"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/opt/app/certs/opt-app-certs-k8s-stringdata.yaml",
+   "axes": {
+    "place": "opt/app/certs",
+    "form": "k8s-stringdata"
+   },
+   "group": "application",
+   "sha256": "8c2f80a85bc270c399ac7f29d17b60f406531e2afe6041d4412bc98074c6db22",
+   "expect": {
+    "certificates": [
+     "319b6e1d647c2ce5c5486c11ae6741b60a070b44eb9ca604e981602d53c4d2db"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "319b6e1d647c2ce5c5486c11ae6741b60a070b44eb9ca604e981602d53c4d2db"
+    ],
+    "keytool": [
+     "319b6e1d647c2ce5c5486c11ae6741b60a070b44eb9ca604e981602d53c4d2db"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/opt/app/certs/opt-app-certs-key.key",
+   "axes": {
+    "place": "opt/app/certs",
+    "form": "key"
+   },
+   "group": "application",
+   "sha256": "bcc766adbc1fd7e68e66f8e41fe53a49f6443aebd894349743f4e7b56591e700",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ],
+    "privateKey": true
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/opt/app/certs/opt-app-certs-csr.csr",
+   "axes": {
+    "place": "opt/app/certs",
+    "form": "csr"
+   },
+   "group": "application",
+   "sha256": "9c47c2f005376c84efd27ed8b4e9c11182c3e494481c01b13df373e4faf704b3",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/opt/app/certs/opt-app-certs-prose.txt",
+   "axes": {
+    "place": "opt/app/certs",
+    "form": "prose"
+   },
+   "group": "application",
+   "sha256": "efaf9f2e8f27af81684066fce62912f6bea311b9e619b005a41ec5ed7514a65b",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/opt/app/certs/opt-app-certs-k8s-empty.yaml",
+   "axes": {
+    "place": "opt/app/certs",
+    "form": "k8s-empty"
+   },
+   "group": "application",
+   "sha256": "0c6b991ea66cdec10af0b1b3899bf358434022a3b4aa93a5e1284dbd8e06d0c4",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/app/certs/app-certs-pem.crt",
+   "axes": {
+    "place": "app/certs",
+    "form": "pem"
+   },
+   "group": "application",
+   "sha256": "2b04732eccd27128251efb1574d7156345048d1efda3d4ccf44e1567eb23b1ee",
+   "expect": {
+    "certificates": [
+     "8a8e9c0258123f53e4a86d8b864ed42b32cf0e35ffca440dc5f1eb041daf3db2"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "8a8e9c0258123f53e4a86d8b864ed42b32cf0e35ffca440dc5f1eb041daf3db2"
+    ],
+    "keytool": [
+     "8a8e9c0258123f53e4a86d8b864ed42b32cf0e35ffca440dc5f1eb041daf3db2"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/app/certs/app-certs-der.der",
+   "axes": {
+    "place": "app/certs",
+    "form": "der"
+   },
+   "group": "application",
+   "sha256": "9b9db76478206d184d4ad5eabedd02cd6eb0563abf8088aa0ad0c8da6b11a469",
+   "expect": {
+    "certificates": [
+     "9b9db76478206d184d4ad5eabedd02cd6eb0563abf8088aa0ad0c8da6b11a469"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "9b9db76478206d184d4ad5eabedd02cd6eb0563abf8088aa0ad0c8da6b11a469"
+    ],
+    "keytool": [
+     "9b9db76478206d184d4ad5eabedd02cd6eb0563abf8088aa0ad0c8da6b11a469"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/app/certs/app-certs-bundle.pem",
+   "axes": {
+    "place": "app/certs",
+    "form": "bundle"
+   },
+   "group": "application",
+   "sha256": "78d1508fab5acfe0444675517ac080ae609b4d111e70263861cac1fe769e564b",
+   "expect": {
+    "certificates": [
+     "c41dec50ba1a17841e046ea00a1d6cc598a18db59709cd9e9b80cc541f6a32ce",
+     "bec62d202bd48eca42cf8b13ce354b54514c23b75200e9284ae57dd749b9bce8"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "c41dec50ba1a17841e046ea00a1d6cc598a18db59709cd9e9b80cc541f6a32ce",
+     "bec62d202bd48eca42cf8b13ce354b54514c23b75200e9284ae57dd749b9bce8"
+    ],
+    "keytool": [
+     "c41dec50ba1a17841e046ea00a1d6cc598a18db59709cd9e9b80cc541f6a32ce",
+     "bec62d202bd48eca42cf8b13ce354b54514c23b75200e9284ae57dd749b9bce8"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/app/certs/app-certs-pkcs7.p7b",
+   "axes": {
+    "place": "app/certs",
+    "form": "pkcs7"
+   },
+   "group": "application",
+   "sha256": "119882f78c72a16a8ab8b6612ab134f035ba7871ec111805e00d4b44660f8b49",
+   "expect": {
+    "certificates": [
+     "33c4dcfcb14af62b6fd6c784f9e37a9715104ae75ad80c39c8a1173e33da995d"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "33c4dcfcb14af62b6fd6c784f9e37a9715104ae75ad80c39c8a1173e33da995d"
+    ],
+    "keytool": [
+     "33c4dcfcb14af62b6fd6c784f9e37a9715104ae75ad80c39c8a1173e33da995d"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/app/certs/app-certs-pkcs12.p12",
+   "axes": {
+    "place": "app/certs",
+    "form": "pkcs12"
+   },
+   "group": "application",
+   "expect": {
+    "certificates": [
+     "ddddca3756643117b943fd9285a61565aee16a777c975579a0b90fddebf2cfe2"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "ddddca3756643117b943fd9285a61565aee16a777c975579a0b90fddebf2cfe2"
+    ],
+    "keytool": [
+     "ddddca3756643117b943fd9285a61565aee16a777c975579a0b90fddebf2cfe2"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/app/certs/app-certs-k8s-data.yaml",
+   "axes": {
+    "place": "app/certs",
+    "form": "k8s-data"
+   },
+   "group": "application",
+   "sha256": "cbde8229e91b32e1b1131758e82b6bf18816e706372d2c4b6f4bc67848e85aaa",
+   "expect": {
+    "certificates": [
+     "8486181667d7faca47d74c57fda7a61c6e564099aac9d724d65085f40b18ed72"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "8486181667d7faca47d74c57fda7a61c6e564099aac9d724d65085f40b18ed72"
+    ],
+    "keytool": [
+     "8486181667d7faca47d74c57fda7a61c6e564099aac9d724d65085f40b18ed72"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/app/certs/app-certs-k8s-stringdata.yaml",
+   "axes": {
+    "place": "app/certs",
+    "form": "k8s-stringdata"
+   },
+   "group": "application",
+   "sha256": "255f0c8dbe36ab47475fe05216e89ebddf3da589ff645dc3718bbdbce6342df9",
+   "expect": {
+    "certificates": [
+     "667302291ad83060e385cc7619f0a21ad27691b2dc5be6c3c94ae712febf5688"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "667302291ad83060e385cc7619f0a21ad27691b2dc5be6c3c94ae712febf5688"
+    ],
+    "keytool": [
+     "667302291ad83060e385cc7619f0a21ad27691b2dc5be6c3c94ae712febf5688"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/app/certs/app-certs-key.key",
+   "axes": {
+    "place": "app/certs",
+    "form": "key"
+   },
+   "group": "application",
+   "sha256": "f8f770b9a23bae338d527af7213e983526af5a347d7a1c3d6280f71d2d8a5b1c",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ],
+    "privateKey": true
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/app/certs/app-certs-csr.csr",
+   "axes": {
+    "place": "app/certs",
+    "form": "csr"
+   },
+   "group": "application",
+   "sha256": "de1144bdce41c64f8b4b386b8837ebe5e7b10800eee337f5525a1f5d3623beba",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/app/certs/app-certs-prose.txt",
+   "axes": {
+    "place": "app/certs",
+    "form": "prose"
+   },
+   "group": "application",
+   "sha256": "efaf9f2e8f27af81684066fce62912f6bea311b9e619b005a41ec5ed7514a65b",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/app/certs/app-certs-k8s-empty.yaml",
+   "axes": {
+    "place": "app/certs",
+    "form": "k8s-empty"
+   },
+   "group": "application",
+   "sha256": "9eef4a293fece57da461b33e6901623505102831e2903379f79686c8de2b3e5e",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/home/app/certs/home-app-certs-pem.crt",
+   "axes": {
+    "place": "home/app/certs",
+    "form": "pem"
+   },
+   "group": "application",
+   "sha256": "6269367431c6eac61db2f3b62092047e866a8c1002e29691884fa5de8da476d8",
+   "expect": {
+    "certificates": [
+     "0c17ce11faf1c092c70fd3a6dd6bbf7ec2a7d4dd78cbc1a28cfb87f92a18cd0c"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "0c17ce11faf1c092c70fd3a6dd6bbf7ec2a7d4dd78cbc1a28cfb87f92a18cd0c"
+    ],
+    "keytool": [
+     "0c17ce11faf1c092c70fd3a6dd6bbf7ec2a7d4dd78cbc1a28cfb87f92a18cd0c"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/home/app/certs/home-app-certs-der.der",
+   "axes": {
+    "place": "home/app/certs",
+    "form": "der"
+   },
+   "group": "application",
+   "sha256": "885cf1e2c81efabc861542e7b4ec7ba3443991d4d0d4d3bca04d57940d032119",
+   "expect": {
+    "certificates": [
+     "885cf1e2c81efabc861542e7b4ec7ba3443991d4d0d4d3bca04d57940d032119"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "885cf1e2c81efabc861542e7b4ec7ba3443991d4d0d4d3bca04d57940d032119"
+    ],
+    "keytool": [
+     "885cf1e2c81efabc861542e7b4ec7ba3443991d4d0d4d3bca04d57940d032119"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/home/app/certs/home-app-certs-bundle.pem",
+   "axes": {
+    "place": "home/app/certs",
+    "form": "bundle"
+   },
+   "group": "application",
+   "sha256": "93d39894fe3554ec6290638d99421d244046bc647cac961d36f1374b1620abb5",
+   "expect": {
+    "certificates": [
+     "9549ceb801a4bb33ff6f0c184c2b4a3f3f669512667505d40d4c4ba3ce58ca62",
+     "54885835c2c3642cb67b23a0d19e270588c34597b8f245d9d72294b01c23ed47"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "9549ceb801a4bb33ff6f0c184c2b4a3f3f669512667505d40d4c4ba3ce58ca62",
+     "54885835c2c3642cb67b23a0d19e270588c34597b8f245d9d72294b01c23ed47"
+    ],
+    "keytool": [
+     "9549ceb801a4bb33ff6f0c184c2b4a3f3f669512667505d40d4c4ba3ce58ca62",
+     "54885835c2c3642cb67b23a0d19e270588c34597b8f245d9d72294b01c23ed47"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/home/app/certs/home-app-certs-pkcs7.p7b",
+   "axes": {
+    "place": "home/app/certs",
+    "form": "pkcs7"
+   },
+   "group": "application",
+   "sha256": "54f3534c38bce7bd4fd09908087f59e8d25719ca62d8fe5a1881549a8133da4d",
+   "expect": {
+    "certificates": [
+     "c342876a66bd568db957beb19e070ab71172dc7d192b9571794267a87018c6d4"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "c342876a66bd568db957beb19e070ab71172dc7d192b9571794267a87018c6d4"
+    ],
+    "keytool": [
+     "c342876a66bd568db957beb19e070ab71172dc7d192b9571794267a87018c6d4"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/home/app/certs/home-app-certs-pkcs12.p12",
+   "axes": {
+    "place": "home/app/certs",
+    "form": "pkcs12"
+   },
+   "group": "application",
+   "expect": {
+    "certificates": [
+     "15abf55e2533f9b8f753b77d5db1d8678a4402dfee3b8bbc31828f7827933b64"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "15abf55e2533f9b8f753b77d5db1d8678a4402dfee3b8bbc31828f7827933b64"
+    ],
+    "keytool": [
+     "15abf55e2533f9b8f753b77d5db1d8678a4402dfee3b8bbc31828f7827933b64"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/home/app/certs/home-app-certs-k8s-data.yaml",
+   "axes": {
+    "place": "home/app/certs",
+    "form": "k8s-data"
+   },
+   "group": "application",
+   "sha256": "d78cd2efae38dc6b7aa02096f9fa2d8a0a23684f6cee1728fd7f8b2710935dc8",
+   "expect": {
+    "certificates": [
+     "0a0ff3bdd10ebea2627464972e1983f5f28ee7156925fc425467be8b1a33d093"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "0a0ff3bdd10ebea2627464972e1983f5f28ee7156925fc425467be8b1a33d093"
+    ],
+    "keytool": [
+     "0a0ff3bdd10ebea2627464972e1983f5f28ee7156925fc425467be8b1a33d093"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/home/app/certs/home-app-certs-k8s-stringdata.yaml",
+   "axes": {
+    "place": "home/app/certs",
+    "form": "k8s-stringdata"
+   },
+   "group": "application",
+   "sha256": "2f01625e3831ee857b2c70d59fb3c94c61c8e4cf2743aaa9f3b8ec96ef2efad6",
+   "expect": {
+    "certificates": [
+     "025bcaf91bf69d5abc4a285966608a8fc8b14ba0126f5d1f1d4d1e4e49ea0f4c"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "025bcaf91bf69d5abc4a285966608a8fc8b14ba0126f5d1f1d4d1e4e49ea0f4c"
+    ],
+    "keytool": [
+     "025bcaf91bf69d5abc4a285966608a8fc8b14ba0126f5d1f1d4d1e4e49ea0f4c"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/home/app/certs/home-app-certs-key.key",
+   "axes": {
+    "place": "home/app/certs",
+    "form": "key"
+   },
+   "group": "application",
+   "sha256": "b99ff10afd26099e15113060c0b6125e7fa3ea10cf6123cd7be8a8bb3e0bd155",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ],
+    "privateKey": true
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/home/app/certs/home-app-certs-csr.csr",
+   "axes": {
+    "place": "home/app/certs",
+    "form": "csr"
+   },
+   "group": "application",
+   "sha256": "bc02bada2317fa64645aa586b90c73b82867733b06ca202b0b04008d61aa30cc",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/home/app/certs/home-app-certs-prose.txt",
+   "axes": {
+    "place": "home/app/certs",
+    "form": "prose"
+   },
+   "group": "application",
+   "sha256": "efaf9f2e8f27af81684066fce62912f6bea311b9e619b005a41ec5ed7514a65b",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/home/app/certs/home-app-certs-k8s-empty.yaml",
+   "axes": {
+    "place": "home/app/certs",
+    "form": "k8s-empty"
+   },
+   "group": "application",
+   "sha256": "f50093972dfe81465c5cc4eaae02d94863c90cdc3e7aa0bdff6bcda5b8a86e9a",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/var/lib/app/certs/var-lib-app-certs-pem.crt",
+   "axes": {
+    "place": "var/lib/app/certs",
+    "form": "pem"
+   },
+   "group": "application",
+   "sha256": "742d62746b9944bfb86e15f84cb98a5df633f06b6bc40e30b1c0764eab11eafe",
+   "expect": {
+    "certificates": [
+     "57ecccb77a6d2c8f73f60d5da9a0db7d28faa7cd4e2cec0c5362d17ccacf2d2b"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "57ecccb77a6d2c8f73f60d5da9a0db7d28faa7cd4e2cec0c5362d17ccacf2d2b"
+    ],
+    "keytool": [
+     "57ecccb77a6d2c8f73f60d5da9a0db7d28faa7cd4e2cec0c5362d17ccacf2d2b"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/var/lib/app/certs/var-lib-app-certs-der.der",
+   "axes": {
+    "place": "var/lib/app/certs",
+    "form": "der"
+   },
+   "group": "application",
+   "sha256": "48e28402ce2ec6a5ee766469801282a293e83889e3a33cb851af0ff30d012330",
+   "expect": {
+    "certificates": [
+     "48e28402ce2ec6a5ee766469801282a293e83889e3a33cb851af0ff30d012330"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "48e28402ce2ec6a5ee766469801282a293e83889e3a33cb851af0ff30d012330"
+    ],
+    "keytool": [
+     "48e28402ce2ec6a5ee766469801282a293e83889e3a33cb851af0ff30d012330"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/var/lib/app/certs/var-lib-app-certs-bundle.pem",
+   "axes": {
+    "place": "var/lib/app/certs",
+    "form": "bundle"
+   },
+   "group": "application",
+   "sha256": "e4f9f2aac0594a344a97619fcf4381b2a66c8cebb6e2e41e928d7216d6ce8c55",
+   "expect": {
+    "certificates": [
+     "202255a717b8ad9de248dbbe6154aa650b85e29c3f8b6be935b93edf476bdf4f",
+     "3d6c743cd1b99bfa3ed74b4e89d977165db7b884cfe7e58e9d0b5cfe7a86cec0"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "202255a717b8ad9de248dbbe6154aa650b85e29c3f8b6be935b93edf476bdf4f",
+     "3d6c743cd1b99bfa3ed74b4e89d977165db7b884cfe7e58e9d0b5cfe7a86cec0"
+    ],
+    "keytool": [
+     "202255a717b8ad9de248dbbe6154aa650b85e29c3f8b6be935b93edf476bdf4f",
+     "3d6c743cd1b99bfa3ed74b4e89d977165db7b884cfe7e58e9d0b5cfe7a86cec0"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/var/lib/app/certs/var-lib-app-certs-pkcs7.p7b",
+   "axes": {
+    "place": "var/lib/app/certs",
+    "form": "pkcs7"
+   },
+   "group": "application",
+   "sha256": "2a1855ebd387bbbe81becbceec0f99099db5c5cd50c2d3193ddc578cd7551e87",
+   "expect": {
+    "certificates": [
+     "164780561a09196f522c653956fbaf8cb809d9046b98fcff2d4938fa1791639d"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "164780561a09196f522c653956fbaf8cb809d9046b98fcff2d4938fa1791639d"
+    ],
+    "keytool": [
+     "164780561a09196f522c653956fbaf8cb809d9046b98fcff2d4938fa1791639d"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/var/lib/app/certs/var-lib-app-certs-pkcs12.p12",
+   "axes": {
+    "place": "var/lib/app/certs",
+    "form": "pkcs12"
+   },
+   "group": "application",
+   "expect": {
+    "certificates": [
+     "9893356f39d7756945b8843bf29a8e2f0ac2b416ca80fb5ba0a617d20b7e2d14"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "9893356f39d7756945b8843bf29a8e2f0ac2b416ca80fb5ba0a617d20b7e2d14"
+    ],
+    "keytool": [
+     "9893356f39d7756945b8843bf29a8e2f0ac2b416ca80fb5ba0a617d20b7e2d14"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/var/lib/app/certs/var-lib-app-certs-k8s-data.yaml",
+   "axes": {
+    "place": "var/lib/app/certs",
+    "form": "k8s-data"
+   },
+   "group": "application",
+   "sha256": "5dc34226c4efe432fc23fd5d65dcd7d27484ae5da7f041bb66c191d207c48e71",
+   "expect": {
+    "certificates": [
+     "8eb75ae1e793c269ed338075ebfb22af378b60d0d9fbac54d5667a5d35a1f32c"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "8eb75ae1e793c269ed338075ebfb22af378b60d0d9fbac54d5667a5d35a1f32c"
+    ],
+    "keytool": [
+     "8eb75ae1e793c269ed338075ebfb22af378b60d0d9fbac54d5667a5d35a1f32c"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/var/lib/app/certs/var-lib-app-certs-k8s-stringdata.yaml",
+   "axes": {
+    "place": "var/lib/app/certs",
+    "form": "k8s-stringdata"
+   },
+   "group": "application",
+   "sha256": "ca36a9d9d7553f964e8231b546c566061f67ebb89300a0be6380802b50bc10e6",
+   "expect": {
+    "certificates": [
+     "a75ec02a94e6f5281a6d8db6ae0391a6185fef56f786e01c3c200a24a2a5fab7"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "a75ec02a94e6f5281a6d8db6ae0391a6185fef56f786e01c3c200a24a2a5fab7"
+    ],
+    "keytool": [
+     "a75ec02a94e6f5281a6d8db6ae0391a6185fef56f786e01c3c200a24a2a5fab7"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/var/lib/app/certs/var-lib-app-certs-key.key",
+   "axes": {
+    "place": "var/lib/app/certs",
+    "form": "key"
+   },
+   "group": "application",
+   "sha256": "7684f7a0228b89d461f9d3224c56159dcda0777ca6572f226cfcbc06cc00c93a",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ],
+    "privateKey": true
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/var/lib/app/certs/var-lib-app-certs-csr.csr",
+   "axes": {
+    "place": "var/lib/app/certs",
+    "form": "csr"
+   },
+   "group": "application",
+   "sha256": "46a5310492415de702af30599c5cc718918965f0bb39d96363b53d520bac472c",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/var/lib/app/certs/var-lib-app-certs-prose.txt",
+   "axes": {
+    "place": "var/lib/app/certs",
+    "form": "prose"
+   },
+   "group": "application",
+   "sha256": "efaf9f2e8f27af81684066fce62912f6bea311b9e619b005a41ec5ed7514a65b",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/var/lib/app/certs/var-lib-app-certs-k8s-empty.yaml",
+   "axes": {
+    "place": "var/lib/app/certs",
+    "form": "k8s-empty"
+   },
+   "group": "application",
+   "sha256": "dafb3dbfbaf6dfa127c811a6b25da275048302d72511e47ef606086b5adb3efe",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/tls/etc-tls-pem.crt",
+   "axes": {
+    "place": "etc/tls",
+    "form": "pem"
+   },
+   "group": "neither",
+   "sha256": "af6c1618150b459c3c3e973640c4bc0f40f7f8ac7ba774e4cdd9aa6438a268e7",
+   "expect": {
+    "certificates": [
+     "6881e29ca09d7babfa96d43037f489cd88a0f5e424b3406970330ab70754b9ef"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "6881e29ca09d7babfa96d43037f489cd88a0f5e424b3406970330ab70754b9ef"
+    ],
+    "keytool": [
+     "6881e29ca09d7babfa96d43037f489cd88a0f5e424b3406970330ab70754b9ef"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/tls/etc-tls-der.der",
+   "axes": {
+    "place": "etc/tls",
+    "form": "der"
+   },
+   "group": "neither",
+   "sha256": "90645bfd45fcef6f9c050b8f1651c21466993ed41052a808b0270f72bdb2c0f4",
+   "expect": {
+    "certificates": [
+     "90645bfd45fcef6f9c050b8f1651c21466993ed41052a808b0270f72bdb2c0f4"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "90645bfd45fcef6f9c050b8f1651c21466993ed41052a808b0270f72bdb2c0f4"
+    ],
+    "keytool": [
+     "90645bfd45fcef6f9c050b8f1651c21466993ed41052a808b0270f72bdb2c0f4"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/tls/etc-tls-bundle.pem",
+   "axes": {
+    "place": "etc/tls",
+    "form": "bundle"
+   },
+   "group": "neither",
+   "sha256": "f851ba1cd914b94792e8f8cbfb847f4f9468eb4bca410f2d6c814b3226d8a4c9",
+   "expect": {
+    "certificates": [
+     "6f13fb0d9930e4c887d7d64086c6fbb53a790e9f107c30e0d886b00b71446f4d",
+     "9cade09c04a2fbf773a162e43fc5df9aa552cdd7551677d8da6fe74b1e0ce8b8"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "6f13fb0d9930e4c887d7d64086c6fbb53a790e9f107c30e0d886b00b71446f4d",
+     "9cade09c04a2fbf773a162e43fc5df9aa552cdd7551677d8da6fe74b1e0ce8b8"
+    ],
+    "keytool": [
+     "6f13fb0d9930e4c887d7d64086c6fbb53a790e9f107c30e0d886b00b71446f4d",
+     "9cade09c04a2fbf773a162e43fc5df9aa552cdd7551677d8da6fe74b1e0ce8b8"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/tls/etc-tls-pkcs7.p7b",
+   "axes": {
+    "place": "etc/tls",
+    "form": "pkcs7"
+   },
+   "group": "neither",
+   "sha256": "bc4632c262a9aa4fd991cc6a9073587478e8ca162f59a3242baefe31db1490ea",
+   "expect": {
+    "certificates": [
+     "0dae8983e7588e80ef804dc964396c6933b00e98e0ccee9b6676d12a028aa8a5"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "0dae8983e7588e80ef804dc964396c6933b00e98e0ccee9b6676d12a028aa8a5"
+    ],
+    "keytool": [
+     "0dae8983e7588e80ef804dc964396c6933b00e98e0ccee9b6676d12a028aa8a5"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/tls/etc-tls-pkcs12.p12",
+   "axes": {
+    "place": "etc/tls",
+    "form": "pkcs12"
+   },
+   "group": "neither",
+   "expect": {
+    "certificates": [
+     "16f9af2cfa246b0941dd4a73cfd90a872a87c4f63e025d03856bf753d6cd21cd"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "16f9af2cfa246b0941dd4a73cfd90a872a87c4f63e025d03856bf753d6cd21cd"
+    ],
+    "keytool": [
+     "16f9af2cfa246b0941dd4a73cfd90a872a87c4f63e025d03856bf753d6cd21cd"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/tls/etc-tls-k8s-data.yaml",
+   "axes": {
+    "place": "etc/tls",
+    "form": "k8s-data"
+   },
+   "group": "neither",
+   "sha256": "b238c0cba7ac2e46ac8f2d18f47e87e829e86e0a610140685e6d2ab669d6f520",
+   "expect": {
+    "certificates": [
+     "69d88e02392786121fd5a453b2b211d344c2ef67ad6557a77ce9ab93be751760"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "69d88e02392786121fd5a453b2b211d344c2ef67ad6557a77ce9ab93be751760"
+    ],
+    "keytool": [
+     "69d88e02392786121fd5a453b2b211d344c2ef67ad6557a77ce9ab93be751760"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/tls/etc-tls-k8s-stringdata.yaml",
+   "axes": {
+    "place": "etc/tls",
+    "form": "k8s-stringdata"
+   },
+   "group": "neither",
+   "sha256": "d9ca08ad858fc3c98d929f9d39439aa03b3988f35863de2b6afd0d5ddbba5633",
+   "expect": {
+    "certificates": [
+     "dad607a49a94155c23d0a8509a800504a08a2134efd6cd901ea7045d4fa931be"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "dad607a49a94155c23d0a8509a800504a08a2134efd6cd901ea7045d4fa931be"
+    ],
+    "keytool": [
+     "dad607a49a94155c23d0a8509a800504a08a2134efd6cd901ea7045d4fa931be"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/tls/etc-tls-key.key",
+   "axes": {
+    "place": "etc/tls",
+    "form": "key"
+   },
+   "group": "neither",
+   "sha256": "cf350bc9494f463517b3aeb426cf8c5718cfbebf4c2aebcff579a101664c5798",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ],
+    "privateKey": true
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/tls/etc-tls-csr.csr",
+   "axes": {
+    "place": "etc/tls",
+    "form": "csr"
+   },
+   "group": "neither",
+   "sha256": "accbbc521ab5fe3a391c82744279624a7da0e02acd98129b7b61da379d042871",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/tls/etc-tls-prose.txt",
+   "axes": {
+    "place": "etc/tls",
+    "form": "prose"
+   },
+   "group": "neither",
+   "sha256": "efaf9f2e8f27af81684066fce62912f6bea311b9e619b005a41ec5ed7514a65b",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/tls/etc-tls-k8s-empty.yaml",
+   "axes": {
+    "place": "etc/tls",
+    "form": "k8s-empty"
+   },
+   "group": "neither",
+   "sha256": "c63444fa1f559329095f5ab98e12268effcc0a3a21daddd2e41716c3568242f4",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/app/etc-app-pem.crt",
+   "axes": {
+    "place": "etc/app",
+    "form": "pem"
+   },
+   "group": "neither",
+   "sha256": "147b3a00604a1990d682811f280e94f2d457f4a1324ebea11535f01b81d22a97",
+   "expect": {
+    "certificates": [
+     "b7b10a742b29e7e338fcdaa577ff626a07d334903031227e7a1c18f80ba9afd4"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "b7b10a742b29e7e338fcdaa577ff626a07d334903031227e7a1c18f80ba9afd4"
+    ],
+    "keytool": [
+     "b7b10a742b29e7e338fcdaa577ff626a07d334903031227e7a1c18f80ba9afd4"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/app/etc-app-der.der",
+   "axes": {
+    "place": "etc/app",
+    "form": "der"
+   },
+   "group": "neither",
+   "sha256": "3088a60fdccf199ea0b3d85539578800864a4f8527b7d49258d875fe41634a42",
+   "expect": {
+    "certificates": [
+     "3088a60fdccf199ea0b3d85539578800864a4f8527b7d49258d875fe41634a42"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "3088a60fdccf199ea0b3d85539578800864a4f8527b7d49258d875fe41634a42"
+    ],
+    "keytool": [
+     "3088a60fdccf199ea0b3d85539578800864a4f8527b7d49258d875fe41634a42"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/app/etc-app-bundle.pem",
+   "axes": {
+    "place": "etc/app",
+    "form": "bundle"
+   },
+   "group": "neither",
+   "sha256": "1f47ac9158f2c873e302bccd0667daa39e97674a7f8dfa05e072b45e37d122bc",
+   "expect": {
+    "certificates": [
+     "791595876249d663dc4b95198084d310ed633c51428f91c201b78dae8d90a234",
+     "c9c1ee0dfac152c8b7e60358f916028aa25941362cbb7babf1b0d07ae7799fc0"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "791595876249d663dc4b95198084d310ed633c51428f91c201b78dae8d90a234",
+     "c9c1ee0dfac152c8b7e60358f916028aa25941362cbb7babf1b0d07ae7799fc0"
+    ],
+    "keytool": [
+     "791595876249d663dc4b95198084d310ed633c51428f91c201b78dae8d90a234",
+     "c9c1ee0dfac152c8b7e60358f916028aa25941362cbb7babf1b0d07ae7799fc0"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/app/etc-app-pkcs7.p7b",
+   "axes": {
+    "place": "etc/app",
+    "form": "pkcs7"
+   },
+   "group": "neither",
+   "sha256": "9cf5795550f4e453a9b2214902055c04d525c0ceedd93e06824670337a59d8d9",
+   "expect": {
+    "certificates": [
+     "32e56fe69709be6856d8c526faa782317adbcc07f81ec5deafb5294fe57ae393"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "32e56fe69709be6856d8c526faa782317adbcc07f81ec5deafb5294fe57ae393"
+    ],
+    "keytool": [
+     "32e56fe69709be6856d8c526faa782317adbcc07f81ec5deafb5294fe57ae393"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/app/etc-app-pkcs12.p12",
+   "axes": {
+    "place": "etc/app",
+    "form": "pkcs12"
+   },
+   "group": "neither",
+   "expect": {
+    "certificates": [
+     "2f4ec3ffe12ae225a5d9c67f323ed76e24dd9aeb486de97d04d7a5c38b7bd87d"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "2f4ec3ffe12ae225a5d9c67f323ed76e24dd9aeb486de97d04d7a5c38b7bd87d"
+    ],
+    "keytool": [
+     "2f4ec3ffe12ae225a5d9c67f323ed76e24dd9aeb486de97d04d7a5c38b7bd87d"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/app/etc-app-k8s-data.yaml",
+   "axes": {
+    "place": "etc/app",
+    "form": "k8s-data"
+   },
+   "group": "neither",
+   "sha256": "1920595855c41d667061417aa8a9c99b91cebbb3b89a77aa8d9368cc8eaf8870",
+   "expect": {
+    "certificates": [
+     "237f1e549cbd26db132b650c23813a72c8c22f4d1c1f72f81d6294f75f482564"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "237f1e549cbd26db132b650c23813a72c8c22f4d1c1f72f81d6294f75f482564"
+    ],
+    "keytool": [
+     "237f1e549cbd26db132b650c23813a72c8c22f4d1c1f72f81d6294f75f482564"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/app/etc-app-k8s-stringdata.yaml",
+   "axes": {
+    "place": "etc/app",
+    "form": "k8s-stringdata"
+   },
+   "group": "neither",
+   "sha256": "af398a75b11906f7df3a2ace4c8898034f70373b4bda298c664e1a472206b8e1",
+   "expect": {
+    "certificates": [
+     "967b00d229eec0806eae16a36f543349e24b2ff92e273f089ab0c83ac7e70e83"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "967b00d229eec0806eae16a36f543349e24b2ff92e273f089ab0c83ac7e70e83"
+    ],
+    "keytool": [
+     "967b00d229eec0806eae16a36f543349e24b2ff92e273f089ab0c83ac7e70e83"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/app/etc-app-key.key",
+   "axes": {
+    "place": "etc/app",
+    "form": "key"
+   },
+   "group": "neither",
+   "sha256": "84f2408e890f9d5b77aa1271099df5d840d3fc91ad5c67620f21122108038047",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ],
+    "privateKey": true
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/app/etc-app-csr.csr",
+   "axes": {
+    "place": "etc/app",
+    "form": "csr"
+   },
+   "group": "neither",
+   "sha256": "83a55e30477c0cc03b9118b7de0a494c129acaa6819a2c50aaf46c71fcd6bbb3",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/app/etc-app-prose.txt",
+   "axes": {
+    "place": "etc/app",
+    "form": "prose"
+   },
+   "group": "neither",
+   "sha256": "efaf9f2e8f27af81684066fce62912f6bea311b9e619b005a41ec5ed7514a65b",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/app/etc-app-k8s-empty.yaml",
+   "axes": {
+    "place": "etc/app",
+    "form": "k8s-empty"
+   },
+   "group": "neither",
+   "sha256": "3212452a7cb6add4e02a82decf7fc143bf70d43a1d3f8cbcfec34374b9ccdb0b",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/postgresql/ssl/etc-postgresql-ssl-pem.crt",
+   "axes": {
+    "place": "etc/postgresql/ssl",
+    "form": "pem"
+   },
+   "group": "neither",
+   "sha256": "bc26c9aeb963ab6211323f11cadefdbf05e17300ec8e631cfb552fe9f9ce0410",
+   "expect": {
+    "certificates": [
+     "2e5a6c09b0f9e6623832654b37e0e86e432c2d03a186cbad4c71d4741133bf34"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "2e5a6c09b0f9e6623832654b37e0e86e432c2d03a186cbad4c71d4741133bf34"
+    ],
+    "keytool": [
+     "2e5a6c09b0f9e6623832654b37e0e86e432c2d03a186cbad4c71d4741133bf34"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/postgresql/ssl/etc-postgresql-ssl-der.der",
+   "axes": {
+    "place": "etc/postgresql/ssl",
+    "form": "der"
+   },
+   "group": "neither",
+   "sha256": "54bcb3af67b98eec9ca063f0045fbea8c1910159fc8fdf53dff18a2dbf014cb5",
+   "expect": {
+    "certificates": [
+     "54bcb3af67b98eec9ca063f0045fbea8c1910159fc8fdf53dff18a2dbf014cb5"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "54bcb3af67b98eec9ca063f0045fbea8c1910159fc8fdf53dff18a2dbf014cb5"
+    ],
+    "keytool": [
+     "54bcb3af67b98eec9ca063f0045fbea8c1910159fc8fdf53dff18a2dbf014cb5"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/postgresql/ssl/etc-postgresql-ssl-bundle.pem",
+   "axes": {
+    "place": "etc/postgresql/ssl",
+    "form": "bundle"
+   },
+   "group": "neither",
+   "sha256": "7c9b34f2dc1f3575cdd999fb30eb6f10866ed5247788aa0c10a49ba311d2fedf",
+   "expect": {
+    "certificates": [
+     "68ae000a971579c6f1543283d71fc22d055718a9d5cc428ff5856d34453ef448",
+     "2ecebb189154064cedb8ac924990232ea79619eb6f8e1ec09c16dbae1c03c688"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "68ae000a971579c6f1543283d71fc22d055718a9d5cc428ff5856d34453ef448",
+     "2ecebb189154064cedb8ac924990232ea79619eb6f8e1ec09c16dbae1c03c688"
+    ],
+    "keytool": [
+     "68ae000a971579c6f1543283d71fc22d055718a9d5cc428ff5856d34453ef448",
+     "2ecebb189154064cedb8ac924990232ea79619eb6f8e1ec09c16dbae1c03c688"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/postgresql/ssl/etc-postgresql-ssl-pkcs7.p7b",
+   "axes": {
+    "place": "etc/postgresql/ssl",
+    "form": "pkcs7"
+   },
+   "group": "neither",
+   "sha256": "d4d5f3c4c7ed87489d4edfd7907894200641b74c89fb9fc61d36956b139494f5",
+   "expect": {
+    "certificates": [
+     "aba377b3c3b032f89c69a92aecd22747e1ae7016930dffcbf1dc731ec3777212"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "aba377b3c3b032f89c69a92aecd22747e1ae7016930dffcbf1dc731ec3777212"
+    ],
+    "keytool": [
+     "aba377b3c3b032f89c69a92aecd22747e1ae7016930dffcbf1dc731ec3777212"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/postgresql/ssl/etc-postgresql-ssl-pkcs12.p12",
+   "axes": {
+    "place": "etc/postgresql/ssl",
+    "form": "pkcs12"
+   },
+   "group": "neither",
+   "expect": {
+    "certificates": [
+     "c282a93f767f0a228432ed3e9bd71aad6741b6ba7804487898c32b403d3211c1"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "c282a93f767f0a228432ed3e9bd71aad6741b6ba7804487898c32b403d3211c1"
+    ],
+    "keytool": [
+     "c282a93f767f0a228432ed3e9bd71aad6741b6ba7804487898c32b403d3211c1"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/postgresql/ssl/etc-postgresql-ssl-k8s-data.yaml",
+   "axes": {
+    "place": "etc/postgresql/ssl",
+    "form": "k8s-data"
+   },
+   "group": "neither",
+   "sha256": "791365ab1574acdef3906604df79c808d3ae5e844ce7de8e962bcdaeb12244f5",
+   "expect": {
+    "certificates": [
+     "58805f00d39679c4d89084de8a456505b265641b63c807ff902eb6eef4cb6b78"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "58805f00d39679c4d89084de8a456505b265641b63c807ff902eb6eef4cb6b78"
+    ],
+    "keytool": [
+     "58805f00d39679c4d89084de8a456505b265641b63c807ff902eb6eef4cb6b78"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/postgresql/ssl/etc-postgresql-ssl-k8s-stringdata.yaml",
+   "axes": {
+    "place": "etc/postgresql/ssl",
+    "form": "k8s-stringdata"
+   },
+   "group": "neither",
+   "sha256": "baaff90e92286b41dcc1c1b2eb675d3d9e407d5707b465d841af37d4c6110176",
+   "expect": {
+    "certificates": [
+     "c11ea13d50daa8c1576302bfefe03e1e45815d4a3823461b137ee59601275cad"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "c11ea13d50daa8c1576302bfefe03e1e45815d4a3823461b137ee59601275cad"
+    ],
+    "keytool": [
+     "c11ea13d50daa8c1576302bfefe03e1e45815d4a3823461b137ee59601275cad"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/etc/postgresql/ssl/etc-postgresql-ssl-key.key",
+   "axes": {
+    "place": "etc/postgresql/ssl",
+    "form": "key"
+   },
+   "group": "neither",
+   "sha256": "1151e89b19093e9d923cf8fd9a55cb61f8b2b9fb36208247b8e2ed57084b3853",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ],
+    "privateKey": true
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/postgresql/ssl/etc-postgresql-ssl-csr.csr",
+   "axes": {
+    "place": "etc/postgresql/ssl",
+    "form": "csr"
+   },
+   "group": "neither",
+   "sha256": "f9a5a39dda440eb67464fb2a0ca63664a9e7bd394dd530fe75ece64c07ed0ebd",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/postgresql/ssl/etc-postgresql-ssl-prose.txt",
+   "axes": {
+    "place": "etc/postgresql/ssl",
+    "form": "prose"
+   },
+   "group": "neither",
+   "sha256": "efaf9f2e8f27af81684066fce62912f6bea311b9e619b005a41ec5ed7514a65b",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/etc/postgresql/ssl/etc-postgresql-ssl-k8s-empty.yaml",
+   "axes": {
+    "place": "etc/postgresql/ssl",
+    "form": "k8s-empty"
+   },
+   "group": "neither",
+   "sha256": "96f1b64d5511627f22c609786d4ced4af7d9c3013bd0d02e487db6358ffafcf6",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/srv/app/certs/srv-app-certs-pem.crt",
+   "axes": {
+    "place": "srv/app/certs",
+    "form": "pem"
+   },
+   "group": "neither",
+   "sha256": "c64bcccfb8c3e6f8fd37fa236b46281a91fa5522a9e2a2945e9e290d5564b71c",
+   "expect": {
+    "certificates": [
+     "0aa2f3da86c8a034adc4ea6eb0dd0e00f72f068684a5f80169dc530389070751"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "0aa2f3da86c8a034adc4ea6eb0dd0e00f72f068684a5f80169dc530389070751"
+    ],
+    "keytool": [
+     "0aa2f3da86c8a034adc4ea6eb0dd0e00f72f068684a5f80169dc530389070751"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/app/certs/srv-app-certs-der.der",
+   "axes": {
+    "place": "srv/app/certs",
+    "form": "der"
+   },
+   "group": "neither",
+   "sha256": "1c484b99d0c5d275b0a8e26109f397c0bc21d48756e39b2a9cc1568d6f94d2c9",
+   "expect": {
+    "certificates": [
+     "1c484b99d0c5d275b0a8e26109f397c0bc21d48756e39b2a9cc1568d6f94d2c9"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "1c484b99d0c5d275b0a8e26109f397c0bc21d48756e39b2a9cc1568d6f94d2c9"
+    ],
+    "keytool": [
+     "1c484b99d0c5d275b0a8e26109f397c0bc21d48756e39b2a9cc1568d6f94d2c9"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/app/certs/srv-app-certs-bundle.pem",
+   "axes": {
+    "place": "srv/app/certs",
+    "form": "bundle"
+   },
+   "group": "neither",
+   "sha256": "6a2b99aeced91af1495037830cdd89fa03f3b517fdc6d7c0a0c6bb3443ab5c91",
+   "expect": {
+    "certificates": [
+     "38b119e9cd71a98be2d9eb24c2b698ff55256cd683915616d9090f1a476de45b",
+     "010da1b1b73a84e00703e4968c57a8a5bb252619c9133f255426014e9263908a"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "38b119e9cd71a98be2d9eb24c2b698ff55256cd683915616d9090f1a476de45b",
+     "010da1b1b73a84e00703e4968c57a8a5bb252619c9133f255426014e9263908a"
+    ],
+    "keytool": [
+     "38b119e9cd71a98be2d9eb24c2b698ff55256cd683915616d9090f1a476de45b",
+     "010da1b1b73a84e00703e4968c57a8a5bb252619c9133f255426014e9263908a"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/app/certs/srv-app-certs-pkcs7.p7b",
+   "axes": {
+    "place": "srv/app/certs",
+    "form": "pkcs7"
+   },
+   "group": "neither",
+   "sha256": "a232d35211c018ea38f94cd3e238552cefbbf2ac87350d31c7556e3b8140c604",
+   "expect": {
+    "certificates": [
+     "70304b943fb0a7b6d5e46aff94dac32c12a04692175bc099b0f44ae36ae77890"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "70304b943fb0a7b6d5e46aff94dac32c12a04692175bc099b0f44ae36ae77890"
+    ],
+    "keytool": [
+     "70304b943fb0a7b6d5e46aff94dac32c12a04692175bc099b0f44ae36ae77890"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/app/certs/srv-app-certs-pkcs12.p12",
+   "axes": {
+    "place": "srv/app/certs",
+    "form": "pkcs12"
+   },
+   "group": "neither",
+   "expect": {
+    "certificates": [
+     "d57e4d97e36723146268f87661a4d6a61b3d99ffcace90e65879a61f507138d3"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "d57e4d97e36723146268f87661a4d6a61b3d99ffcace90e65879a61f507138d3"
+    ],
+    "keytool": [
+     "d57e4d97e36723146268f87661a4d6a61b3d99ffcace90e65879a61f507138d3"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/app/certs/srv-app-certs-k8s-data.yaml",
+   "axes": {
+    "place": "srv/app/certs",
+    "form": "k8s-data"
+   },
+   "group": "neither",
+   "sha256": "04d8080a04660287f20e047e7e64dbd77e10a1741b7a4bc616bf2411d662cafb",
+   "expect": {
+    "certificates": [
+     "3cc6d91ff788ca29117f5a8d89a14faf0a6c26fb645aaeb005ec79f6928dd35a"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "3cc6d91ff788ca29117f5a8d89a14faf0a6c26fb645aaeb005ec79f6928dd35a"
+    ],
+    "keytool": [
+     "3cc6d91ff788ca29117f5a8d89a14faf0a6c26fb645aaeb005ec79f6928dd35a"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/app/certs/srv-app-certs-k8s-stringdata.yaml",
+   "axes": {
+    "place": "srv/app/certs",
+    "form": "k8s-stringdata"
+   },
+   "group": "neither",
+   "sha256": "75c25e2d0e654af11577956b0d19bced376ea302c1a53d781be3e229674adee9",
+   "expect": {
+    "certificates": [
+     "75e6a078afd8463ad169bcb8bdb9649935186e00582f9d367349d82297b40ab6"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "75e6a078afd8463ad169bcb8bdb9649935186e00582f9d367349d82297b40ab6"
+    ],
+    "keytool": [
+     "75e6a078afd8463ad169bcb8bdb9649935186e00582f9d367349d82297b40ab6"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/srv/app/certs/srv-app-certs-key.key",
+   "axes": {
+    "place": "srv/app/certs",
+    "form": "key"
+   },
+   "group": "neither",
+   "sha256": "ce4348443cd1d56056ce218db6d5ab3c063e7000e04ec9dfa2e0bb4eb79a4e5e",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ],
+    "privateKey": true
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/srv/app/certs/srv-app-certs-csr.csr",
+   "axes": {
+    "place": "srv/app/certs",
+    "form": "csr"
+   },
+   "group": "neither",
+   "sha256": "3d0020aa923b5d6a9671bbe3e598216400f5f3d8f09e3b4202243cc93c1ed735",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/srv/app/certs/srv-app-certs-prose.txt",
+   "axes": {
+    "place": "srv/app/certs",
+    "form": "prose"
+   },
+   "group": "neither",
+   "sha256": "efaf9f2e8f27af81684066fce62912f6bea311b9e619b005a41ec5ed7514a65b",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/srv/app/certs/srv-app-certs-k8s-empty.yaml",
+   "axes": {
+    "place": "srv/app/certs",
+    "form": "k8s-empty"
+   },
+   "group": "neither",
+   "sha256": "da9121f4e0c86bbc34d6b39de0f5d6cbfe6283fd2f80c4f06a30327a2d0c8ddc",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/data/certs/data-certs-pem.crt",
+   "axes": {
+    "place": "data/certs",
+    "form": "pem"
+   },
+   "group": "neither",
+   "sha256": "2fb767635954b8d11c3daf471db1ad7f8dfe946fd82cef0ab3571d7a071a87f0",
+   "expect": {
+    "certificates": [
+     "aa1856906aa17736fff54531079dbb3d44791d73727ed42bdc236252098c991d"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "aa1856906aa17736fff54531079dbb3d44791d73727ed42bdc236252098c991d"
+    ],
+    "keytool": [
+     "aa1856906aa17736fff54531079dbb3d44791d73727ed42bdc236252098c991d"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/data/certs/data-certs-der.der",
+   "axes": {
+    "place": "data/certs",
+    "form": "der"
+   },
+   "group": "neither",
+   "sha256": "cce952d4080c0919a311fc4db697fa4bd0d5d76e935e84fc5107f55ee008d439",
+   "expect": {
+    "certificates": [
+     "cce952d4080c0919a311fc4db697fa4bd0d5d76e935e84fc5107f55ee008d439"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "cce952d4080c0919a311fc4db697fa4bd0d5d76e935e84fc5107f55ee008d439"
+    ],
+    "keytool": [
+     "cce952d4080c0919a311fc4db697fa4bd0d5d76e935e84fc5107f55ee008d439"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/data/certs/data-certs-bundle.pem",
+   "axes": {
+    "place": "data/certs",
+    "form": "bundle"
+   },
+   "group": "neither",
+   "sha256": "51c804f524c29c0a06fd7787a2626f9483f684716c274d68fbc9928130cbe6a9",
+   "expect": {
+    "certificates": [
+     "d725114598af15396ac605f9cf13764068d6c3d2f1f10c81ae43f3c62a2fc703",
+     "ee095ad4578c2523e9bb17dbfd877098689850a796f1a60e3fab46f182901399"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "d725114598af15396ac605f9cf13764068d6c3d2f1f10c81ae43f3c62a2fc703",
+     "ee095ad4578c2523e9bb17dbfd877098689850a796f1a60e3fab46f182901399"
+    ],
+    "keytool": [
+     "d725114598af15396ac605f9cf13764068d6c3d2f1f10c81ae43f3c62a2fc703",
+     "ee095ad4578c2523e9bb17dbfd877098689850a796f1a60e3fab46f182901399"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/data/certs/data-certs-pkcs7.p7b",
+   "axes": {
+    "place": "data/certs",
+    "form": "pkcs7"
+   },
+   "group": "neither",
+   "sha256": "a0762b8c2650c0d4946dd43270b139d337d0ec26f372c7e51afd6e04dec1e4d5",
+   "expect": {
+    "certificates": [
+     "bac6f4f34a9e29596476ec47a09cb7453c691ee5aebdcda8d6f64a5e28814330"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "bac6f4f34a9e29596476ec47a09cb7453c691ee5aebdcda8d6f64a5e28814330"
+    ],
+    "keytool": [
+     "bac6f4f34a9e29596476ec47a09cb7453c691ee5aebdcda8d6f64a5e28814330"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/data/certs/data-certs-pkcs12.p12",
+   "axes": {
+    "place": "data/certs",
+    "form": "pkcs12"
+   },
+   "group": "neither",
+   "expect": {
+    "certificates": [
+     "7b309b6904e7c111b8c769ec0a0d6003f57c7a0adae1697b0851b34eb74291ba"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "7b309b6904e7c111b8c769ec0a0d6003f57c7a0adae1697b0851b34eb74291ba"
+    ],
+    "keytool": [
+     "7b309b6904e7c111b8c769ec0a0d6003f57c7a0adae1697b0851b34eb74291ba"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/data/certs/data-certs-k8s-data.yaml",
+   "axes": {
+    "place": "data/certs",
+    "form": "k8s-data"
+   },
+   "group": "neither",
+   "sha256": "0afbc061732f8f35a6e9a4c51228750c7e6428637991f7a0a23ac295b915168f",
+   "expect": {
+    "certificates": [
+     "25f9f5c53f55619158009f55ae951bfd8cbbbfd4540c72f271a2476c21ae41e7"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "25f9f5c53f55619158009f55ae951bfd8cbbbfd4540c72f271a2476c21ae41e7"
+    ],
+    "keytool": [
+     "25f9f5c53f55619158009f55ae951bfd8cbbbfd4540c72f271a2476c21ae41e7"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/data/certs/data-certs-k8s-stringdata.yaml",
+   "axes": {
+    "place": "data/certs",
+    "form": "k8s-stringdata"
+   },
+   "group": "neither",
+   "sha256": "631a835b006ece0a18e18232cb76564b34201001ea370776ca1d2682d02b1c7c",
+   "expect": {
+    "certificates": [
+     "2e4533260679155c7b42bca9d599a8d0fae8a44ab686fcecb8381815dc2753ae"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "2e4533260679155c7b42bca9d599a8d0fae8a44ab686fcecb8381815dc2753ae"
+    ],
+    "keytool": [
+     "2e4533260679155c7b42bca9d599a8d0fae8a44ab686fcecb8381815dc2753ae"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/data/certs/data-certs-key.key",
+   "axes": {
+    "place": "data/certs",
+    "form": "key"
+   },
+   "group": "neither",
+   "sha256": "ac2ebc3016baf118ff28c73f1f6b008dbfab5a5f5d621e44dc1af69392c48c96",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ],
+    "privateKey": true
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/data/certs/data-certs-csr.csr",
+   "axes": {
+    "place": "data/certs",
+    "form": "csr"
+   },
+   "group": "neither",
+   "sha256": "6bc2a10993a521744a5d6d7021fb166b48b6c6ff50fbe9c5943f421bc80cfe90",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/data/certs/data-certs-prose.txt",
+   "axes": {
+    "place": "data/certs",
+    "form": "prose"
+   },
+   "group": "neither",
+   "sha256": "efaf9f2e8f27af81684066fce62912f6bea311b9e619b005a41ec5ed7514a65b",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/data/certs/data-certs-k8s-empty.yaml",
+   "axes": {
+    "place": "data/certs",
+    "form": "k8s-empty"
+   },
+   "group": "neither",
+   "sha256": "2f989143163c0b359da16ec47a8c485394e6b9dd7b14fb9e566698f1d606971b",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/usr/local/app/certs/usr-local-app-certs-pem.crt",
+   "axes": {
+    "place": "usr/local/app/certs",
+    "form": "pem"
+   },
+   "group": "neither",
+   "sha256": "d7cbd20e20bae9e1fd4ac8edfd0c55cc1015442aa9a8859899328ee16b192ad2",
+   "expect": {
+    "certificates": [
+     "988a4b5d1358392979cef8b8aaca5642e00358dd90e2b1400ddf9f1d759ce395"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "988a4b5d1358392979cef8b8aaca5642e00358dd90e2b1400ddf9f1d759ce395"
+    ],
+    "keytool": [
+     "988a4b5d1358392979cef8b8aaca5642e00358dd90e2b1400ddf9f1d759ce395"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/usr/local/app/certs/usr-local-app-certs-der.der",
+   "axes": {
+    "place": "usr/local/app/certs",
+    "form": "der"
+   },
+   "group": "neither",
+   "sha256": "580639665bd179dd4a9485fb540fc5cb12ef390cf2b30d338d7636548a9c5e24",
+   "expect": {
+    "certificates": [
+     "580639665bd179dd4a9485fb540fc5cb12ef390cf2b30d338d7636548a9c5e24"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "580639665bd179dd4a9485fb540fc5cb12ef390cf2b30d338d7636548a9c5e24"
+    ],
+    "keytool": [
+     "580639665bd179dd4a9485fb540fc5cb12ef390cf2b30d338d7636548a9c5e24"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/usr/local/app/certs/usr-local-app-certs-bundle.pem",
+   "axes": {
+    "place": "usr/local/app/certs",
+    "form": "bundle"
+   },
+   "group": "neither",
+   "sha256": "aaac4f7335c4a8ddd045e7a9f84a3ccb0f1169ffd2540b9eaf740b22770cb398",
+   "expect": {
+    "certificates": [
+     "6568078b8982d13ea2e4a01fd1d42ec1541680a807827ef9a7279e9d683e9950",
+     "69187574faef74c894b05dbb0fd350709b3e2a1dc5e44b1a4c0a65e568aa33bc"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "6568078b8982d13ea2e4a01fd1d42ec1541680a807827ef9a7279e9d683e9950",
+     "69187574faef74c894b05dbb0fd350709b3e2a1dc5e44b1a4c0a65e568aa33bc"
+    ],
+    "keytool": [
+     "6568078b8982d13ea2e4a01fd1d42ec1541680a807827ef9a7279e9d683e9950",
+     "69187574faef74c894b05dbb0fd350709b3e2a1dc5e44b1a4c0a65e568aa33bc"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/usr/local/app/certs/usr-local-app-certs-pkcs7.p7b",
+   "axes": {
+    "place": "usr/local/app/certs",
+    "form": "pkcs7"
+   },
+   "group": "neither",
+   "sha256": "a976c85a6c35f6edad0ee854a2af61b1035eb8aa96428ab7599d2b206c5197f5",
+   "expect": {
+    "certificates": [
+     "dfa0c1786382f31abd7a192a8ea808d07dbff8c484e9d357eb2902fca3942569"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "dfa0c1786382f31abd7a192a8ea808d07dbff8c484e9d357eb2902fca3942569"
+    ],
+    "keytool": [
+     "dfa0c1786382f31abd7a192a8ea808d07dbff8c484e9d357eb2902fca3942569"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/usr/local/app/certs/usr-local-app-certs-pkcs12.p12",
+   "axes": {
+    "place": "usr/local/app/certs",
+    "form": "pkcs12"
+   },
+   "group": "neither",
+   "expect": {
+    "certificates": [
+     "708142bd34702b8768828a900754f87d84faae65d5f6b963965da21cd153b1d1"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "708142bd34702b8768828a900754f87d84faae65d5f6b963965da21cd153b1d1"
+    ],
+    "keytool": [
+     "708142bd34702b8768828a900754f87d84faae65d5f6b963965da21cd153b1d1"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/usr/local/app/certs/usr-local-app-certs-k8s-data.yaml",
+   "axes": {
+    "place": "usr/local/app/certs",
+    "form": "k8s-data"
+   },
+   "group": "neither",
+   "sha256": "7c7923284a16646f9ed17225bf09a268d99e3fdfbf7ab4331bff711a1e2299a5",
+   "expect": {
+    "certificates": [
+     "093366e245f0462b9658050c93cdd4fcfa9ad11e2291576ad8d5927c669a9a06"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "093366e245f0462b9658050c93cdd4fcfa9ad11e2291576ad8d5927c669a9a06"
+    ],
+    "keytool": [
+     "093366e245f0462b9658050c93cdd4fcfa9ad11e2291576ad8d5927c669a9a06"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/usr/local/app/certs/usr-local-app-certs-k8s-stringdata.yaml",
+   "axes": {
+    "place": "usr/local/app/certs",
+    "form": "k8s-stringdata"
+   },
+   "group": "neither",
+   "sha256": "49f1c45439a74711774833e9dff8238c94c3a51d6fb1f9ddfc533923172194b9",
+   "expect": {
+    "certificates": [
+     "2020632905626a930c4ad05f5e38c9e895a09ae62a06eff7dc7e8c6ce92b8388"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "2020632905626a930c4ad05f5e38c9e895a09ae62a06eff7dc7e8c6ce92b8388"
+    ],
+    "keytool": [
+     "2020632905626a930c4ad05f5e38c9e895a09ae62a06eff7dc7e8c6ce92b8388"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/usr/local/app/certs/usr-local-app-certs-key.key",
+   "axes": {
+    "place": "usr/local/app/certs",
+    "form": "key"
+   },
+   "group": "neither",
+   "sha256": "57cd1d798dbab95704f3254162b16843d1e9427303fc2abc86d0cdeda87c35a6",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ],
+    "privateKey": true
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/usr/local/app/certs/usr-local-app-certs-csr.csr",
+   "axes": {
+    "place": "usr/local/app/certs",
+    "form": "csr"
+   },
+   "group": "neither",
+   "sha256": "20eeb89172a665a670843e2234a19f15484ae3ac2f7e5623066d084d372fc897",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/usr/local/app/certs/usr-local-app-certs-prose.txt",
+   "axes": {
+    "place": "usr/local/app/certs",
+    "form": "prose"
+   },
+   "group": "neither",
+   "sha256": "efaf9f2e8f27af81684066fce62912f6bea311b9e619b005a41ec5ed7514a65b",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/usr/local/app/certs/usr-local-app-certs-k8s-empty.yaml",
+   "axes": {
+    "place": "usr/local/app/certs",
+    "form": "k8s-empty"
+   },
+   "group": "neither",
+   "sha256": "a6fefb7d191ce6814cb767c80c8abc4e1e75af31bf0e88d65d267609c9ccae99",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/run/secrets/app/run-secrets-app-pem.crt",
+   "axes": {
+    "place": "run/secrets/app",
+    "form": "pem"
+   },
+   "group": "neither",
+   "sha256": "e4f306cdbcb9cf72e05f347d127b3017ffd535621d802210412f1256b3730a5f",
+   "expect": {
+    "certificates": [
+     "f323c59a284660408a3fdac882a53fa8b7712e06c1ab976b460bf7430c940891"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "f323c59a284660408a3fdac882a53fa8b7712e06c1ab976b460bf7430c940891"
+    ],
+    "keytool": [
+     "f323c59a284660408a3fdac882a53fa8b7712e06c1ab976b460bf7430c940891"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/run/secrets/app/run-secrets-app-der.der",
+   "axes": {
+    "place": "run/secrets/app",
+    "form": "der"
+   },
+   "group": "neither",
+   "sha256": "7d194acc34597c2e18edb7e428e995f82b6fa26a8247548ec7dca60b1d89a79d",
+   "expect": {
+    "certificates": [
+     "7d194acc34597c2e18edb7e428e995f82b6fa26a8247548ec7dca60b1d89a79d"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "7d194acc34597c2e18edb7e428e995f82b6fa26a8247548ec7dca60b1d89a79d"
+    ],
+    "keytool": [
+     "7d194acc34597c2e18edb7e428e995f82b6fa26a8247548ec7dca60b1d89a79d"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/run/secrets/app/run-secrets-app-bundle.pem",
+   "axes": {
+    "place": "run/secrets/app",
+    "form": "bundle"
+   },
+   "group": "neither",
+   "sha256": "c735e0d28332c562f700c046c13af78b72497440e6d2f3d7273a3a28873555f7",
+   "expect": {
+    "certificates": [
+     "443565f26e99abcfa8ba0515bbe991dfbf3a3f81ea7de38dee30f73b405c4809",
+     "ac576ada31f7511898d941e55123ea02be8c54e4f173214e7057f0945556388d"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "443565f26e99abcfa8ba0515bbe991dfbf3a3f81ea7de38dee30f73b405c4809",
+     "ac576ada31f7511898d941e55123ea02be8c54e4f173214e7057f0945556388d"
+    ],
+    "keytool": [
+     "443565f26e99abcfa8ba0515bbe991dfbf3a3f81ea7de38dee30f73b405c4809",
+     "ac576ada31f7511898d941e55123ea02be8c54e4f173214e7057f0945556388d"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/run/secrets/app/run-secrets-app-pkcs7.p7b",
+   "axes": {
+    "place": "run/secrets/app",
+    "form": "pkcs7"
+   },
+   "group": "neither",
+   "sha256": "7518fec5e7ca8b08e9615b3442732af1a12d91d971ebbd947a93ab53e456882c",
+   "expect": {
+    "certificates": [
+     "12a43de2810042d773c434eee887e6499b4c365a8a3f3cb25f0d8d7abdbb16ab"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "12a43de2810042d773c434eee887e6499b4c365a8a3f3cb25f0d8d7abdbb16ab"
+    ],
+    "keytool": [
+     "12a43de2810042d773c434eee887e6499b4c365a8a3f3cb25f0d8d7abdbb16ab"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/run/secrets/app/run-secrets-app-pkcs12.p12",
+   "axes": {
+    "place": "run/secrets/app",
+    "form": "pkcs12"
+   },
+   "group": "neither",
+   "expect": {
+    "certificates": [
+     "8dc4ed108a13eda6724c6351eeb9b170ad6ed3ddcc83cbe3c8e4817c481587aa"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "8dc4ed108a13eda6724c6351eeb9b170ad6ed3ddcc83cbe3c8e4817c481587aa"
+    ],
+    "keytool": [
+     "8dc4ed108a13eda6724c6351eeb9b170ad6ed3ddcc83cbe3c8e4817c481587aa"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/run/secrets/app/run-secrets-app-k8s-data.yaml",
+   "axes": {
+    "place": "run/secrets/app",
+    "form": "k8s-data"
+   },
+   "group": "neither",
+   "sha256": "91c89339a5edb4867ae8accb31e0ea98cd94f401b5b74cba2cd235c475e117e2",
+   "expect": {
+    "certificates": [
+     "bf628b2939c839f95051b2e3b639dec81263538fba63e0d01f56ed9981278f0c"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "bf628b2939c839f95051b2e3b639dec81263538fba63e0d01f56ed9981278f0c"
+    ],
+    "keytool": [
+     "bf628b2939c839f95051b2e3b639dec81263538fba63e0d01f56ed9981278f0c"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/run/secrets/app/run-secrets-app-k8s-stringdata.yaml",
+   "axes": {
+    "place": "run/secrets/app",
+    "form": "k8s-stringdata"
+   },
+   "group": "neither",
+   "sha256": "1189d89389bbfb5e61b75b7140127a44835ccb2308adaa944ab5773b2ca39887",
+   "expect": {
+    "certificates": [
+     "d48d87d37abaf357a9042198a41e44473423d5b79c60a84ed0b8656eaf5ed2f4"
+    ]
+   },
+   "oracle": {
+    "openssl": [
+     "d48d87d37abaf357a9042198a41e44473423d5b79c60a84ed0b8656eaf5ed2f4"
+    ],
+    "keytool": [
+     "d48d87d37abaf357a9042198a41e44473423d5b79c60a84ed0b8656eaf5ed2f4"
+    ]
+   }
+  },
+  {
+   "file": "out/tree/run/secrets/app/run-secrets-app-key.key",
+   "axes": {
+    "place": "run/secrets/app",
+    "form": "key"
+   },
+   "group": "neither",
+   "sha256": "20075aae6b2788710d45f19beca0b1cc10abe68b7c70d04251c51ba9c28708e9",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ],
+    "privateKey": true
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/run/secrets/app/run-secrets-app-csr.csr",
+   "axes": {
+    "place": "run/secrets/app",
+    "form": "csr"
+   },
+   "group": "neither",
+   "sha256": "60340a3844dc555ac6ebd4c7071bbdbe87cf28128f4bf7bbae9376eb220953ce",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/run/secrets/app/run-secrets-app-prose.txt",
+   "axes": {
+    "place": "run/secrets/app",
+    "form": "prose"
+   },
+   "group": "neither",
+   "sha256": "efaf9f2e8f27af81684066fce62912f6bea311b9e619b005a41ec5ed7514a65b",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  },
+  {
+   "file": "out/tree/run/secrets/app/run-secrets-app-k8s-empty.yaml",
+   "axes": {
+    "place": "run/secrets/app",
+    "form": "k8s-empty"
+   },
+   "group": "neither",
+   "sha256": "80e21271e039dbfcffc73820246dfcaa797478eb55cfd440c3e3ff9a05d3d627",
+   "control": true,
+   "expect": {
+    "certificates": [],
+    "mustNot": [
+     "a certificate at this file"
+    ]
+   },
+   "oracle": {
+    "openssl": [],
+    "keytool": []
+   }
+  }
+ ]
+}

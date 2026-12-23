@@ -20,6 +20,22 @@ jobs:
       - run: python -m planted.validate
       - run: python -m pytest -q
 
+  labs:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: labs/rootfs-certificates
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: The generator still writes what the manifest says
+        run: python generate.py && git diff --exit-code manifest.json
+      - name: The oracle agrees, and notices spoiled files
+        run: python oracle.py && python mutants.py
+
   cases:
     needs: manifests
     runs-on: ubuntu-latest

@@ -204,6 +204,13 @@ planted for these tools: a seed is a file.
 `repro/` holds minimal reproductions of single behaviours, one script each,
 that need only docker. The `repro` workflow runs them.
 
+## Labs
+
+`labs/` holds larger experiments about one tool, in the format that tool's
+authors ask for. `labs/rootfs-certificates` asks whether cdxgen's image scan
+names fewer certificates when its trustinspector plugin is installed. A lab
+brings its own generator, oracle, controls and raw results.
+
 ## What v0 does not do
 
 - The truth lists public-key algorithms with their parameters, AES and the SHA
