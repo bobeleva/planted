@@ -39,11 +39,16 @@ def _same_place(reported: str, planted: str) -> bool:
     """Is the path a tool reported the path of a planted asset?
 
     Tools report paths under their own mount point (`/scan/etc/tls/server.key`),
-    relative paths, and paths with a line number (`app.py:11`).
+    relative paths, and paths with a line number (`app.py:11`). For a file that
+    holds several things a tool may also name the entry: cdxgen writes
+    `tls-secret.yaml#data.tls.crt`. Where the truth names the entry too, the two
+    must be the same one; where only one side names it, the file decides.
     """
-    reported = re.sub(r":\d+$", "", reported.strip()).lstrip("./")
-    planted = planted.strip().lstrip("/")
-    return reported == planted or reported.endswith("/" + planted)
+    path, _, entry = re.sub(r":\d+$", "", reported.strip()).lstrip("./").partition("#")
+    planted_path, _, planted_entry = planted.strip().lstrip("/").partition("#")
+    if entry and planted_entry and entry != planted_entry:
+        return False
+    return path == planted_path or path.endswith("/" + planted_path)
 
 
 def score(case: dict, findings_doc: dict) -> dict:
@@ -75,25 +80,25 @@ def score(case: dict, findings_doc: dict) -> dict:
     planted_places = [
         s["locator"] for a in in_view for s in a["seen_from"] if s["vantage"] in vantages and s.get("locator")
     ]
-    def families_at(places):
-        """The families planted at these places: at a port, a certificate key and a key-exchange group share one."""
+    def families_at(reported_place):
+        """The families planted where the tool points: at a port, a certificate key and a key-exchange group share one."""
         return {a["algorithm"] for a in in_view for s in a["seen_from"]
-                if s["vantage"] in vantages and s.get("locator") and any(_same_place(s["locator"], p) for p in places)}
+                if s["vantage"] in vantages and s.get("locator") and _same_place(reported_place, s["locator"])}
 
     exact, found, noticed, wrong, missed = [], [], [], [], []
     for asset in in_view:
         places = [s["locator"] for s in asset["seen_from"] if s["vantage"] in vantages and s.get("locator")]
         here = [
-            (family, parameter)
+            (family, parameter, locator)
             for family, parameter, locator in recognised
             if locator and any(_same_place(locator, place) for place in places)
         ]
         key = (asset["algorithm"], asset.get("parameter"))
-        if key in here:
+        if any((family, parameter) == key for family, parameter, _ in here):
             exact.append(asset["id"])
-        elif any(family == asset["algorithm"] for family, _ in here):
+        elif any(family == asset["algorithm"] for family, _, _ in here):
             found.append(asset["id"])
-        elif here and all(family not in families_at(places) for family, _ in here):
+        elif here and all(family not in families_at(locator) for family, _, locator in here):
             wrong.append(asset["id"])
         elif any(locator and any(_same_place(locator, place) for place in places) for _, _, locator in reported):
             noticed.append(asset["id"])

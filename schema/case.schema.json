@@ -68,7 +68,7 @@
               "vantage": { "$ref": "#/$defs/vantage" },
               "locator": {
                 "type": "string",
-                "description": "Where a tool would report it: a path in the image, a path under the source target, or 'tcp/<port>'."
+                "description": "Where a tool would report it: a path in the image, a path under the source target, or 'tcp/<port>'. Where one file holds several assets, '#' and the entry may follow the path: 'tls-secret.yaml#data.tls.crt'."
               },
               "needs": {
                 "type": "string",

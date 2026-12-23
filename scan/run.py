@@ -465,7 +465,7 @@ def raw_at_planted(cbom: dict, manifest: dict, given: list[str], per_asset: int 
                 places.setdefault(seen["locator"], []).append(asset["id"])
     lines = ["  raw output at the planted places:"]
     for locator, assets in places.items():
-        name = locator.rsplit("/", 1)[-1]
+        name = locator.partition("#")[0].rsplit("/", 1)[-1]
         hits = [c for c in components if name in c]
         lines.append(f"  -- {locator} ({', '.join(assets)}): {len(hits)} component(s) name {name!r}")
         for hit in hits[:max(per_asset, len(assets))]:

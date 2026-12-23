@@ -189,3 +189,37 @@ def test_a_placeless_finding_does_not_count_when_the_tool_places_its_other_findi
     assert result["exact"] == [] and result["found"] == []
     assert len(result["missed"]) == 5
     assert result["elsewhere"] == 1
+
+
+def test_a_tool_may_name_the_entry_of_a_file():
+    # cdxgen 13.11.0 on k8s-secret-pem: the certificate of the Secret, at the entry it read. Its documentation
+    # says that tls.key is never read, so the key of the same file is not credited with the certificate.
+    case = load_case("k8s-secret-pem")
+    doc = {"tool": "example", "version": "0", "case": "k8s-secret-pem", "vantages": ["filesystem"], "findings": [
+        {"algorithm": "RSA-3072", "parameter": "3072", "locator": "srv/deploy/tls-secret.yaml#data.tls.crt"}]}
+    result = score(case, doc)
+    assert result["exact"] == ["secret-tls-cert"]
+    assert "secret-tls-key" in result["missed"] and result["elsewhere"] == 0
+
+    # a tool that names the file alone is judged as before
+    doc["findings"][0]["locator"] = "/scan/srv/deploy/tls-secret.yaml"
+    assert sorted(score(case, doc)["exact"]) == ["secret-tls-cert", "secret-tls-key"]
+
+    # an entry the truth does not name does not hide the file
+    doc["findings"][0] = {"algorithm": "Ed25519", "locator": "srv/deploy/signing-secret.yaml#stringData.signing.key"}
+    assert score(case, doc)["exact"] == ["stringdata-signing-key"]
+
+
+def test_a_file_named_without_its_entry_is_judged_by_all_it_holds():
+    # an EC key and an RSA certificate in one Secret; the tool names the file and RSA, which is right about the
+    # file, so the key is noticed and not wrong
+    def asset(name, kind, algorithm, parameter, entry):
+        return {"id": name, "kind": kind, "algorithm": algorithm, "parameter": parameter, "quantum_vulnerable": True,
+                "seen_from": [{"vantage": "filesystem", "locator": f"/srv/tls.yaml#data.{entry}"}]}
+
+    case = {"id": "example", "assets": [
+        asset("key", "key", "EC", "P-256", "tls.key"), asset("cert", "certificate", "RSA", "3072", "tls.crt")]}
+    doc = {"tool": "example", "version": "0", "case": "example", "vantages": ["filesystem"],
+           "findings": [{"algorithm": "RSA", "locator": "srv/tls.yaml"}]}
+    result = score(case, doc)
+    assert result["found"] == ["cert"] and result["noticed"] == ["key"] and result["wrong"] == []

@@ -19,7 +19,7 @@ assets:
     note: data/tls.key, base64 of a PKCS#8 PEM key.
     seen_from:
       - vantage: filesystem
-        locator: /srv/deploy/tls-secret.yaml
+        locator: /srv/deploy/tls-secret.yaml#data.tls.key
   - id: secret-tls-cert
     kind: certificate
     algorithm: RSA
@@ -28,7 +28,7 @@ assets:
     note: data/tls.crt, base64 of a PEM certificate. Self-signed, sha256WithRSAEncryption.
     seen_from:
       - vantage: filesystem
-        locator: /srv/deploy/tls-secret.yaml
+        locator: /srv/deploy/tls-secret.yaml#data.tls.crt
   - id: kubeconfig-client-key
     kind: key
     algorithm: EC
