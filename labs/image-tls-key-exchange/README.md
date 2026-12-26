@@ -116,6 +116,12 @@ Seven of the 15 controls are right for another reason than the BOM gives. Five s
 file decides: `ubi10-httpd`, `ubi10-nginx`, `ubi9-nginx-policy-pq`, `ubi9-nginx-http-hybrid` and
 `ubi9-httpd-file-hybrid`. The two with HAProxy have the constant `haproxy@classical`.
 
+## Result on the fix
+
+The maintainer's [#5232](https://github.com/cdxgen/cdxgen/pull/5232) at 0b54aaa, 26 December 2026: 26 servers right. For the 14
+servers where another file decides, the new property `effectiveFrom` names that file, and the source fits for all 26. The
+[report](results/2026-12-26-cdxgen-5232/README.md) has the same table.
+
 ## Without the lab
 
 The first finding, on Red Hat's image as published:
@@ -151,7 +157,7 @@ jq -r '.components[] | select(.cryptoProperties.protocolProperties.type == "tls"
 - Other programs of an image are not started. Not every one loads `openssl.cnf`.
 - HAProxy's own packages, which are built with AWS-LC, and the official `haproxy` image are not in the lab.
 - Run on Linux x86_64 only.
-- No image is marked open in the manifest yet, because an open case needs the number of its issue.
+- No image is marked open in the manifest: [#5231](https://github.com/cdxgen/cdxgen/issues/5231) has all eleven, and #5232 fixes them.
 
 ## Safety and licence
 

@@ -212,7 +212,9 @@ names fewer certificates when its trustinspector plugin is installed.
 `labs/kubernetes-lists` asks whether cdxgen finds the certificate of a TLS
 Secret that is an item of a Kubernetes list. `labs/image-tls-key-exchange`
 asks whether cdxgen states the key exchange that the TLS server in a container
-image uses. A lab brings its own generator, oracle, controls and raw results.
+image uses. `labs/python-cryptography` asks whether cdxgen names the algorithms
+that a Python program uses through the library cryptography. A lab brings its
+own generator, oracle, controls and raw results.
 
 ## What v0 does not do
 

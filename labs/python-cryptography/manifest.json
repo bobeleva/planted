@@ -1,0 +1,3652 @@
+{
+ "about": "Small programs that use one algorithm of the Python library cryptography. expect.algorithm is the algorithm that the program uses. A CBOM must name it at the file of the program, in whatever way the program imports it, and must not name one that the program does not use. uses.py says which names count. A control uses none. sha256 is the digest of the file.",
+ "authors": [
+  {
+   "name": "Anastasia Bobeleva",
+   "github": "bobeleva"
+  }
+ ],
+ "license": "Apache-2.0",
+ "generator": {
+  "command": "python generate.py"
+ },
+ "oracles": [
+  {
+   "name": "pycryptodome",
+   "version": "4.8.0"
+  },
+  {
+   "name": "kyber-py",
+   "version": "1.2.0"
+  },
+  {
+   "name": "dilithium-py",
+   "version": "1.5.1"
+  },
+  {
+   "name": "argon2-cffi",
+   "version": "25.1.0"
+  }
+ ],
+ "axes": {
+  "algorithm": [
+   "x25519",
+   "x448",
+   "ecdh-p256",
+   "ffdhe2048",
+   "mlkem768",
+   "ed25519",
+   "ed448",
+   "ecdsa-p384",
+   "rsa-pss",
+   "dsa",
+   "mldsa65",
+   "rsa-oaep",
+   "aes256-gcm",
+   "aes256-cbc",
+   "aes256-ctr",
+   "chacha20",
+   "tripledes",
+   "aesgcm",
+   "aesccm",
+   "aesocb3",
+   "chacha20poly1305",
+   "fernet",
+   "sha256",
+   "sha3-256",
+   "blake2b",
+   "sha1",
+   "md5",
+   "hmac-sha256",
+   "aes-cmac",
+   "poly1305",
+   "hkdf",
+   "pbkdf2",
+   "scrypt",
+   "argon2id"
+  ],
+  "way": [
+   "name",
+   "module",
+   "full",
+   "module_alias",
+   "alias",
+   "assigned"
+  ]
+ },
+ "cases": [
+  {
+   "file": "out/app/x25519/name.py",
+   "sha256": "d5fa8d7177cb59a40c18a5034dbe6569dfb64d0635dcf5e84c7239fd52908be2",
+   "axes": {
+    "algorithm": "x25519",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "X25519"
+   },
+   "oracle": {
+    "oracle.py": [
+     "X25519"
+    ]
+   }
+  },
+  {
+   "file": "out/app/x25519/module.py",
+   "sha256": "05b0744a0959fab55caf155622a1955a93bac92ebb5ec58a78839ac14e3ad4da",
+   "axes": {
+    "algorithm": "x25519",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "X25519"
+   },
+   "oracle": {
+    "oracle.py": [
+     "X25519"
+    ]
+   }
+  },
+  {
+   "file": "out/app/x25519/full.py",
+   "sha256": "2d1aa5560b229de8eef5794107e451cd8cad91e6da10f5d064afbb3be398a5bc",
+   "axes": {
+    "algorithm": "x25519",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "X25519"
+   },
+   "oracle": {
+    "oracle.py": [
+     "X25519"
+    ]
+   }
+  },
+  {
+   "file": "out/app/x25519/module_alias.py",
+   "sha256": "0e31a530eebf202a2f746340d994eb2f7920209343d7c8d493b1d0c179911216",
+   "axes": {
+    "algorithm": "x25519",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "X25519"
+   },
+   "oracle": {
+    "oracle.py": [
+     "X25519"
+    ]
+   }
+  },
+  {
+   "file": "out/app/x25519/alias.py",
+   "sha256": "19185d0176178c15bb39f6e2541cf5c24d17255fe5582ed76fff043934b00fde",
+   "axes": {
+    "algorithm": "x25519",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "X25519"
+   },
+   "oracle": {
+    "oracle.py": [
+     "X25519"
+    ]
+   }
+  },
+  {
+   "file": "out/app/x25519/assigned.py",
+   "sha256": "e709cd9f6a2abdfa109ed2321ff2852d062362a3aa011ed142f2a151bd6c8e29",
+   "axes": {
+    "algorithm": "x25519",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "X25519"
+   },
+   "oracle": {
+    "oracle.py": [
+     "X25519"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/x448/name.py",
+   "sha256": "f7182e2f204d1233905e3578e3f7821c8b54789cff3a3531087bf802ec4db47e",
+   "axes": {
+    "algorithm": "x448",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "X448"
+   },
+   "oracle": {
+    "oracle.py": [
+     "X448"
+    ]
+   }
+  },
+  {
+   "file": "out/app/x448/module.py",
+   "sha256": "c5f98a202d9ee601369f742cf95c27de005c1fe7e51e9504dff79484b0690015",
+   "axes": {
+    "algorithm": "x448",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "X448"
+   },
+   "oracle": {
+    "oracle.py": [
+     "X448"
+    ]
+   }
+  },
+  {
+   "file": "out/app/x448/full.py",
+   "sha256": "87e15096f69484a2de44fa4c59a1956f84dab327523bb9f78028d49f8bebb864",
+   "axes": {
+    "algorithm": "x448",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "X448"
+   },
+   "oracle": {
+    "oracle.py": [
+     "X448"
+    ]
+   }
+  },
+  {
+   "file": "out/app/x448/module_alias.py",
+   "sha256": "d9c9953cb7346ffdf1c0ec400edcddc2e47a59933196a8119e2d7fab2447a701",
+   "axes": {
+    "algorithm": "x448",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "X448"
+   },
+   "oracle": {
+    "oracle.py": [
+     "X448"
+    ]
+   }
+  },
+  {
+   "file": "out/app/x448/alias.py",
+   "sha256": "a4ccc15dc794d1ee0a740d11689c62bb7dc430f5679f5e2ce7c0add0f600c0de",
+   "axes": {
+    "algorithm": "x448",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "X448"
+   },
+   "oracle": {
+    "oracle.py": [
+     "X448"
+    ]
+   }
+  },
+  {
+   "file": "out/app/x448/assigned.py",
+   "sha256": "707d413a9c239e9836b847cdf6df7b894f7543600614d16bf36763335e7d8c3a",
+   "axes": {
+    "algorithm": "x448",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "X448"
+   },
+   "oracle": {
+    "oracle.py": [
+     "X448"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/ecdh-p256/name.py",
+   "sha256": "ad66ab73dd046f58ee3d313f6d40883b39db1e5d2e23e74749d5b25935275a56",
+   "axes": {
+    "algorithm": "ecdh-p256",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "ECDH P-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ECDH P-256"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/ecdh-p256/module.py",
+   "sha256": "25d11ec5f066d685062e9512582f34e406e4b757e4c8a5e6f8463aa35ec7fcc0",
+   "axes": {
+    "algorithm": "ecdh-p256",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "ECDH P-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ECDH P-256"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/ecdh-p256/full.py",
+   "sha256": "ac7c0d199a9f97164304bd98a3bb19ec0a5e1ede710611cc5e3a92f07d779bf5",
+   "axes": {
+    "algorithm": "ecdh-p256",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "ECDH P-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ECDH P-256"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/ecdh-p256/module_alias.py",
+   "sha256": "689e3bcba5d7b57e6c253c1e83552fa314aca595433e6244c6da3cedbc0121b4",
+   "axes": {
+    "algorithm": "ecdh-p256",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "ECDH P-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ECDH P-256"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/ecdh-p256/alias.py",
+   "sha256": "a58c13a32909756b11171d89b875d48731345285043e21dd18ebdffb8cf03feb",
+   "axes": {
+    "algorithm": "ecdh-p256",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "ECDH P-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ECDH P-256"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/ecdh-p256/assigned.py",
+   "sha256": "8a1e6374110770713c2a601f2312244b083d6be1b14edbd6f967800d328cba3a",
+   "axes": {
+    "algorithm": "ecdh-p256",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "ECDH P-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ECDH P-256"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/ffdhe2048/name.py",
+   "sha256": "a074ebb7326068c0f4370a992d016606c079c2c37f650a9d5e4b6d6ce36f27e2",
+   "axes": {
+    "algorithm": "ffdhe2048",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "DH 2048"
+   },
+   "oracle": {
+    "oracle.py": [
+     "DH 2048"
+    ]
+   }
+  },
+  {
+   "file": "out/app/ffdhe2048/module.py",
+   "sha256": "5ac447c7cf895436e7fc4b34bf0d644de3865d10f2fc84d6e85e14c7e814409c",
+   "axes": {
+    "algorithm": "ffdhe2048",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "DH 2048"
+   },
+   "oracle": {
+    "oracle.py": [
+     "DH 2048"
+    ]
+   }
+  },
+  {
+   "file": "out/app/ffdhe2048/full.py",
+   "sha256": "27445afe0317e6c18fe67ceb70fefa4783342b3a1805c55c5a709ff61935bda7",
+   "axes": {
+    "algorithm": "ffdhe2048",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "DH 2048"
+   },
+   "oracle": {
+    "oracle.py": [
+     "DH 2048"
+    ]
+   }
+  },
+  {
+   "file": "out/app/ffdhe2048/module_alias.py",
+   "sha256": "b5735d91e660536cb4369ba9921a7129306b554ad5063491a204bb911448d129",
+   "axes": {
+    "algorithm": "ffdhe2048",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "DH 2048"
+   },
+   "oracle": {
+    "oracle.py": [
+     "DH 2048"
+    ]
+   }
+  },
+  {
+   "file": "out/app/ffdhe2048/alias.py",
+   "sha256": "ed3b02a4799bb5eefe09393969769760ecf385a75bab5800b32514a4fa7a968d",
+   "axes": {
+    "algorithm": "ffdhe2048",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "DH 2048"
+   },
+   "oracle": {
+    "oracle.py": [
+     "DH 2048"
+    ]
+   }
+  },
+  {
+   "file": "out/app/ffdhe2048/assigned.py",
+   "sha256": "f3f5a1bb8f9f26aeeff8ba6a08a45809af633ceb7633dafd5848e83f1193ea7d",
+   "axes": {
+    "algorithm": "ffdhe2048",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "DH 2048"
+   },
+   "oracle": {
+    "oracle.py": [
+     "DH 2048"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/mlkem768/name.py",
+   "sha256": "98c878682980627e9f07dd7eb0a95cad615d00c646e488c6d01d5ff4a229e5e6",
+   "axes": {
+    "algorithm": "mlkem768",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "ML-KEM-768"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ML-KEM-768"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/mlkem768/module.py",
+   "sha256": "bd064590d49f9c73ae203772af753352c915643cb03742d7c99f80909b993897",
+   "axes": {
+    "algorithm": "mlkem768",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "ML-KEM-768"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ML-KEM-768"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/mlkem768/full.py",
+   "sha256": "e2d36211bca83f8b86246f836c52fc2fbaf89ebc88752cebbb8d20627761269f",
+   "axes": {
+    "algorithm": "mlkem768",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "ML-KEM-768"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ML-KEM-768"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/mlkem768/module_alias.py",
+   "sha256": "2f57ee411f6ac600ae96a8dfc2dbc731bf2e798548c7d0b18b2e8679aa83f2e1",
+   "axes": {
+    "algorithm": "mlkem768",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "ML-KEM-768"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ML-KEM-768"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/mlkem768/alias.py",
+   "sha256": "3aa613620cf7b7c6f87d74c62dab2ec16c4c1c32f0f9ea0624c5c745d5eac193",
+   "axes": {
+    "algorithm": "mlkem768",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "ML-KEM-768"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ML-KEM-768"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/mlkem768/assigned.py",
+   "sha256": "3eee7ee7a5ad53969851ba80059e64f6fab350bbc231176bfeaeb4cb5089b250",
+   "axes": {
+    "algorithm": "mlkem768",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "ML-KEM-768"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ML-KEM-768"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/ed25519/name.py",
+   "sha256": "b4e46ec131f814d8f346821e3e21b6c128399cbad68e78ea17302921814a615b",
+   "axes": {
+    "algorithm": "ed25519",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "Ed25519"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Ed25519"
+    ]
+   }
+  },
+  {
+   "file": "out/app/ed25519/module.py",
+   "sha256": "0bbb66b6e2700c28bc99f6106501cb6e5656a300ba23e8833f655c6827d890fb",
+   "axes": {
+    "algorithm": "ed25519",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "Ed25519"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Ed25519"
+    ]
+   }
+  },
+  {
+   "file": "out/app/ed25519/full.py",
+   "sha256": "6f4363f150a8c3e5523c6f01fa26ee6c186ef336e115c8f08936663901192587",
+   "axes": {
+    "algorithm": "ed25519",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "Ed25519"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Ed25519"
+    ]
+   }
+  },
+  {
+   "file": "out/app/ed25519/module_alias.py",
+   "sha256": "a7d699e5cbe4871f76bc8ae0548d0bfb84cfd4b5cf5958a630243bc357afa4d9",
+   "axes": {
+    "algorithm": "ed25519",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "Ed25519"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Ed25519"
+    ]
+   }
+  },
+  {
+   "file": "out/app/ed25519/alias.py",
+   "sha256": "933647a7fd963402650276938bc46a957559a074521f37be942faf05b5a72872",
+   "axes": {
+    "algorithm": "ed25519",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "Ed25519"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Ed25519"
+    ]
+   }
+  },
+  {
+   "file": "out/app/ed25519/assigned.py",
+   "sha256": "e312db1726913df73e96f574da1175ca278b6962d3c39f289fbf74b5ea71b5b6",
+   "axes": {
+    "algorithm": "ed25519",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "Ed25519"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Ed25519"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/ed448/name.py",
+   "sha256": "245f12c2e0a36ef4db1b01c8c0b36aca27f5f196dc9d73905496d50b138526d0",
+   "axes": {
+    "algorithm": "ed448",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "Ed448"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Ed448"
+    ]
+   }
+  },
+  {
+   "file": "out/app/ed448/module.py",
+   "sha256": "da656f0bdc37664ae7b10b261ebaf9ed3e71ca94fb79ba361f18c550f08b815a",
+   "axes": {
+    "algorithm": "ed448",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "Ed448"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Ed448"
+    ]
+   }
+  },
+  {
+   "file": "out/app/ed448/full.py",
+   "sha256": "bf123ec09419de681273e65a4cd33d3dc87526383e6e0c0a9c2f3e11e863cfa0",
+   "axes": {
+    "algorithm": "ed448",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "Ed448"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Ed448"
+    ]
+   }
+  },
+  {
+   "file": "out/app/ed448/module_alias.py",
+   "sha256": "9fd38523674aa57b4c40424b9fd65485ea28351f8097d039796fccba89de7187",
+   "axes": {
+    "algorithm": "ed448",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "Ed448"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Ed448"
+    ]
+   }
+  },
+  {
+   "file": "out/app/ed448/alias.py",
+   "sha256": "4d8f8a77132a600b364058d60f166d8278c9feda23482242e5a1f6d5043c0ed9",
+   "axes": {
+    "algorithm": "ed448",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "Ed448"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Ed448"
+    ]
+   }
+  },
+  {
+   "file": "out/app/ed448/assigned.py",
+   "sha256": "225111a67f4271789ee089c9daef511d69c3e594780783a44e6e1af08fc5928c",
+   "axes": {
+    "algorithm": "ed448",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "Ed448"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Ed448"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/ecdsa-p384/name.py",
+   "sha256": "ee6d031cd0a438287fc572217cfbfcbfcaad614095a68b2f0de639b5126f0697",
+   "axes": {
+    "algorithm": "ecdsa-p384",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "ECDSA P-384"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ECDSA P-384"
+    ]
+   }
+  },
+  {
+   "file": "out/app/ecdsa-p384/module.py",
+   "sha256": "8cf323a5fb433eb224b8cc87a67765af6f2554db0595fc0e4ae9b50afc942608",
+   "axes": {
+    "algorithm": "ecdsa-p384",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "ECDSA P-384"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ECDSA P-384"
+    ]
+   }
+  },
+  {
+   "file": "out/app/ecdsa-p384/full.py",
+   "sha256": "c3acebb8a4f515adb4684aae1f11c1f1dcf28efaedf1d5f49da0b345b3faa778",
+   "axes": {
+    "algorithm": "ecdsa-p384",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "ECDSA P-384"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ECDSA P-384"
+    ]
+   }
+  },
+  {
+   "file": "out/app/ecdsa-p384/module_alias.py",
+   "sha256": "6d7dc45dfcf4888bfe0a7010122fe3dcddf341d4246254901e2ca9b2ea76c007",
+   "axes": {
+    "algorithm": "ecdsa-p384",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "ECDSA P-384"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ECDSA P-384"
+    ]
+   }
+  },
+  {
+   "file": "out/app/ecdsa-p384/alias.py",
+   "sha256": "eaa0eb74b93fd12c8185c383166d3ee04058fc92d8aa0827dcfdd4af7caab255",
+   "axes": {
+    "algorithm": "ecdsa-p384",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "ECDSA P-384"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ECDSA P-384"
+    ]
+   }
+  },
+  {
+   "file": "out/app/ecdsa-p384/assigned.py",
+   "sha256": "321d932bdb64fd2dce6a0d73b7323f6b96fe3b7fb77fba98ad1af65046e34f91",
+   "axes": {
+    "algorithm": "ecdsa-p384",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "ECDSA P-384"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ECDSA P-384"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/rsa-pss/name.py",
+   "sha256": "0c46502ac540447587cad3736d669f2dfd525c72f64f58ef61d4ff295954266e",
+   "axes": {
+    "algorithm": "rsa-pss",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "RSA-PSS 3072"
+   },
+   "oracle": {
+    "oracle.py": [
+     "RSA-PSS 3072"
+    ]
+   }
+  },
+  {
+   "file": "out/app/rsa-pss/module.py",
+   "sha256": "d54ef1aa99881f5a067f8fb6aa24f9ae26d48e2a95db247daaa885f9f447b322",
+   "axes": {
+    "algorithm": "rsa-pss",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "RSA-PSS 3072"
+   },
+   "oracle": {
+    "oracle.py": [
+     "RSA-PSS 3072"
+    ]
+   }
+  },
+  {
+   "file": "out/app/rsa-pss/full.py",
+   "sha256": "aa68715d19654c6a2bcaf1fe06df4cc55a99d0c845ee79e70b61b067c1a5f598",
+   "axes": {
+    "algorithm": "rsa-pss",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "RSA-PSS 3072"
+   },
+   "oracle": {
+    "oracle.py": [
+     "RSA-PSS 3072"
+    ]
+   }
+  },
+  {
+   "file": "out/app/rsa-pss/module_alias.py",
+   "sha256": "f7dc64c82376c011e6590e2ef8b4e1b899ee94bacb944702f49f640019f5010b",
+   "axes": {
+    "algorithm": "rsa-pss",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "RSA-PSS 3072"
+   },
+   "oracle": {
+    "oracle.py": [
+     "RSA-PSS 3072"
+    ]
+   }
+  },
+  {
+   "file": "out/app/rsa-pss/alias.py",
+   "sha256": "7aafaffb07dbd7871ea4ed79fd0fede1496d3eb589d120240b28d434205345cf",
+   "axes": {
+    "algorithm": "rsa-pss",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "RSA-PSS 3072"
+   },
+   "oracle": {
+    "oracle.py": [
+     "RSA-PSS 3072"
+    ]
+   }
+  },
+  {
+   "file": "out/app/rsa-pss/assigned.py",
+   "sha256": "04403e73abe0a448422260e6ac320a90b5912fa659ea87122266e3e5846b41a1",
+   "axes": {
+    "algorithm": "rsa-pss",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "RSA-PSS 3072"
+   },
+   "oracle": {
+    "oracle.py": [
+     "RSA-PSS 3072"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/dsa/name.py",
+   "sha256": "ba3dee03a1d22befff71b6a3ce90516b8ea95343c3e4d5e5f910020d9c36a146",
+   "axes": {
+    "algorithm": "dsa",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "DSA 2048"
+   },
+   "oracle": {
+    "oracle.py": [
+     "DSA 2048"
+    ]
+   }
+  },
+  {
+   "file": "out/app/dsa/module.py",
+   "sha256": "698e98f00e99300825cf1b3f6ae6e132c5162718321d9cb1565ed52a90c727a1",
+   "axes": {
+    "algorithm": "dsa",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "DSA 2048"
+   },
+   "oracle": {
+    "oracle.py": [
+     "DSA 2048"
+    ]
+   }
+  },
+  {
+   "file": "out/app/dsa/full.py",
+   "sha256": "18f03014cd143a5fa9b7640ea70a07964bb3356845241c33a890b00c52499005",
+   "axes": {
+    "algorithm": "dsa",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "DSA 2048"
+   },
+   "oracle": {
+    "oracle.py": [
+     "DSA 2048"
+    ]
+   }
+  },
+  {
+   "file": "out/app/dsa/module_alias.py",
+   "sha256": "0c83cebbbbc10d793e7ffc4e59527d04ee2330ef257f0fdbb76d154364d410f7",
+   "axes": {
+    "algorithm": "dsa",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "DSA 2048"
+   },
+   "oracle": {
+    "oracle.py": [
+     "DSA 2048"
+    ]
+   }
+  },
+  {
+   "file": "out/app/dsa/alias.py",
+   "sha256": "b857553546c95d23196d9c355565859f84a7f849e6a19047594f363dc3f5003c",
+   "axes": {
+    "algorithm": "dsa",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "DSA 2048"
+   },
+   "oracle": {
+    "oracle.py": [
+     "DSA 2048"
+    ]
+   }
+  },
+  {
+   "file": "out/app/dsa/assigned.py",
+   "sha256": "9aa9f58b813325db674a54475a3071040fe3d4c0b5ba91aff50adebf4ab91c22",
+   "axes": {
+    "algorithm": "dsa",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "DSA 2048"
+   },
+   "oracle": {
+    "oracle.py": [
+     "DSA 2048"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/mldsa65/name.py",
+   "sha256": "b7b45650db8a34e198f14a3d63e9d7c0e330c39b3992a909e5a8d07712eaedee",
+   "axes": {
+    "algorithm": "mldsa65",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "ML-DSA-65"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ML-DSA-65"
+    ]
+   }
+  },
+  {
+   "file": "out/app/mldsa65/module.py",
+   "sha256": "d374ed3b17ebfbcb04e43ab8b032dc24fe903d49e0c5fb35b3749fc5a7221dd8",
+   "axes": {
+    "algorithm": "mldsa65",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "ML-DSA-65"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ML-DSA-65"
+    ]
+   }
+  },
+  {
+   "file": "out/app/mldsa65/full.py",
+   "sha256": "5b4849e5aaad6fbc1389544eb0f02691c151155c5fb426a2bcbc199bf51c120c",
+   "axes": {
+    "algorithm": "mldsa65",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "ML-DSA-65"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ML-DSA-65"
+    ]
+   }
+  },
+  {
+   "file": "out/app/mldsa65/module_alias.py",
+   "sha256": "9cf0b56cead0362ec118a38a9e2d6d64649bb43a61edbbc4b86c9bbc41ce6f08",
+   "axes": {
+    "algorithm": "mldsa65",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "ML-DSA-65"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ML-DSA-65"
+    ]
+   }
+  },
+  {
+   "file": "out/app/mldsa65/alias.py",
+   "sha256": "50f014b2f96d5a1b2ca5234df080be45d0a0c267fa483689dfc29ecffd952cf9",
+   "axes": {
+    "algorithm": "mldsa65",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "ML-DSA-65"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ML-DSA-65"
+    ]
+   }
+  },
+  {
+   "file": "out/app/mldsa65/assigned.py",
+   "sha256": "89add5b920a87a1120d938f99d9832e3fd841478ca7f9b915b45f4cda6ebe0b2",
+   "axes": {
+    "algorithm": "mldsa65",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "ML-DSA-65"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ML-DSA-65"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/rsa-oaep/name.py",
+   "sha256": "d12f7ffa6224e5999c152712dcb2aa35a39f379ef5c0a239032ead5aa831cc4e",
+   "axes": {
+    "algorithm": "rsa-oaep",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "RSA-OAEP 3072"
+   },
+   "oracle": {
+    "oracle.py": [
+     "RSA-OAEP 3072"
+    ]
+   }
+  },
+  {
+   "file": "out/app/rsa-oaep/module.py",
+   "sha256": "b03b4fec71f279c3ac9cda78f0db1424ca140fdd405607c7c7de8b7bfc4932e0",
+   "axes": {
+    "algorithm": "rsa-oaep",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "RSA-OAEP 3072"
+   },
+   "oracle": {
+    "oracle.py": [
+     "RSA-OAEP 3072"
+    ]
+   }
+  },
+  {
+   "file": "out/app/rsa-oaep/full.py",
+   "sha256": "2417cd706e18198b97333a97bbffb91f85bfbddad4aa3dbcb0607982223fdb94",
+   "axes": {
+    "algorithm": "rsa-oaep",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "RSA-OAEP 3072"
+   },
+   "oracle": {
+    "oracle.py": [
+     "RSA-OAEP 3072"
+    ]
+   }
+  },
+  {
+   "file": "out/app/rsa-oaep/module_alias.py",
+   "sha256": "3f0541d166efa453561b2207d782017a3f0612bbcdfc512bc25aed06a5883a66",
+   "axes": {
+    "algorithm": "rsa-oaep",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "RSA-OAEP 3072"
+   },
+   "oracle": {
+    "oracle.py": [
+     "RSA-OAEP 3072"
+    ]
+   }
+  },
+  {
+   "file": "out/app/rsa-oaep/alias.py",
+   "sha256": "3e2ea3166ff650b6300d99b8c34df61c18984e6746aa782d6bd34c95b3e7d071",
+   "axes": {
+    "algorithm": "rsa-oaep",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "RSA-OAEP 3072"
+   },
+   "oracle": {
+    "oracle.py": [
+     "RSA-OAEP 3072"
+    ]
+   }
+  },
+  {
+   "file": "out/app/rsa-oaep/assigned.py",
+   "sha256": "e7ba4a087abfe9d178453e8073d1f523751f7ad0c82a3a08fe9b9ba6b6df3301",
+   "axes": {
+    "algorithm": "rsa-oaep",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "RSA-OAEP 3072"
+   },
+   "oracle": {
+    "oracle.py": [
+     "RSA-OAEP 3072"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/aes256-gcm/name.py",
+   "sha256": "160ec185d0ce425aa794d349c951f7ec9647cbacba01b723e6678bff6913ad3b",
+   "axes": {
+    "algorithm": "aes256-gcm",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "AES-256-GCM"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-GCM"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aes256-gcm/module.py",
+   "sha256": "21bf404144b866cd8a03d219295ed1c567ddb48c67b9f3bfecec9d4a8ffc2f08",
+   "axes": {
+    "algorithm": "aes256-gcm",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "AES-256-GCM"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-GCM"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aes256-gcm/full.py",
+   "sha256": "4d44e01a535c3ae9dd6ffbfd459db29a895db85779e6cf05aa30c30e3e4a6ad8",
+   "axes": {
+    "algorithm": "aes256-gcm",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "AES-256-GCM"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-GCM"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aes256-gcm/module_alias.py",
+   "sha256": "e00162e1a38241b0de1a65bb451aca6fed2ce4feb162e1716d25003f5850e0ed",
+   "axes": {
+    "algorithm": "aes256-gcm",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "AES-256-GCM"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-GCM"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aes256-gcm/alias.py",
+   "sha256": "3e4401de4aaf8026d8da869b8bdb75f1cda0fe1597fd9d608d57442fdb4abccd",
+   "axes": {
+    "algorithm": "aes256-gcm",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "AES-256-GCM"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-GCM"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aes256-gcm/assigned.py",
+   "sha256": "d3ace61a9fd3a67cd2c1d68974acab49dabe2a75a4a5e12d099c60a5c732abf3",
+   "axes": {
+    "algorithm": "aes256-gcm",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "AES-256-GCM"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-GCM"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/aes256-cbc/name.py",
+   "sha256": "ddb5775f2548f48155fc4c2251c8a73d76ff9f610c0473a5a215f7d8785eb730",
+   "axes": {
+    "algorithm": "aes256-cbc",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "AES-256-CBC"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CBC"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aes256-cbc/module.py",
+   "sha256": "9b0b941f04493c17b64dce821f48135293615e210651ef3d97fca25e7e6d3805",
+   "axes": {
+    "algorithm": "aes256-cbc",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "AES-256-CBC"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CBC"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aes256-cbc/full.py",
+   "sha256": "f24619f823169b1dc1d03fceb0956d5bdc4a9c62c0da6aed55fcbaebdd3c260c",
+   "axes": {
+    "algorithm": "aes256-cbc",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "AES-256-CBC"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CBC"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aes256-cbc/module_alias.py",
+   "sha256": "4f908194393ce6bb990dc5b0556c0052c37092e513f267a6a953910e55d43b0a",
+   "axes": {
+    "algorithm": "aes256-cbc",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "AES-256-CBC"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CBC"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aes256-cbc/alias.py",
+   "sha256": "b170c051607d4e87ebec898d7124caef895dd01a1c2e206f990cd4179d24af69",
+   "axes": {
+    "algorithm": "aes256-cbc",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "AES-256-CBC"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CBC"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aes256-cbc/assigned.py",
+   "sha256": "1f65a538d45334c3a2c1d30adf715142e52405d7054f5da050b9d1d7088ff75e",
+   "axes": {
+    "algorithm": "aes256-cbc",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "AES-256-CBC"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CBC"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/aes256-ctr/name.py",
+   "sha256": "bd3a9d66888ecffda32819c1b5c9503df2e271afa77446f9fe413d66edc5ebb8",
+   "axes": {
+    "algorithm": "aes256-ctr",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "AES-256-CTR"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CTR"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aes256-ctr/module.py",
+   "sha256": "061b643178e4b4c230eca3ca9781d7aaaab28c45906ac80777af1e5991752da4",
+   "axes": {
+    "algorithm": "aes256-ctr",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "AES-256-CTR"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CTR"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aes256-ctr/full.py",
+   "sha256": "7fcdc0bfa8d683112661c0003ce8bd4f15fcfb1e6620009ff1dc6956598c57b2",
+   "axes": {
+    "algorithm": "aes256-ctr",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "AES-256-CTR"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CTR"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aes256-ctr/module_alias.py",
+   "sha256": "974d28fb99f8a6f0f2fcb14bb1bca8853837acfd40fd2e4297cec9791751913b",
+   "axes": {
+    "algorithm": "aes256-ctr",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "AES-256-CTR"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CTR"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aes256-ctr/alias.py",
+   "sha256": "6e0afbf5d28470f2e399a70e3a0c2a10bc617cc77f3834ecf237467df37177fe",
+   "axes": {
+    "algorithm": "aes256-ctr",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "AES-256-CTR"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CTR"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aes256-ctr/assigned.py",
+   "sha256": "9901e7f9add4135bd2ae611b4594fa98865d2340fed15bf7983d0b899308d918",
+   "axes": {
+    "algorithm": "aes256-ctr",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "AES-256-CTR"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CTR"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/chacha20/name.py",
+   "sha256": "e9b305f09be83391c0e1416ed3bf6130658965fa01c9321f8489a2ffa3ec5ddb",
+   "axes": {
+    "algorithm": "chacha20",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "ChaCha20"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ChaCha20"
+    ]
+   }
+  },
+  {
+   "file": "out/app/chacha20/module.py",
+   "sha256": "4c4fdbeb5d5508a4f4d6ba937ab3aa150023639a36a103fbd5e6d7ded5a2802f",
+   "axes": {
+    "algorithm": "chacha20",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "ChaCha20"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ChaCha20"
+    ]
+   }
+  },
+  {
+   "file": "out/app/chacha20/full.py",
+   "sha256": "cfede7535376d9fd4180574e2570d391ced5f39bcdcc32e63e048b74dd854785",
+   "axes": {
+    "algorithm": "chacha20",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "ChaCha20"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ChaCha20"
+    ]
+   }
+  },
+  {
+   "file": "out/app/chacha20/module_alias.py",
+   "sha256": "800922dbe022a8c74fc8e23fe31168ef4529c7f991d9ad011fa89908087615a4",
+   "axes": {
+    "algorithm": "chacha20",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "ChaCha20"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ChaCha20"
+    ]
+   }
+  },
+  {
+   "file": "out/app/chacha20/alias.py",
+   "sha256": "251f4620b863b62aee75b79411cfd1a625dab5f1f0645489d796769abbb66d97",
+   "axes": {
+    "algorithm": "chacha20",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "ChaCha20"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ChaCha20"
+    ]
+   }
+  },
+  {
+   "file": "out/app/chacha20/assigned.py",
+   "sha256": "42972ce31bdc4fb9d5f862062d8519cd9c9ea4728f959870ec8e75258b48bcd8",
+   "axes": {
+    "algorithm": "chacha20",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "ChaCha20"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ChaCha20"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/tripledes/name.py",
+   "sha256": "39d903b86670cbbaadbea6c23d0f530f0176354b8689ec5c3ad1a2bd16e8c1cd",
+   "axes": {
+    "algorithm": "tripledes",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "Triple DES"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Triple DES"
+    ]
+   }
+  },
+  {
+   "file": "out/app/tripledes/module.py",
+   "sha256": "3303669ddd04a7c0e7eb390f505c4f817a1081dc5c086950276edd5d6eecb73d",
+   "axes": {
+    "algorithm": "tripledes",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "Triple DES"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Triple DES"
+    ]
+   }
+  },
+  {
+   "file": "out/app/tripledes/full.py",
+   "sha256": "7ca7a975895cfc5dd8b714d8699ebe20059e11835182782f1bc605227bf0391b",
+   "axes": {
+    "algorithm": "tripledes",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "Triple DES"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Triple DES"
+    ]
+   }
+  },
+  {
+   "file": "out/app/tripledes/module_alias.py",
+   "sha256": "7fab6c8ee137e5063716ae1783986c3bb31d69ffd92134455a7ed69d088d92c1",
+   "axes": {
+    "algorithm": "tripledes",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "Triple DES"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Triple DES"
+    ]
+   }
+  },
+  {
+   "file": "out/app/tripledes/alias.py",
+   "sha256": "a8edc59ea22b4c83511c2c9b138ca4c76f44c95033cdafb8c4738b3c4ba23e9a",
+   "axes": {
+    "algorithm": "tripledes",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "Triple DES"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Triple DES"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/tripledes/assigned.py",
+   "sha256": "752031871706d9f669230c66e3c23601df44c7935fcf1ae1aa952bd5f94c3927",
+   "axes": {
+    "algorithm": "tripledes",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "Triple DES"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Triple DES"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/aesgcm/name.py",
+   "sha256": "bb1d82242c8a15c1d2f22c7d393ea038ae0308fd31606f30ab6dbfb7f5bff52c",
+   "axes": {
+    "algorithm": "aesgcm",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "AES-256-GCM"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-GCM"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aesgcm/module.py",
+   "sha256": "4562ff431106c89f33bcb2b66af2d6aa2adda24ce90cdeacacfaf7af84f5b791",
+   "axes": {
+    "algorithm": "aesgcm",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "AES-256-GCM"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-GCM"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aesgcm/full.py",
+   "sha256": "8f009623f9fb5b51f3a2abb18c84d5d7fedb5cf135db249cf53498adffa85e81",
+   "axes": {
+    "algorithm": "aesgcm",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "AES-256-GCM"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-GCM"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aesgcm/module_alias.py",
+   "sha256": "c1ce97f1857751b40c3fd711719d3942bce4c2ae9ee74a47e990d81f56efcc24",
+   "axes": {
+    "algorithm": "aesgcm",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "AES-256-GCM"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-GCM"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aesgcm/alias.py",
+   "sha256": "933e5be174bddacc2dcea686c288d60b9e3ba1c41cea621614ab066726ea3e5b",
+   "axes": {
+    "algorithm": "aesgcm",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "AES-256-GCM"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-GCM"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aesgcm/assigned.py",
+   "sha256": "c1b067e7e65c9a18bc7fb4f1c115797e4574f680cb4b924f8552647f03a40c63",
+   "axes": {
+    "algorithm": "aesgcm",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "AES-256-GCM"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-GCM"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/aesccm/name.py",
+   "sha256": "8d19a5c1bf6c37677fba79c083702e5ce7733769be914cc08fee6910358fe5d0",
+   "axes": {
+    "algorithm": "aesccm",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "AES-256-CCM"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CCM"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aesccm/module.py",
+   "sha256": "078ccfe4fb61664dcc7158ff700f31872cdfe8cb5bea55d9b05b064ebb18d478",
+   "axes": {
+    "algorithm": "aesccm",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "AES-256-CCM"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CCM"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aesccm/full.py",
+   "sha256": "131cace04b4785c76e4216efc5af9e2314e05e16cf5b8deaae33228f652715b5",
+   "axes": {
+    "algorithm": "aesccm",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "AES-256-CCM"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CCM"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aesccm/module_alias.py",
+   "sha256": "21f65b3e60606820d177bee10cacbc16c25fa290d33c75f6eb0c9bbd03cc9beb",
+   "axes": {
+    "algorithm": "aesccm",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "AES-256-CCM"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CCM"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aesccm/alias.py",
+   "sha256": "23fbc4deb5c6fca666267b3b6a9542b50bdd88968478018247e141bf69fda0d7",
+   "axes": {
+    "algorithm": "aesccm",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "AES-256-CCM"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CCM"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aesccm/assigned.py",
+   "sha256": "7e4159c024e0a0418b8c930b052a3fb59668d0daacb63d5ff82d02615791a6b5",
+   "axes": {
+    "algorithm": "aesccm",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "AES-256-CCM"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CCM"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/aesocb3/name.py",
+   "sha256": "0b907251b608e1e44c84fbbda22a57bfd709320fd22458c610117e9f46d719bf",
+   "axes": {
+    "algorithm": "aesocb3",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "AES-256-OCB"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-OCB"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aesocb3/module.py",
+   "sha256": "5c6bdea95e5b0d47bd3cfbe63085bb4f0f802fbd99763713d69647af9306c935",
+   "axes": {
+    "algorithm": "aesocb3",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "AES-256-OCB"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-OCB"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aesocb3/full.py",
+   "sha256": "caa187eb43e6e3f47669d44a4e3db7e96400c2313da5e2ee6473c0b5f952f93d",
+   "axes": {
+    "algorithm": "aesocb3",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "AES-256-OCB"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-OCB"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aesocb3/module_alias.py",
+   "sha256": "cf2fbbc55e1c255ef8c84b64c98e82f3d095b2173876625a93e4459087b90f95",
+   "axes": {
+    "algorithm": "aesocb3",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "AES-256-OCB"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-OCB"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aesocb3/alias.py",
+   "sha256": "5d3f64c35e8186de1e6ce675f3e3ce92b81f913f6c886103a9515a603c4052c2",
+   "axes": {
+    "algorithm": "aesocb3",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "AES-256-OCB"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-OCB"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aesocb3/assigned.py",
+   "sha256": "d14d6faab71b14706c892dc08c50be503dbb6c36d47eef4e40af2bd14a8008d3",
+   "axes": {
+    "algorithm": "aesocb3",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "AES-256-OCB"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-OCB"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/chacha20poly1305/name.py",
+   "sha256": "964a00a6990878d223c376ecfc13239132f3775a5b60ee922286bd022fe3c152",
+   "axes": {
+    "algorithm": "chacha20poly1305",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "ChaCha20-Poly1305"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ChaCha20-Poly1305"
+    ]
+   }
+  },
+  {
+   "file": "out/app/chacha20poly1305/module.py",
+   "sha256": "e14c209ca60e69f7c6cc994d4d6ba6bb2255f3b3c6c6da0a8e8190246a9979e9",
+   "axes": {
+    "algorithm": "chacha20poly1305",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "ChaCha20-Poly1305"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ChaCha20-Poly1305"
+    ]
+   }
+  },
+  {
+   "file": "out/app/chacha20poly1305/full.py",
+   "sha256": "bd4e4f67c0d126f3cf51accdd167c72e5dbc46daa5b8375c2dc214b8e3bbfad6",
+   "axes": {
+    "algorithm": "chacha20poly1305",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "ChaCha20-Poly1305"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ChaCha20-Poly1305"
+    ]
+   }
+  },
+  {
+   "file": "out/app/chacha20poly1305/module_alias.py",
+   "sha256": "471fbf6c1dc582a189a1711a7493a5c58ddf1dffd0a847b2f6d331b88bef8d1e",
+   "axes": {
+    "algorithm": "chacha20poly1305",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "ChaCha20-Poly1305"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ChaCha20-Poly1305"
+    ]
+   }
+  },
+  {
+   "file": "out/app/chacha20poly1305/alias.py",
+   "sha256": "4e2a6d2ff587a0f48f4bc224911c6f2b117de92122d800b850cfe9525b441a3a",
+   "axes": {
+    "algorithm": "chacha20poly1305",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "ChaCha20-Poly1305"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ChaCha20-Poly1305"
+    ]
+   }
+  },
+  {
+   "file": "out/app/chacha20poly1305/assigned.py",
+   "sha256": "58abe76f98543cc6c68383d85851e0f2abb997be154709772f01a660b113bb5e",
+   "axes": {
+    "algorithm": "chacha20poly1305",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "ChaCha20-Poly1305"
+   },
+   "oracle": {
+    "oracle.py": [
+     "ChaCha20-Poly1305"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/fernet/name.py",
+   "sha256": "891ae8e6b88a1e1e8dd42c4c0a3e6982df1a4d77410f1f448dff74a54906c546",
+   "axes": {
+    "algorithm": "fernet",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "Fernet"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Fernet"
+    ]
+   }
+  },
+  {
+   "file": "out/app/fernet/module.py",
+   "sha256": "758b3c6bdd0151b1ee300c6b87ab7acd990f7c751f8e1ce751d53041dd915c23",
+   "axes": {
+    "algorithm": "fernet",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "Fernet"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Fernet"
+    ]
+   }
+  },
+  {
+   "file": "out/app/fernet/full.py",
+   "sha256": "d789de92331967e0e3e05f1580fe75cab24607364859264cd8b72a1ec4e9f6c1",
+   "axes": {
+    "algorithm": "fernet",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "Fernet"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Fernet"
+    ]
+   }
+  },
+  {
+   "file": "out/app/fernet/module_alias.py",
+   "sha256": "3d3379eb7d4c7e7bc3e2d7901a093e7dbdd11fb28c8232e2ac8fe48c982aed36",
+   "axes": {
+    "algorithm": "fernet",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "Fernet"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Fernet"
+    ]
+   }
+  },
+  {
+   "file": "out/app/fernet/alias.py",
+   "sha256": "ac4ac04611db42598e86f12bd7b72d90f93b3a8a6e5c901f9d7b377b6233745a",
+   "axes": {
+    "algorithm": "fernet",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "Fernet"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Fernet"
+    ]
+   }
+  },
+  {
+   "file": "out/app/fernet/assigned.py",
+   "sha256": "270439d839a2b85f0ab3258e8c500da12786bce9ce083d5e6ab91d811474cc39",
+   "axes": {
+    "algorithm": "fernet",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "Fernet"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Fernet"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/sha256/name.py",
+   "sha256": "8fb341fd31c7ad525a1aa2b373cf0d7dc1b7f1a4259085c07864b3a4966be392",
+   "axes": {
+    "algorithm": "sha256",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "SHA-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/sha256/module.py",
+   "sha256": "1ecd13fd5ea49802a8b96ec28271604a9294b95f25f69aff9da2d89408f85448",
+   "axes": {
+    "algorithm": "sha256",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "SHA-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/sha256/full.py",
+   "sha256": "51a8f3cb978255ed6de920f7ee3c53adff66b7eb1bb4a964867ad9c5b35fd662",
+   "axes": {
+    "algorithm": "sha256",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "SHA-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/sha256/module_alias.py",
+   "sha256": "ef25745b8d374ed7e26b9bd3a1da1316ffcb45f734fb1b680434612785482cc0",
+   "axes": {
+    "algorithm": "sha256",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "SHA-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/sha256/alias.py",
+   "sha256": "3e828b0a9408c85a2eba9ea602eeada5a16959cac31f1d98bd238729c3ac7c31",
+   "axes": {
+    "algorithm": "sha256",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "SHA-256"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/sha256/assigned.py",
+   "sha256": "5060b8ecfeca6136ddb17e856bc99a1e9961c5f2d4b54c82ebf1a4563f3da02f",
+   "axes": {
+    "algorithm": "sha256",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "SHA-256"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/sha3-256/name.py",
+   "sha256": "4ef94eb8994acb1c32f621629775962bf6096aa307c798a246540701e3ef3dae",
+   "axes": {
+    "algorithm": "sha3-256",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "SHA3-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "SHA3-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/sha3-256/module.py",
+   "sha256": "3f36fed8a0b9e2f1a5796f0b4065f36d02e3cf86334546564a4d6be74bfd99cb",
+   "axes": {
+    "algorithm": "sha3-256",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "SHA3-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "SHA3-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/sha3-256/full.py",
+   "sha256": "45eb3f27acf2ff6598ecc44f92fa552aae018482f4078c7560e9557d2d3c11fc",
+   "axes": {
+    "algorithm": "sha3-256",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "SHA3-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "SHA3-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/sha3-256/module_alias.py",
+   "sha256": "d0e668f9703a7b4a31ede805037dc4716cf32db731fe86ba42db580feafac1ce",
+   "axes": {
+    "algorithm": "sha3-256",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "SHA3-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "SHA3-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/sha3-256/alias.py",
+   "sha256": "64c91b12d9d8f1ba6f904be4266714c9830d809c2b7e681bcf978d3e9dba1467",
+   "axes": {
+    "algorithm": "sha3-256",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "SHA3-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "SHA3-256"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/sha3-256/assigned.py",
+   "sha256": "63e2a28e3d1365b520484b7ff900173f149b83a2ddd63915e689d7335ce11ff9",
+   "axes": {
+    "algorithm": "sha3-256",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "SHA3-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "SHA3-256"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/blake2b/name.py",
+   "sha256": "a59f96c205e188d243e0f71d7720da621f560b7cea21dcd6bb3a64e6a3a8b3fc",
+   "axes": {
+    "algorithm": "blake2b",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "BLAKE2b"
+   },
+   "oracle": {
+    "oracle.py": [
+     "BLAKE2b"
+    ]
+   }
+  },
+  {
+   "file": "out/app/blake2b/module.py",
+   "sha256": "173ee29fba0677340dcd2be9ba712729960ecd842ad8e7412dad9d8429873b0d",
+   "axes": {
+    "algorithm": "blake2b",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "BLAKE2b"
+   },
+   "oracle": {
+    "oracle.py": [
+     "BLAKE2b"
+    ]
+   }
+  },
+  {
+   "file": "out/app/blake2b/full.py",
+   "sha256": "3a2158c96cc8cae175e65b153cdbae80a1a6e0f3807ceff4fccaf1ee74ffa53a",
+   "axes": {
+    "algorithm": "blake2b",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "BLAKE2b"
+   },
+   "oracle": {
+    "oracle.py": [
+     "BLAKE2b"
+    ]
+   }
+  },
+  {
+   "file": "out/app/blake2b/module_alias.py",
+   "sha256": "b8dea886d27c6c81d985811274ab894dd2f30524dae8c2cfa126241cc444dbf2",
+   "axes": {
+    "algorithm": "blake2b",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "BLAKE2b"
+   },
+   "oracle": {
+    "oracle.py": [
+     "BLAKE2b"
+    ]
+   }
+  },
+  {
+   "file": "out/app/blake2b/alias.py",
+   "sha256": "873d494f4909396f4963099ef9318bcbcb0f19b9ea3350db2a4508bf188e4861",
+   "axes": {
+    "algorithm": "blake2b",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "BLAKE2b"
+   },
+   "oracle": {
+    "oracle.py": [
+     "BLAKE2b"
+    ]
+   }
+  },
+  {
+   "file": "out/app/blake2b/assigned.py",
+   "sha256": "a2fe52c0faea9bf17eb82054d2b9721021beaa7e9c6125d31e20798e142d2ae2",
+   "axes": {
+    "algorithm": "blake2b",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "BLAKE2b"
+   },
+   "oracle": {
+    "oracle.py": [
+     "BLAKE2b"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/sha1/name.py",
+   "sha256": "20c29722ad6a027bbfe253a6ba780e7e1ecc3bc40e022100a8d9dadceda2f09d",
+   "axes": {
+    "algorithm": "sha1",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "SHA-1"
+   },
+   "oracle": {
+    "oracle.py": [
+     "SHA-1"
+    ]
+   }
+  },
+  {
+   "file": "out/app/sha1/module.py",
+   "sha256": "54a01a504232a7971808ce62f4a1c90fb3d53ebd519878cdb87ae28042ddc520",
+   "axes": {
+    "algorithm": "sha1",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "SHA-1"
+   },
+   "oracle": {
+    "oracle.py": [
+     "SHA-1"
+    ]
+   }
+  },
+  {
+   "file": "out/app/sha1/full.py",
+   "sha256": "3ea13b644c66c6600aafb35d48e17238c27d8da9ca88b977d52cfc1ead6dad25",
+   "axes": {
+    "algorithm": "sha1",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "SHA-1"
+   },
+   "oracle": {
+    "oracle.py": [
+     "SHA-1"
+    ]
+   }
+  },
+  {
+   "file": "out/app/sha1/module_alias.py",
+   "sha256": "d418493beaaf7951e7840f709ab8a22af5f8940c64704fc2a063c29f753059a3",
+   "axes": {
+    "algorithm": "sha1",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "SHA-1"
+   },
+   "oracle": {
+    "oracle.py": [
+     "SHA-1"
+    ]
+   }
+  },
+  {
+   "file": "out/app/sha1/alias.py",
+   "sha256": "41cb69e1f7d63e6305ce4da11b9832cade05c0aab1e67a6c1593c1c4f4f0d712",
+   "axes": {
+    "algorithm": "sha1",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "SHA-1"
+   },
+   "oracle": {
+    "oracle.py": [
+     "SHA-1"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/sha1/assigned.py",
+   "sha256": "fecb8c0276bb3ba071f7b445d7663a884a92a1ff18ec203e3f34b4dd733da74c",
+   "axes": {
+    "algorithm": "sha1",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "SHA-1"
+   },
+   "oracle": {
+    "oracle.py": [
+     "SHA-1"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/md5/name.py",
+   "sha256": "e4978522f0e2f0dee363c770bdb77f3ecb9a5755524412614045349e09ff5bf9",
+   "axes": {
+    "algorithm": "md5",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "MD5"
+   },
+   "oracle": {
+    "oracle.py": [
+     "MD5"
+    ]
+   }
+  },
+  {
+   "file": "out/app/md5/module.py",
+   "sha256": "d6e37c50077b60f5f384ab23d1ffac8bb9070f7744984b193ffaee88e3410353",
+   "axes": {
+    "algorithm": "md5",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "MD5"
+   },
+   "oracle": {
+    "oracle.py": [
+     "MD5"
+    ]
+   }
+  },
+  {
+   "file": "out/app/md5/full.py",
+   "sha256": "7aaab049ff9a904093ce8f7816117101aec34301e29195e21b6339244d4a7503",
+   "axes": {
+    "algorithm": "md5",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "MD5"
+   },
+   "oracle": {
+    "oracle.py": [
+     "MD5"
+    ]
+   }
+  },
+  {
+   "file": "out/app/md5/module_alias.py",
+   "sha256": "a3a01f604217b01a9a738478a025e0bc2d0247777e84ec1a7900ff2523cabb9a",
+   "axes": {
+    "algorithm": "md5",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "MD5"
+   },
+   "oracle": {
+    "oracle.py": [
+     "MD5"
+    ]
+   }
+  },
+  {
+   "file": "out/app/md5/alias.py",
+   "sha256": "574ef6879ebfd280a302cbcd73281e8d9242c57531d6bc08de1eeef0ddf215a6",
+   "axes": {
+    "algorithm": "md5",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "MD5"
+   },
+   "oracle": {
+    "oracle.py": [
+     "MD5"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/md5/assigned.py",
+   "sha256": "92b81c6f0316409f6ebcbc0147cbe971bb4b3390b5b4f84cf88f21a7b8c1f23d",
+   "axes": {
+    "algorithm": "md5",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "MD5"
+   },
+   "oracle": {
+    "oracle.py": [
+     "MD5"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/hmac-sha256/name.py",
+   "sha256": "ca1879af96a0636e020bd649a5e98e7be15c4264e796c7e26411a9e63c2c9076",
+   "axes": {
+    "algorithm": "hmac-sha256",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "HMAC-SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "HMAC-SHA-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/hmac-sha256/module.py",
+   "sha256": "bdb693fa07a2aab50d5db943edf55199f8dae81c31fc02606160caefdb815e6e",
+   "axes": {
+    "algorithm": "hmac-sha256",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "HMAC-SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "HMAC-SHA-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/hmac-sha256/full.py",
+   "sha256": "dbb81dfd7a6714553ee7381702191b5e5eacba2d7f8f89ed1768e22dd5fd65d5",
+   "axes": {
+    "algorithm": "hmac-sha256",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "HMAC-SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "HMAC-SHA-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/hmac-sha256/module_alias.py",
+   "sha256": "2f51d5b54296cfc9e2ea02c1c86345cbc24b3d8114adbda0a7325201cd5acde5",
+   "axes": {
+    "algorithm": "hmac-sha256",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "HMAC-SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "HMAC-SHA-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/hmac-sha256/alias.py",
+   "sha256": "744f887ce325ae1cf2971a61864ad07feb76e701098cb4babdc699ea397d34d1",
+   "axes": {
+    "algorithm": "hmac-sha256",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "HMAC-SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "HMAC-SHA-256"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/hmac-sha256/assigned.py",
+   "sha256": "1870ff5b335c160ec504918a18b5ecf3d1483a48120f5c64c4b4b4f46c381528",
+   "axes": {
+    "algorithm": "hmac-sha256",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "HMAC-SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "HMAC-SHA-256"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/aes-cmac/name.py",
+   "sha256": "2cd96ee76f7bc97d217398c39e403216209d08a7db69c549a0428d32e267043f",
+   "axes": {
+    "algorithm": "aes-cmac",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "AES-256-CMAC"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CMAC"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aes-cmac/module.py",
+   "sha256": "d29ae4c2fc54b98482902feba3a0e09ffd0ababcaaa9cd1ea31f7264713abc0a",
+   "axes": {
+    "algorithm": "aes-cmac",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "AES-256-CMAC"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CMAC"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aes-cmac/full.py",
+   "sha256": "266a8ad69b2689ed611b784b463e0959899678fd8d014167b772382ee8e3f898",
+   "axes": {
+    "algorithm": "aes-cmac",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "AES-256-CMAC"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CMAC"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aes-cmac/module_alias.py",
+   "sha256": "91473101d6ebf9a085f89cd143bd75e306ae13c3df2eb9604e44f33bfd15d457",
+   "axes": {
+    "algorithm": "aes-cmac",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "AES-256-CMAC"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CMAC"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aes-cmac/alias.py",
+   "sha256": "fae34eca623e3909662ae75b71dd9b81d39cc63277e72e01e67a7476b148c50f",
+   "axes": {
+    "algorithm": "aes-cmac",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "AES-256-CMAC"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CMAC"
+    ]
+   }
+  },
+  {
+   "file": "out/app/aes-cmac/assigned.py",
+   "sha256": "1aa66fc04f6dc6bef0c4fb459ceccb94722cb8580922696cbcdee2d080b700bd",
+   "axes": {
+    "algorithm": "aes-cmac",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "AES-256-CMAC"
+   },
+   "oracle": {
+    "oracle.py": [
+     "AES-256-CMAC"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/poly1305/name.py",
+   "sha256": "2b4e3ff1a461ecc95ab4a7bc269ed066b431c3fd42b78d40fae12d4fa1bf5ac2",
+   "axes": {
+    "algorithm": "poly1305",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "Poly1305"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Poly1305"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/poly1305/module.py",
+   "sha256": "7a86a4c16635e4affeb5ae3d53d0ef15bc57391d07c629bdb0932046338ec400",
+   "axes": {
+    "algorithm": "poly1305",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "Poly1305"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Poly1305"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/poly1305/full.py",
+   "sha256": "1b34f7b942c1dec731d308e778b9c5b37b672da16ea7bcf036b431bc503a7866",
+   "axes": {
+    "algorithm": "poly1305",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "Poly1305"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Poly1305"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/poly1305/module_alias.py",
+   "sha256": "fb78b486a962e029368a80c71973406c86e929de500603d25d3241b32b75f9d8",
+   "axes": {
+    "algorithm": "poly1305",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "Poly1305"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Poly1305"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/poly1305/alias.py",
+   "sha256": "fb3a6fd82a54bfd720dfde7f6bde320db1e051ce7f161ff799ac1109da863c04",
+   "axes": {
+    "algorithm": "poly1305",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "Poly1305"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Poly1305"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/poly1305/assigned.py",
+   "sha256": "9568e8dd9a7135531f37cdcfc671182c913bc68918f0753a909a86ba3fdb74ab",
+   "axes": {
+    "algorithm": "poly1305",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "Poly1305"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Poly1305"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/hkdf/name.py",
+   "sha256": "b04befe43b79f6988a313f6d846d52e31b556561d4c66b9ac0f911dd12798381",
+   "axes": {
+    "algorithm": "hkdf",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "HKDF-SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "HKDF-SHA-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/hkdf/module.py",
+   "sha256": "f662ea4ca710bb52f7ee065ef530f33aab64ccd213b905992f1e33e8e489c094",
+   "axes": {
+    "algorithm": "hkdf",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "HKDF-SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "HKDF-SHA-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/hkdf/full.py",
+   "sha256": "105dd92b14c5cfdb4a0194ae195a8fe0b408783367d2ae0a10022b9534530006",
+   "axes": {
+    "algorithm": "hkdf",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "HKDF-SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "HKDF-SHA-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/hkdf/module_alias.py",
+   "sha256": "c010c9328605543ce7ce6ff68b58bf61355344303ff970394297d08741994d5e",
+   "axes": {
+    "algorithm": "hkdf",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "HKDF-SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "HKDF-SHA-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/hkdf/alias.py",
+   "sha256": "3998b493b23547b2226bf30ac85ba01f88ddcbebcddefb6e201a123c1028405a",
+   "axes": {
+    "algorithm": "hkdf",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "HKDF-SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "HKDF-SHA-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/hkdf/assigned.py",
+   "sha256": "5055bc106109e40eacf5c7c7da194f568007b5714dfa69dc5b6c6338bd908acb",
+   "axes": {
+    "algorithm": "hkdf",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "HKDF-SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "HKDF-SHA-256"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/pbkdf2/name.py",
+   "sha256": "547601c075024f2660f165a5083001b242b19ce14a50e050e8323734ae591a62",
+   "axes": {
+    "algorithm": "pbkdf2",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "PBKDF2-HMAC-SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "PBKDF2-HMAC-SHA-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/pbkdf2/module.py",
+   "sha256": "fbb8bfd213ebc3ee123926e157bb06e48e3e177fb52ee71bf9c35993ff975209",
+   "axes": {
+    "algorithm": "pbkdf2",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "PBKDF2-HMAC-SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "PBKDF2-HMAC-SHA-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/pbkdf2/full.py",
+   "sha256": "5219b3c6a868e8d2a829b5509010362b351bdd5a2fd4a05e431e3180a337acbe",
+   "axes": {
+    "algorithm": "pbkdf2",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "PBKDF2-HMAC-SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "PBKDF2-HMAC-SHA-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/pbkdf2/module_alias.py",
+   "sha256": "fede82629bac857b3b8ac72b93dc32bbdacea654075c8e975f1f77a1edcff37d",
+   "axes": {
+    "algorithm": "pbkdf2",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "PBKDF2-HMAC-SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "PBKDF2-HMAC-SHA-256"
+    ]
+   }
+  },
+  {
+   "file": "out/app/pbkdf2/alias.py",
+   "sha256": "9450e10e08044e045322840b2c1cfacd68154b52157bde0ee2b174e85a886d24",
+   "axes": {
+    "algorithm": "pbkdf2",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "PBKDF2-HMAC-SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "PBKDF2-HMAC-SHA-256"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/pbkdf2/assigned.py",
+   "sha256": "1a4f6fdbfa838a65db0a9c90c17ffe3d44cf714a5ecf1ee7265d353aac2af394",
+   "axes": {
+    "algorithm": "pbkdf2",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "PBKDF2-HMAC-SHA-256"
+   },
+   "oracle": {
+    "oracle.py": [
+     "PBKDF2-HMAC-SHA-256"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/scrypt/name.py",
+   "sha256": "565977fd03582b634037043247da9d14c13757f6fafb193d3bfc42460de6cc20",
+   "axes": {
+    "algorithm": "scrypt",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "scrypt"
+   },
+   "oracle": {
+    "oracle.py": [
+     "scrypt"
+    ]
+   }
+  },
+  {
+   "file": "out/app/scrypt/module.py",
+   "sha256": "552c7d5db490a707ecb94fd2d7f1dc68693b03000d6b3225ee40ab790f2ce3c7",
+   "axes": {
+    "algorithm": "scrypt",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "scrypt"
+   },
+   "oracle": {
+    "oracle.py": [
+     "scrypt"
+    ]
+   }
+  },
+  {
+   "file": "out/app/scrypt/full.py",
+   "sha256": "f0fdd2a5b77a45e40aa65b5eae25608bf3549e2da4390eb09a30526926eed90f",
+   "axes": {
+    "algorithm": "scrypt",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "scrypt"
+   },
+   "oracle": {
+    "oracle.py": [
+     "scrypt"
+    ]
+   }
+  },
+  {
+   "file": "out/app/scrypt/module_alias.py",
+   "sha256": "cd5eb9b793713a216c4cb69baa7a266a0f7558c0e220e343538ade6726476974",
+   "axes": {
+    "algorithm": "scrypt",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "scrypt"
+   },
+   "oracle": {
+    "oracle.py": [
+     "scrypt"
+    ]
+   }
+  },
+  {
+   "file": "out/app/scrypt/alias.py",
+   "sha256": "aaa356514e88e0d20cf03ccb9b3b4c81d111847ad716502e90eafe7c998b1d0b",
+   "axes": {
+    "algorithm": "scrypt",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "scrypt"
+   },
+   "oracle": {
+    "oracle.py": [
+     "scrypt"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/scrypt/assigned.py",
+   "sha256": "05b4141c11b924d868a0b38a2e8f18209212ca78bd269f27ec43e8e3982798ec",
+   "axes": {
+    "algorithm": "scrypt",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "scrypt"
+   },
+   "oracle": {
+    "oracle.py": [
+     "scrypt"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/argon2id/name.py",
+   "sha256": "00457bd7b1d53ee405bf8a7acf71991fe468a53f3649d85ed270632ff1ba5e60",
+   "axes": {
+    "algorithm": "argon2id",
+    "way": "name"
+   },
+   "expect": {
+    "algorithm": "Argon2id"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Argon2id"
+    ]
+   }
+  },
+  {
+   "file": "out/app/argon2id/module.py",
+   "sha256": "8c960f4f1e4faf5eefd85be37ff2622a64bc43fa540ac235cd7c216b902e41ef",
+   "axes": {
+    "algorithm": "argon2id",
+    "way": "module"
+   },
+   "expect": {
+    "algorithm": "Argon2id"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Argon2id"
+    ]
+   }
+  },
+  {
+   "file": "out/app/argon2id/full.py",
+   "sha256": "3691d36734b6cb832da367a0b3c7f5fc234d9ff1380223a89ea99b35ac3878d3",
+   "axes": {
+    "algorithm": "argon2id",
+    "way": "full"
+   },
+   "expect": {
+    "algorithm": "Argon2id"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Argon2id"
+    ]
+   }
+  },
+  {
+   "file": "out/app/argon2id/module_alias.py",
+   "sha256": "d18744243aad8e72be07a35164781a60978df8ac951ba3e2306266ac630187ee",
+   "axes": {
+    "algorithm": "argon2id",
+    "way": "module_alias"
+   },
+   "expect": {
+    "algorithm": "Argon2id"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Argon2id"
+    ]
+   }
+  },
+  {
+   "file": "out/app/argon2id/alias.py",
+   "sha256": "445a3fa5c86c3551c64b7ed093c6beaec1a66cc3ab9652fbf269db0c0e2745d4",
+   "axes": {
+    "algorithm": "argon2id",
+    "way": "alias"
+   },
+   "expect": {
+    "algorithm": "Argon2id"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Argon2id"
+    ]
+   }
+  },
+  {
+   "file": "out/app/argon2id/assigned.py",
+   "sha256": "9f30a63636821aa7964a361f17c7a516a288443c559a71e98b320901ae15b953",
+   "axes": {
+    "algorithm": "argon2id",
+    "way": "assigned"
+   },
+   "expect": {
+    "algorithm": "Argon2id"
+   },
+   "oracle": {
+    "oracle.py": [
+     "Argon2id"
+    ]
+   },
+   "status": "open",
+   "issue": "https://github.com/cdxgen/cdxgen/issues/1047"
+  },
+  {
+   "file": "out/app/controls/comment.py",
+   "sha256": "8d326ff8fb4dbe7130eff22bc73ded6f388e72faf07a778b4d6b9d0755682c7d",
+   "control": true,
+   "what": "algorithms only in the docstring and in comments",
+   "expect": {
+    "algorithm": null,
+    "mustNot": [
+     "an algorithm at this file"
+    ]
+   },
+   "oracle": {
+    "oracle.py": []
+   }
+  },
+  {
+   "file": "out/app/controls/strings.py",
+   "sha256": "82f78ed538279bae95daed20136a91b4209b4479c48af6eec2b51f440f876fde",
+   "control": true,
+   "what": "algorithms only as text",
+   "expect": {
+    "algorithm": null,
+    "mustNot": [
+     "an algorithm at this file"
+    ]
+   },
+   "oracle": {
+    "oracle.py": []
+   }
+  },
+  {
+   "file": "out/app/controls/unused_import.py",
+   "sha256": "b254048cbb017cc0e2f9a1a642ae41b2962b6e48a74aaa36ec4a656f9766912d",
+   "control": true,
+   "what": "imported and never used",
+   "expect": {
+    "algorithm": null,
+    "mustNot": [
+     "an algorithm at this file"
+    ]
+   },
+   "oracle": {
+    "oracle.py": []
+   }
+  },
+  {
+   "file": "out/app/controls/own_class.py",
+   "sha256": "845d82f1b1aec9eb648a2f5c05948dc52bf3f52eafc9d9d7cc7f35b780615d33",
+   "control": true,
+   "what": "a class of its own with the name of an algorithm",
+   "expect": {
+    "algorithm": null,
+    "mustNot": [
+     "an algorithm at this file"
+    ]
+   },
+   "oracle": {
+    "oracle.py": []
+   }
+  },
+  {
+   "file": "out/app/controls/own_module.py",
+   "sha256": "be3f8330579508d769ec7ac334fb1dbfb375c52673c32103f2bfa3885f1736e0",
+   "control": true,
+   "what": "a module of its own named like one of the library",
+   "expect": {
+    "algorithm": null,
+    "mustNot": [
+     "an algorithm at this file"
+    ]
+   },
+   "oracle": {
+    "oracle.py": []
+   }
+  },
+  {
+   "file": "out/app/controls/annotation.py",
+   "sha256": "2f0bd4a948983405da650e690753c4d9d42572020d3609891feaaac123f7c9a1",
+   "control": true,
+   "what": "a key class only in an annotation",
+   "expect": {
+    "algorithm": null,
+    "mustNot": [
+     "an algorithm at this file"
+    ]
+   },
+   "oracle": {
+    "oracle.py": []
+   }
+  },
+  {
+   "file": "out/app/controls/renamed.py",
+   "sha256": "64a4c7d4ba9b1555ddf56e3272f645d150811a2678ea8d8d6b66aa5b40663163",
+   "control": true,
+   "what": "a class that gets another name and is never used",
+   "expect": {
+    "algorithm": null,
+    "mustNot": [
+     "an algorithm at this file"
+    ]
+   },
+   "oracle": {
+    "oracle.py": []
+   }
+  },
+  {
+   "file": "out/app/controls/table.py",
+   "sha256": "92817c6f0010a7eb7d9b749a2a639c3f39dd8435f84fef7453a6bee377e908ac",
+   "control": true,
+   "what": "classes in a table from which none is taken",
+   "expect": {
+    "algorithm": null,
+    "mustNot": [
+     "an algorithm at this file"
+    ]
+   },
+   "oracle": {
+    "oracle.py": []
+   }
+  },
+  {
+   "file": "out/app/controls/type_check.py",
+   "sha256": "08620018484661d2fec3f0187431c0b3425e9df31cbd9392059dda72b166a6ee",
+   "control": true,
+   "what": "a key class only in a check of a type",
+   "expect": {
+    "algorithm": null,
+    "mustNot": [
+     "an algorithm at this file"
+    ]
+   },
+   "oracle": {
+    "oracle.py": []
+   }
+  },
+  {
+   "file": "out/app/controls/exception.py",
+   "sha256": "2865f095e7bfde9c85661511f8f8ce5c3c73773f27f0f278bfac471058ca3a8a",
+   "control": true,
+   "what": "only an exception of the library",
+   "expect": {
+    "algorithm": null,
+    "mustNot": [
+     "an algorithm at this file"
+    ]
+   },
+   "oracle": {
+    "oracle.py": []
+   }
+  },
+  {
+   "file": "out/app/controls/comparison.py",
+   "sha256": "ee537fe487518fd23c746212b7e0f5c8ba456772158c9ebbdfeee9de3db913d2",
+   "control": true,
+   "what": "only the comparison in constant time",
+   "expect": {
+    "algorithm": null,
+    "mustNot": [
+     "an algorithm at this file"
+    ]
+   },
+   "oracle": {
+    "oracle.py": []
+   }
+  },
+  {
+   "file": "out/app/controls/block_padding.py",
+   "sha256": "2ccb7ec50f55c24237c900668bc650ff88be1cddb513c52b7c30bb5115644cc3",
+   "control": true,
+   "what": "only the padding of a message to whole blocks",
+   "expect": {
+    "algorithm": null,
+    "mustNot": [
+     "an algorithm at this file"
+    ]
+   },
+   "oracle": {
+    "oracle.py": []
+   }
+  },
+  {
+   "file": "out/app/controls/certificate_name.py",
+   "sha256": "a409f02683bc60f9154022197707c04711203c717218f3e4fd6f59116423865f",
+   "control": true,
+   "what": "only a name of the X.509 module",
+   "expect": {
+    "algorithm": null,
+    "mustNot": [
+     "an algorithm at this file"
+    ]
+   },
+   "oracle": {
+    "oracle.py": []
+   }
+  }
+ ]
+}

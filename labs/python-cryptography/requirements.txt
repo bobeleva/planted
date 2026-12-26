@@ -1,0 +1,5 @@
+cryptography==51.0.1
+pycryptodome==4.8.0
+kyber-py==1.2.0
+dilithium-py==1.5.1
+argon2-cffi==25.1.0

@@ -1,0 +1,18 @@
+noticed: x25519/name.py, X448 for X25519: found X448
+noticed: ecdh-p256/full.py, another curve in a key exchange: found nothing
+noticed: mlkem768/alias.py, ML-KEM-1024 for ML-KEM-768: found ML-KEM-1024
+noticed: ed25519/module.py, Ed448 for Ed25519: found Ed448
+noticed: rsa-pss/name.py, another signature scheme: found RSA PKCS #1 v1.5 3072
+noticed: rsa-oaep/assigned.py, a shorter RSA key: found nothing
+noticed: mldsa65/module_alias.py, ML-DSA-44 for ML-DSA-65: found ML-DSA-44
+noticed: aes256-ctr/full.py, AES-128 for AES-256: found AES-128-CTR
+noticed: aesgcm/alias.py, a shorter key in AES-GCM: found AES-128-GCM
+noticed: sha256/assigned.py, SHA-512 for SHA-256: found SHA-512
+noticed: hmac-sha256/name.py, another hash in HMAC: found HMAC-SHA-512
+noticed: argon2id/name.py, Argon2i for Argon2id: found Argon2i
+noticed: pbkdf2/module.py, one iteration more in PBKDF2: found nothing
+noticed: controls/comment.py, a control that uses SHA-256: found SHA-256
+noticed: controls/annotation.py, a control that makes a key and does not return it: found cryptography.hazmat.primitives.asymmetric.ed25519
+noticed: controls/table.py, a control that takes a hash from its table: found cryptography.hazmat.bindings._rust.openssl.hashes
+noticed: fernet/full.py, a program that stops before it does anything: found nothing
+17 mutants, 0 missed

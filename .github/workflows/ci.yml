@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lab: [rootfs-certificates, kubernetes-lists, image-tls-key-exchange]
+        lab: [rootfs-certificates, kubernetes-lists, image-tls-key-exchange, python-cryptography]
     defaults:
       run:
         working-directory: labs/${{ matrix.lab }}
