@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lab: [rootfs-certificates, kubernetes-lists]
+        lab: [rootfs-certificates, kubernetes-lists, image-tls-key-exchange]
     defaults:
       run:
         working-directory: labs/${{ matrix.lab }}
@@ -37,7 +37,9 @@ jobs:
       - run: pip install -r requirements.txt
       - name: The generator still writes what the manifest says
         run: python generate.py && git diff --exit-code manifest.json
-      - name: The oracle agrees, and notices spoiled files
+      - name: Build the images, if the lab has any
+        run: test ! -f images.py || python images.py
+      - name: The oracle agrees, and notices what is spoiled
         run: python oracle.py && python mutants.py
 
   cases:

@@ -1,0 +1,16 @@
+{
+ "ubi9/httpd-24": "registry.access.redhat.com/ubi9/httpd-24@sha256:7f5ae23919c77fc9e5f33fe5e7a23fa083b7e5108c66d29a34217c63b6f3a5b0",
+ "ubi9/nginx-126": "registry.access.redhat.com/ubi9/nginx-126@sha256:709f1eca574912cd937d2e688553c8fbe392c8a8a18fa3e5dbec403e2fc77962",
+ "ubi10/httpd-24": "registry.access.redhat.com/ubi10/httpd-24@sha256:981fd590e8c01d49ed2552c886fac213bce2dd42df44999610be5b46d43da47c",
+ "ubi10/nginx-126": "registry.access.redhat.com/ubi10/nginx-126@sha256:8ee0d86bc3400b99bacdf4643609e045010019ec5b8ae07cf1f41232bcbd102d",
+ "amazonlinux:2023": "amazonlinux@sha256:420626b3a88df1e5f87b9edb925aabe5ba35d1637b7ada340221f84895b61586",
+ "almalinux:9": "almalinux@sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047",
+ "almalinux:10": "almalinux@sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375",
+ "nginx:1.30-trixie": "nginx@sha256:3365b0811db5367912f2591c660ec6b4ec3795f3a9e02f675104d1bd25bbb652",
+ "nginx:1.28.0-bookworm": "nginx@sha256:552e7481ca93ffccd046aa658dbbed22caefbc09c66fa7cd247cbb90b8a5c609",
+ "nginx:1.30-alpine": "nginx@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+ "debian:13": "debian@sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c",
+ "debian:12": "debian@sha256:b67460dbc208490b4a9bc304fbf64bdbba683ac535343686e2fe5639eeffd9e6",
+ "ubuntu:26.04": "ubuntu@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd",
+ "alpine:3.24": "alpine@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"
+}

@@ -1,0 +1,89 @@
+ubi9-httpd
+    server accepts secp256r1, secp384r1, secp521r1, x25519, x448, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192 | openssl: TLSv1.3, alert 40
+    curl offers x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+    python3 offers x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+ubi10-httpd
+    server accepts secp256r1, secp384r1, secp521r1, x25519, x448, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192, SecP256r1MLKEM768, X25519MLKEM768, SecP384r1MLKEM1024 | openssl: TLSv1.3, X25519MLKEM768
+    curl offers X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+    python3 offers X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+ubi9-nginx
+    server accepts secp256r1, secp384r1, secp521r1, x25519, x448, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192 | openssl: TLSv1.3, alert 40
+    curl offers x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+    python3 offers x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+ubi10-nginx
+    server accepts secp256r1, secp384r1, secp521r1, x25519, x448, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192, SecP256r1MLKEM768, X25519MLKEM768, SecP384r1MLKEM1024 | openssl: TLSv1.3, X25519MLKEM768
+    curl offers X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+    python3 offers X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+al2023-nginx
+    server accepts secp256r1, secp384r1, secp521r1, x25519, x448, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192 | openssl: TLSv1.3, alert 40
+    curl offers x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+    python3 offers x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+al2023-httpd
+    server accepts secp256r1, secp384r1, secp521r1, x25519, x448, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192 | openssl: TLSv1.3, alert 40
+    curl offers x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+    python3 offers x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+debian13-nginx
+    server accepts secp256r1, secp384r1, secp521r1, x25519, x448, ffdhe2048, ffdhe3072, X25519MLKEM768 | openssl: TLSv1.3, X25519MLKEM768
+    curl offers X25519MLKEM768, x25519, secp256r1, x448, secp384r1, secp521r1, ffdhe2048, ffdhe3072
+debian12-nginx
+    server accepts secp256r1, secp384r1, secp521r1, x25519, x448, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192 | openssl: TLSv1.3, alert 40
+    curl offers x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+alpine-nginx
+    server accepts secp256r1, secp384r1, secp521r1, x25519, x448, ffdhe2048, ffdhe3072, X25519MLKEM768 | openssl: TLSv1.3, X25519MLKEM768
+    curl offers X25519MLKEM768, x25519, secp256r1, x448, secp384r1, secp521r1, ffdhe2048, ffdhe3072
+ubi9-nginx-policy-pq
+    server accepts secp256r1, secp384r1, secp521r1, x25519, x448, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192, SecP256r1MLKEM768, X25519MLKEM768, SecP384r1MLKEM1024 | openssl: TLSv1.3, X25519MLKEM768
+    curl offers X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+    python3 offers X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+ubi9-nginx-own-hybrid
+    server accepts x25519, X25519MLKEM768 | openssl: TLSv1.3, X25519MLKEM768
+    curl offers x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+    python3 offers x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+ubi9-httpd-own-hybrid
+    server accepts x25519, X25519MLKEM768 | openssl: TLSv1.3, X25519MLKEM768
+    curl offers x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+    python3 offers x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+debian13-nginx-own-classical
+    server accepts secp256r1, x25519 | openssl: TLSv1.3, alert 40
+    curl offers X25519MLKEM768, x25519, secp256r1, x448, secp384r1, secp521r1, ffdhe2048, ffdhe3072
+debian13-nginx-openssl-cnf
+    server accepts secp256r1, x25519 | openssl: TLSv1.3, alert 40
+    curl offers x25519, secp256r1
+debian13-nginx-cnf-typo
+    server accepts secp256r1, secp384r1, secp521r1, x25519, x448, ffdhe2048, ffdhe3072, X25519MLKEM768 | openssl: TLSv1.3, X25519MLKEM768
+    curl offers X25519MLKEM768, x25519, secp256r1, x448, secp384r1, secp521r1, ffdhe2048, ffdhe3072
+debian13-nginx-tls12
+    server accepts no TLS 1.3 group | openssl: TLSv1.2, alert 70
+    curl offers X25519MLKEM768, x25519, secp256r1, x448, secp384r1, secp521r1, ffdhe2048, ffdhe3072
+debian13-nginx-http-classical
+    server accepts secp256r1, x25519 | openssl: TLSv1.3, alert 40
+    curl offers X25519MLKEM768, x25519, secp256r1, x448, secp384r1, secp521r1, ffdhe2048, ffdhe3072
+ubi9-nginx-http-hybrid
+    server accepts x25519, X25519MLKEM768 | openssl: TLSv1.3, X25519MLKEM768
+    curl offers x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+    python3 offers x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+ubi10-httpd-file-classical
+    server accepts secp256r1, x25519 | openssl: TLSv1.3, alert 40
+    curl offers X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+    python3 offers X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+ubi9-httpd-file-hybrid
+    server accepts x25519, X25519MLKEM768 | openssl: TLSv1.3, X25519MLKEM768
+    curl offers x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+    python3 offers x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+debian12-haproxy
+    server accepts secp256r1, secp384r1, secp521r1, x25519, x448, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192 | openssl: TLSv1.3, alert 40
+debian13-haproxy
+    server accepts secp256r1, secp384r1, secp521r1, x25519, x448, ffdhe2048, ffdhe3072, X25519MLKEM768 | openssl: TLSv1.3, X25519MLKEM768
+ubuntu2604-haproxy
+    server accepts secp256r1, secp384r1, secp521r1, x25519, x448, ffdhe2048, ffdhe3072, X25519MLKEM768 | openssl: TLSv1.3, X25519MLKEM768
+alpine-haproxy
+    server accepts secp256r1, secp384r1, secp521r1, x25519, x448, ffdhe2048, ffdhe3072, X25519MLKEM768 | openssl: TLSv1.3, X25519MLKEM768
+almalinux10-haproxy
+    server accepts secp256r1, secp384r1, secp521r1, x25519, x448, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192, SecP256r1MLKEM768, X25519MLKEM768, SecP384r1MLKEM1024 | openssl: TLSv1.3, X25519MLKEM768
+    curl offers X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+    python3 offers X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+almalinux9-haproxy
+    server accepts secp256r1, secp384r1, secp521r1, x25519, x448, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192 | openssl: TLSv1.3, alert 40
+    curl offers x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+    python3 offers x25519, secp256r1, x448, secp521r1, secp384r1, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192
+26 servers asked by tlswire and openssl, 36 clients heard, 0 disagreement(s), 0 not heard

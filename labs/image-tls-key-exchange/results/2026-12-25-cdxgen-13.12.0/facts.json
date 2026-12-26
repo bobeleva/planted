@@ -1,0 +1,4477 @@
+{
+ "ubi9-httpd": {
+  "packages": [
+   "openssl-libs 3.5.10-1.el9_9",
+   "httpd 2.4.62-18.el9_9.1",
+   "Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:rpm/redhat/curl@7.76.1-44.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:rpm/redhat/curl@7.76.1-44.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/httpd@2.4.62-18.el9_9.1?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "httpd",
+    "purl": "pkg:rpm/redhat/httpd@2.4.62-18.el9_9.1?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/httpd@1:2.4.62-18.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "type": "library",
+    "name": "httpd",
+    "purl": "pkg:rpm/redhat/httpd@1:2.4.62-18.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "type": "library",
+    "name": "openssl-libs",
+    "purl": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/openssl@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:rpm/redhat/openssl@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/python3.9@3.9.25-17.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "python3.9",
+    "purl": "pkg:rpm/redhat/python3.9@3.9.25-17.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/python3@3.9.25-17.el9_9.1?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "python3",
+    "purl": "pkg:rpm/redhat/python3@3.9.25-17.el9_9.1?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fhttpd%2Fconf.d%2Fssl.conf",
+    "type": "cryptographic-asset",
+    "name": "ssl.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "apache",
+     "configuredCipherSuites": "PROFILE=SYSTEM",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "default"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fpki%2Ftls%2Fopenssl.cnf",
+    "type": "cryptographic-asset",
+    "name": "openssl.cnf",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf",
+     "configuredCipherSuites": "kEECDH,kRSA,kEDH,kPSK,kDHEPSK,kECDHEPSK,kRSAPSK",
+     "configuredGroups": "x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "configuredHybridPq": "false",
+     "effectiveConflict": "true",
+     "effectiveKeyExchange": "classical",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+    "type": "cryptographic-asset",
+    "name": "x25519",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P256@1.3.132.1.12-P256",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P256",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x448@1.3.101.111",
+    "type": "cryptographic-asset",
+    "name": "x448",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P521@1.3.132.1.12-P521",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P521",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P384@1.3.132.1.12-P384",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P384",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe2048@1.2.840.113549.1.3.1-ffdhe2048",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe2048",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe3072@1.2.840.113549.1.3.1-ffdhe3072",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe3072",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe4096@1.2.840.113549.1.3.1-ffdhe4096",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe4096",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe6144@1.2.840.113549.1.3.1-ffdhe6144",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe6144",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe8192@1.2.840.113549.1.3.1-ffdhe8192",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe8192",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/python3.9#usr/bin/python3.9",
+    "type": "file",
+    "name": "python3.9",
+    "purl": "pkg:generic/python3.9#usr/bin/python3.9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   }
+  ]
+ },
+ "ubi10-httpd": {
+  "packages": [
+   "openssl-libs 3.5.10-1.el10_3",
+   "httpd 2.4.63-20.el10_3.1",
+   "Groups = *?X25519MLKEM768:?x25519_mlkem768:?SecP256r1MLKEM768:?p256_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*?X25519:?secp256r1:?X448:?secp521r1:?secp384r1:?ffdhe2048:?ffdhe3072:?ffdhe4096:?ffdhe6144:?ffdhe8192"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:rpm/redhat/curl@8.12.1-9.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:rpm/redhat/curl@8.12.1-9.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/httpd@2.4.63-20.el10_3.1?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "type": "library",
+    "name": "httpd",
+    "purl": "pkg:rpm/redhat/httpd@2.4.63-20.el10_3.1?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/httpd@1:2.4.63-20.el10_3.1?arch=src&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1",
+    "type": "library",
+    "name": "httpd",
+    "purl": "pkg:rpm/redhat/httpd@1:2.4.63-20.el10_3.1?arch=src&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1",
+    "type": "library",
+    "name": "openssl-libs",
+    "purl": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/openssl@1:3.5.10-1.el10_3?arch=src&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:rpm/redhat/openssl@1:3.5.10-1.el10_3?arch=src&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/python3.12@3.12.16-3.el10_3?arch=src&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "type": "library",
+    "name": "python3.12",
+    "purl": "pkg:rpm/redhat/python3.12@3.12.16-3.el10_3?arch=src&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/python3@3.12.16-3.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "type": "library",
+    "name": "python3",
+    "purl": "pkg:rpm/redhat/python3@3.12.16-3.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fhttpd%2Fconf.d%2Fssl.conf",
+    "type": "cryptographic-asset",
+    "name": "ssl.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "apache",
+     "configuredCipherSuites": "PROFILE=SYSTEM",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "default"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fpki%2Ftls%2Fopenssl.cnf",
+    "type": "cryptographic-asset",
+    "name": "openssl.cnf",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf",
+     "configuredCipherSuites": "kEECDH,kEDH,kPSK,kDHEPSK,kECDHEPSK,kRSAPSK",
+     "configuredGroups": "X25519MLKEM768,x25519_mlkem768,SecP256r1MLKEM768,p256_mlkem768,SecP384r1MLKEM1024,p384_mlkem1024,x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "configuredHybridPq": "true",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/X25519MLKEM768@combiner",
+    "type": "cryptographic-asset",
+    "name": "X25519MLKEM768",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+    "type": "cryptographic-asset",
+    "name": "x25519",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ML-KEM-768@2.16.840.1.101.3.4.4.2",
+    "type": "cryptographic-asset",
+    "name": "ML-KEM-768",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/SecP256r1MLKEM768@combiner",
+    "type": "cryptographic-asset",
+    "name": "SecP256r1MLKEM768",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P256@1.3.132.1.12-P256",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P256",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/SecP384r1MLKEM1024@combiner",
+    "type": "cryptographic-asset",
+    "name": "SecP384r1MLKEM1024",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P384@1.3.132.1.12-P384",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P384",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ML-KEM-1024@2.16.840.1.101.3.4.4.3",
+    "type": "cryptographic-asset",
+    "name": "ML-KEM-1024",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x448@1.3.101.111",
+    "type": "cryptographic-asset",
+    "name": "x448",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P521@1.3.132.1.12-P521",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P521",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe2048@1.2.840.113549.1.3.1-ffdhe2048",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe2048",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe3072@1.2.840.113549.1.3.1-ffdhe3072",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe3072",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe4096@1.2.840.113549.1.3.1-ffdhe4096",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe4096",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe6144@1.2.840.113549.1.3.1-ffdhe6144",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe6144",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe8192@1.2.840.113549.1.3.1-ffdhe8192",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe8192",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/python3.12#usr/bin/python3.12",
+    "type": "file",
+    "name": "python3.12",
+    "purl": "pkg:generic/python3.12#usr/bin/python3.12",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1"
+    }
+   }
+  ]
+ },
+ "ubi9-nginx": {
+  "packages": [
+   "openssl-libs 3.5.10-1.el9_9",
+   "nginx 1.26.3-10.module+el9.9.0+25360+9b756829.4",
+   "Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:rpm/redhat/curl@7.76.1-44.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:rpm/redhat/curl@7.76.1-44.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/nginx@2:1.26.3-10.module+el9.9.0+25360+9b756829.4?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=2",
+    "type": "library",
+    "name": "nginx",
+    "purl": "pkg:rpm/redhat/nginx@2:1.26.3-10.module%2Bel9.9.0%2B25360%2B9b756829.4?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=2",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "type": "library",
+    "name": "openssl-libs",
+    "purl": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/openssl@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:rpm/redhat/openssl@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/python3.9@3.9.25-17.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "python3.9",
+    "purl": "pkg:rpm/redhat/python3.9@3.9.25-17.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/python3@3.9.25-17.el9_9.1?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "python3",
+    "purl": "pkg:rpm/redhat/python3@3.9.25-17.el9_9.1?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fnginx%2Fnginx.conf",
+    "type": "cryptographic-asset",
+    "name": "nginx.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx",
+     "configuredVersions": "1.2,1.3",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "default"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fpki%2Ftls%2Fopenssl.cnf",
+    "type": "cryptographic-asset",
+    "name": "openssl.cnf",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf",
+     "configuredCipherSuites": "kEECDH,kRSA,kEDH,kPSK,kDHEPSK,kECDHEPSK,kRSAPSK",
+     "configuredGroups": "x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "configuredHybridPq": "false",
+     "effectiveConflict": "true",
+     "effectiveKeyExchange": "classical",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+    "type": "cryptographic-asset",
+    "name": "x25519",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P256@1.3.132.1.12-P256",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P256",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x448@1.3.101.111",
+    "type": "cryptographic-asset",
+    "name": "x448",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P521@1.3.132.1.12-P521",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P521",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P384@1.3.132.1.12-P384",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P384",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe2048@1.2.840.113549.1.3.1-ffdhe2048",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe2048",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe3072@1.2.840.113549.1.3.1-ffdhe3072",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe3072",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe4096@1.2.840.113549.1.3.1-ffdhe4096",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe4096",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe6144@1.2.840.113549.1.3.1-ffdhe6144",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe6144",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe8192@1.2.840.113549.1.3.1-ffdhe8192",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe8192",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/python3.9#usr/bin/python3.9",
+    "type": "file",
+    "name": "python3.9",
+    "purl": "pkg:generic/python3.9#usr/bin/python3.9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   }
+  ]
+ },
+ "ubi10-nginx": {
+  "packages": [
+   "openssl-libs 3.5.10-1.el10_3",
+   "nginx 1.26.3-16.el10_3.3",
+   "Groups = *?X25519MLKEM768:?x25519_mlkem768:?SecP256r1MLKEM768:?p256_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*?X25519:?secp256r1:?X448:?secp521r1:?secp384r1:?ffdhe2048:?ffdhe3072:?ffdhe4096:?ffdhe6144:?ffdhe8192"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:rpm/redhat/curl@8.12.1-9.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:rpm/redhat/curl@8.12.1-9.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/nginx@2:1.26.3-16.el10_3.3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=2",
+    "type": "library",
+    "name": "nginx",
+    "purl": "pkg:rpm/redhat/nginx@2:1.26.3-16.el10_3.3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=2",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1",
+    "type": "library",
+    "name": "openssl-libs",
+    "purl": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/openssl@1:3.5.10-1.el10_3?arch=src&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:rpm/redhat/openssl@1:3.5.10-1.el10_3?arch=src&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/python3.12@3.12.16-3.el10_3?arch=src&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "type": "library",
+    "name": "python3.12",
+    "purl": "pkg:rpm/redhat/python3.12@3.12.16-3.el10_3?arch=src&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/python3@3.12.16-3.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "type": "library",
+    "name": "python3",
+    "purl": "pkg:rpm/redhat/python3@3.12.16-3.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fnginx%2Fnginx.conf",
+    "type": "cryptographic-asset",
+    "name": "nginx.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx",
+     "configuredVersions": "1.2,1.3",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "default"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fpki%2Ftls%2Fopenssl.cnf",
+    "type": "cryptographic-asset",
+    "name": "openssl.cnf",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf",
+     "configuredCipherSuites": "kEECDH,kEDH,kPSK,kDHEPSK,kECDHEPSK,kRSAPSK",
+     "configuredGroups": "X25519MLKEM768,x25519_mlkem768,SecP256r1MLKEM768,p256_mlkem768,SecP384r1MLKEM1024,p384_mlkem1024,x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "configuredHybridPq": "true",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/X25519MLKEM768@combiner",
+    "type": "cryptographic-asset",
+    "name": "X25519MLKEM768",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+    "type": "cryptographic-asset",
+    "name": "x25519",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ML-KEM-768@2.16.840.1.101.3.4.4.2",
+    "type": "cryptographic-asset",
+    "name": "ML-KEM-768",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/SecP256r1MLKEM768@combiner",
+    "type": "cryptographic-asset",
+    "name": "SecP256r1MLKEM768",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P256@1.3.132.1.12-P256",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P256",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/SecP384r1MLKEM1024@combiner",
+    "type": "cryptographic-asset",
+    "name": "SecP384r1MLKEM1024",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P384@1.3.132.1.12-P384",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P384",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ML-KEM-1024@2.16.840.1.101.3.4.4.3",
+    "type": "cryptographic-asset",
+    "name": "ML-KEM-1024",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x448@1.3.101.111",
+    "type": "cryptographic-asset",
+    "name": "x448",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P521@1.3.132.1.12-P521",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P521",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe2048@1.2.840.113549.1.3.1-ffdhe2048",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe2048",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe3072@1.2.840.113549.1.3.1-ffdhe3072",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe3072",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe4096@1.2.840.113549.1.3.1-ffdhe4096",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe4096",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe6144@1.2.840.113549.1.3.1-ffdhe6144",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe6144",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe8192@1.2.840.113549.1.3.1-ffdhe8192",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe8192",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/python3.12#usr/bin/python3.12",
+    "type": "file",
+    "name": "python3.12",
+    "purl": "pkg:generic/python3.12#usr/bin/python3.12",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1"
+    }
+   }
+  ]
+ },
+ "al2023-nginx": {
+  "packages": [
+   "openssl-libs 3.5.8-1.amzn2023.0.5",
+   "nginx 1.30.8-1.amzn2023.0.1",
+   "Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:rpm/amazon/curl@8.21.0-5.amzn2023.0.5?arch=src&distro=amazon-2023",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:rpm/amazon/curl@8.21.0-5.amzn2023.0.5?arch=src&distro=amazon-2023",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/amazon/openssl@1:3.5.8-1.amzn2023.0.5?arch=src&distro=amazon-2023&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/amazon/nginx@1:1.30.8-1.amzn2023.0.1?arch=x86_64&distro=amazon-2023&epoch=1",
+    "type": "library",
+    "name": "nginx",
+    "purl": "pkg:rpm/amazon/nginx@1:1.30.8-1.amzn2023.0.1?arch=x86_64&distro=amazon-2023&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/amazon/openssl-libs@1:3.5.8-1.amzn2023.0.5?arch=x86_64&distro=amazon-2023&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/amazon/openssl@1:3.5.8-1.amzn2023.0.5?arch=src&distro=amazon-2023&epoch=1",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:rpm/amazon/openssl@1:3.5.8-1.amzn2023.0.5?arch=src&distro=amazon-2023&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/amazon/openssl-libs@1:3.5.8-1.amzn2023.0.5?arch=x86_64&distro=amazon-2023&epoch=1",
+    "type": "library",
+    "name": "openssl-libs",
+    "purl": "pkg:rpm/amazon/openssl-libs@1:3.5.8-1.amzn2023.0.5?arch=x86_64&distro=amazon-2023&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/amazon/python3.9@3.9.25-1.amzn2023.0.12?arch=src&distro=amazon-2023",
+    "type": "library",
+    "name": "python3.9",
+    "purl": "pkg:rpm/amazon/python3.9@3.9.25-1.amzn2023.0.12?arch=src&distro=amazon-2023",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/amazon/openssl@1:3.5.8-1.amzn2023.0.5?arch=src&distro=amazon-2023&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/amazon/python3@3.9.25-1.amzn2023.0.12?arch=x86_64&distro=amazon-2023",
+    "type": "library",
+    "name": "python3",
+    "purl": "pkg:rpm/amazon/python3@3.9.25-1.amzn2023.0.12?arch=x86_64&distro=amazon-2023",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/amazon/openssl-libs@1:3.5.8-1.amzn2023.0.5?arch=x86_64&distro=amazon-2023&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fnginx%2Fnginx.conf",
+    "type": "cryptographic-asset",
+    "name": "nginx.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx",
+     "configuredVersions": "1.2,1.3",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "default"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fpki%2Ftls%2Fopenssl.cnf",
+    "type": "cryptographic-asset",
+    "name": "openssl.cnf",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf",
+     "configuredCipherSuites": "kEECDH,kRSA,kEDH,kPSK,kDHEPSK,kECDHEPSK,kRSAPSK",
+     "configuredGroups": "x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "configuredHybridPq": "false",
+     "effectiveConflict": "true",
+     "effectiveKeyExchange": "classical",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+    "type": "cryptographic-asset",
+    "name": "x25519",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P256@1.3.132.1.12-P256",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P256",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x448@1.3.101.111",
+    "type": "cryptographic-asset",
+    "name": "x448",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P521@1.3.132.1.12-P521",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P521",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P384@1.3.132.1.12-P384",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P384",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe2048@1.2.840.113549.1.3.1-ffdhe2048",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe2048",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe3072@1.2.840.113549.1.3.1-ffdhe3072",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe3072",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe4096@1.2.840.113549.1.3.1-ffdhe4096",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe4096",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe6144@1.2.840.113549.1.3.1-ffdhe6144",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe6144",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe8192@1.2.840.113549.1.3.1-ffdhe8192",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe8192",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/amazon/openssl@1:3.5.8-1.amzn2023.0.5?arch=src&distro=amazon-2023&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/python3.9#usr/bin/python3.9",
+    "type": "file",
+    "name": "python3.9",
+    "purl": "pkg:generic/python3.9#usr/bin/python3.9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/amazon/openssl@1:3.5.8-1.amzn2023.0.5?arch=src&distro=amazon-2023&epoch=1"
+    }
+   }
+  ]
+ },
+ "al2023-httpd": {
+  "packages": [
+   "openssl-libs 3.5.8-1.amzn2023.0.5",
+   "httpd 2.4.72-1.amzn2023.0.1",
+   "Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:rpm/amazon/curl@8.21.0-5.amzn2023.0.5?arch=src&distro=amazon-2023",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:rpm/amazon/curl@8.21.0-5.amzn2023.0.5?arch=src&distro=amazon-2023",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/amazon/openssl@1:3.5.8-1.amzn2023.0.5?arch=src&distro=amazon-2023&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/amazon/httpd@2.4.72-1.amzn2023.0.1?arch=x86_64&distro=amazon-2023",
+    "type": "library",
+    "name": "httpd",
+    "purl": "pkg:rpm/amazon/httpd@2.4.72-1.amzn2023.0.1?arch=x86_64&distro=amazon-2023",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/amazon/openssl-libs@1:3.5.8-1.amzn2023.0.5?arch=x86_64&distro=amazon-2023&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/amazon/httpd@1:2.4.72-1.amzn2023.0.1?arch=src&distro=amazon-2023&epoch=1",
+    "type": "library",
+    "name": "httpd",
+    "purl": "pkg:rpm/amazon/httpd@1:2.4.72-1.amzn2023.0.1?arch=src&distro=amazon-2023&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/amazon/openssl@1:3.5.8-1.amzn2023.0.5?arch=src&distro=amazon-2023&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/amazon/openssl@1:3.5.8-1.amzn2023.0.5?arch=src&distro=amazon-2023&epoch=1",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:rpm/amazon/openssl@1:3.5.8-1.amzn2023.0.5?arch=src&distro=amazon-2023&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/amazon/openssl-libs@1:3.5.8-1.amzn2023.0.5?arch=x86_64&distro=amazon-2023&epoch=1",
+    "type": "library",
+    "name": "openssl-libs",
+    "purl": "pkg:rpm/amazon/openssl-libs@1:3.5.8-1.amzn2023.0.5?arch=x86_64&distro=amazon-2023&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/amazon/python3.9@3.9.25-1.amzn2023.0.12?arch=src&distro=amazon-2023",
+    "type": "library",
+    "name": "python3.9",
+    "purl": "pkg:rpm/amazon/python3.9@3.9.25-1.amzn2023.0.12?arch=src&distro=amazon-2023",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/amazon/openssl@1:3.5.8-1.amzn2023.0.5?arch=src&distro=amazon-2023&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/amazon/python3@3.9.25-1.amzn2023.0.12?arch=x86_64&distro=amazon-2023",
+    "type": "library",
+    "name": "python3",
+    "purl": "pkg:rpm/amazon/python3@3.9.25-1.amzn2023.0.12?arch=x86_64&distro=amazon-2023",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/amazon/openssl-libs@1:3.5.8-1.amzn2023.0.5?arch=x86_64&distro=amazon-2023&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fhttpd%2Fconf.d%2Fssl.conf",
+    "type": "cryptographic-asset",
+    "name": "ssl.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "apache",
+     "configuredVersions": "1.2,1.3",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "default"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fpki%2Ftls%2Fopenssl.cnf",
+    "type": "cryptographic-asset",
+    "name": "openssl.cnf",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf",
+     "configuredCipherSuites": "kEECDH,kRSA,kEDH,kPSK,kDHEPSK,kECDHEPSK,kRSAPSK",
+     "configuredGroups": "x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "configuredHybridPq": "false",
+     "effectiveConflict": "true",
+     "effectiveKeyExchange": "classical",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+    "type": "cryptographic-asset",
+    "name": "x25519",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P256@1.3.132.1.12-P256",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P256",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x448@1.3.101.111",
+    "type": "cryptographic-asset",
+    "name": "x448",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P521@1.3.132.1.12-P521",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P521",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P384@1.3.132.1.12-P384",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P384",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe2048@1.2.840.113549.1.3.1-ffdhe2048",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe2048",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe3072@1.2.840.113549.1.3.1-ffdhe3072",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe3072",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe4096@1.2.840.113549.1.3.1-ffdhe4096",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe4096",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe6144@1.2.840.113549.1.3.1-ffdhe6144",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe6144",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe8192@1.2.840.113549.1.3.1-ffdhe8192",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe8192",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/amazon/openssl@1:3.5.8-1.amzn2023.0.5?arch=src&distro=amazon-2023&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/python3.9#usr/bin/python3.9",
+    "type": "file",
+    "name": "python3.9",
+    "purl": "pkg:generic/python3.9#usr/bin/python3.9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/amazon/openssl@1:3.5.8-1.amzn2023.0.5?arch=src&distro=amazon-2023&epoch=1"
+    }
+   }
+  ]
+ },
+ "debian13-nginx": {
+  "packages": [
+   "libssl3t64 3.5.10-1~deb13u1",
+   "nginx 1.30.9-1~trixie"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:deb/debian/curl@8.14.1-2+deb13u7?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:deb/debian/curl@8.14.1-2%2Bdeb13u7?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "libssl3t64",
+    "purl": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/nginx@1.30.9-1~trixie?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "nginx",
+    "purl": "pkg:deb/debian/nginx@1.30.9-1~trixie?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/openssl@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:deb/debian/openssl@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fnginx%2Fnginx.conf",
+    "type": "cryptographic-asset",
+    "name": "nginx.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx",
+     "configuredVersions": "1.2,1.3",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "default"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie"
+    }
+   }
+  ]
+ },
+ "debian12-nginx": {
+  "packages": [
+   "libssl3 3.0.17-1~deb12u3",
+   "nginx 1.28.0-1~bookworm"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:deb/debian/curl@7.88.1-10+deb12u14?arch=amd64&distro=debian-12&distro_name=bookworm",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:deb/debian/curl@7.88.1-10%2Bdeb12u14?arch=amd64&distro=debian-12&distro_name=bookworm",
+    "tls": {
+     "defaultGroups": "x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "classical",
+     "defaultSource": "pkg:deb/debian/libssl3@3.0.17-1~deb12u3?arch=amd64&distro=debian-12&distro_name=bookworm",
+     "hybridPqFrom": "3.5.0",
+     "hybridPqSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/libssl3@3.0.17-1~deb12u3?arch=amd64&distro=debian-12&distro_name=bookworm",
+    "type": "library",
+    "name": "libssl3",
+    "purl": "pkg:deb/debian/libssl3@3.0.17-1~deb12u3?arch=amd64&distro=debian-12&distro_name=bookworm",
+    "tls": {
+     "defaultGroups": "x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "defaultKeyExchange": "classical",
+     "defaultSource": "openssl@>=3.0.0,<3.5.0",
+     "hybridPqFrom": "3.5.0",
+     "hybridPqSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/nginx@1.28.0-1~bookworm?arch=amd64&distro=debian-12&distro_name=bookworm",
+    "type": "library",
+    "name": "nginx",
+    "purl": "pkg:deb/debian/nginx@1.28.0-1~bookworm?arch=amd64&distro=debian-12&distro_name=bookworm",
+    "tls": {
+     "defaultGroups": "x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "classical",
+     "defaultSource": "pkg:deb/debian/libssl3@3.0.17-1~deb12u3?arch=amd64&distro=debian-12&distro_name=bookworm",
+     "hybridPqFrom": "3.5.0",
+     "hybridPqSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/openssl@3.0.17-1~deb12u3?arch=amd64&distro=debian-12&distro_name=bookworm",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:deb/debian/openssl@3.0.17-1~deb12u3?arch=amd64&distro=debian-12&distro_name=bookworm",
+    "tls": {
+     "defaultGroups": "x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "defaultKeyExchange": "classical",
+     "defaultSource": "openssl@>=3.0.0,<3.5.0",
+     "hybridPqFrom": "3.5.0",
+     "hybridPqSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fnginx%2Fnginx.conf",
+    "type": "cryptographic-asset",
+    "name": "nginx.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx",
+     "configuredVersions": "1.2,1.3",
+     "effectiveKeyExchange": "classical",
+     "effectiveSource": "default"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "classical",
+     "defaultSource": "pkg:deb/debian/libssl3@3.0.17-1~deb12u3?arch=amd64&distro=debian-12&distro_name=bookworm",
+     "hybridPqFrom": "3.5.0",
+     "hybridPqSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   }
+  ]
+ },
+ "alpine-nginx": {
+  "packages": [
+   "libssl3-3.5.10-r0",
+   "nginx-1.30.9-r1"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:apk/alpine/curl@8.23.0-r0?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:apk/alpine/curl@8.23.0-r0?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:apk/alpine/libcrypto3@3.5.10-r0?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24"
+    }
+   },
+   {
+    "bom-ref": "pkg:apk/alpine/libcrypto3@3.5.10-r0?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24",
+    "type": "library",
+    "name": "libcrypto3",
+    "purl": "pkg:apk/alpine/libcrypto3@3.5.10-r0?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:apk/alpine/openssl@3.5.10-r0?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:apk/alpine/openssl@3.5.10-r0?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:apk/alpine/libssl3@3.5.10-r0?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24",
+    "type": "library",
+    "name": "libssl3",
+    "purl": "pkg:apk/alpine/libssl3@3.5.10-r0?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:apk/alpine/nginx@1.30.9-r1?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24",
+    "type": "library",
+    "name": "nginx",
+    "purl": "pkg:apk/alpine/nginx@1.30.9-r1?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:apk/alpine/libcrypto3@3.5.10-r0?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fnginx%2Fnginx.conf",
+    "type": "cryptographic-asset",
+    "name": "nginx.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx",
+     "configuredVersions": "1.2,1.3",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "default"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:apk/alpine/libcrypto3@3.5.10-r0?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24"
+    }
+   }
+  ]
+ },
+ "ubi9-nginx-policy-pq": {
+  "packages": [
+   "openssl-libs 3.5.10-1.el9_9",
+   "nginx 1.26.3-10.module+el9.9.0+25360+9b756829.4",
+   "Groups = *?X25519MLKEM768:?x25519_mlkem768:?SecP256r1MLKEM768:?p256_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:rpm/redhat/curl@7.76.1-44.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:rpm/redhat/curl@7.76.1-44.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/nginx@2:1.26.3-10.module+el9.9.0+25360+9b756829.4?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=2",
+    "type": "library",
+    "name": "nginx",
+    "purl": "pkg:rpm/redhat/nginx@2:1.26.3-10.module%2Bel9.9.0%2B25360%2B9b756829.4?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=2",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "type": "library",
+    "name": "openssl-libs",
+    "purl": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/openssl@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:rpm/redhat/openssl@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/python3.9@3.9.25-17.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "python3.9",
+    "purl": "pkg:rpm/redhat/python3.9@3.9.25-17.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/python3@3.9.25-17.el9_9.1?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "python3",
+    "purl": "pkg:rpm/redhat/python3@3.9.25-17.el9_9.1?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fnginx%2Fnginx.conf",
+    "type": "cryptographic-asset",
+    "name": "nginx.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx",
+     "configuredVersions": "1.2,1.3",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "default"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fpki%2Ftls%2Fopenssl.cnf",
+    "type": "cryptographic-asset",
+    "name": "openssl.cnf",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf",
+     "configuredCipherSuites": "kEECDH,kRSA,kEDH,kPSK,kDHEPSK,kECDHEPSK,kRSAPSK",
+     "configuredGroups": "X25519MLKEM768,x25519_mlkem768,SecP256r1MLKEM768,p256_mlkem768,SecP384r1MLKEM1024,p384_mlkem1024,x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "configuredHybridPq": "true",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/X25519MLKEM768@combiner",
+    "type": "cryptographic-asset",
+    "name": "X25519MLKEM768",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+    "type": "cryptographic-asset",
+    "name": "x25519",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ML-KEM-768@2.16.840.1.101.3.4.4.2",
+    "type": "cryptographic-asset",
+    "name": "ML-KEM-768",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/SecP256r1MLKEM768@combiner",
+    "type": "cryptographic-asset",
+    "name": "SecP256r1MLKEM768",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P256@1.3.132.1.12-P256",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P256",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/SecP384r1MLKEM1024@combiner",
+    "type": "cryptographic-asset",
+    "name": "SecP384r1MLKEM1024",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P384@1.3.132.1.12-P384",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P384",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ML-KEM-1024@2.16.840.1.101.3.4.4.3",
+    "type": "cryptographic-asset",
+    "name": "ML-KEM-1024",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x448@1.3.101.111",
+    "type": "cryptographic-asset",
+    "name": "x448",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P521@1.3.132.1.12-P521",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P521",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe2048@1.2.840.113549.1.3.1-ffdhe2048",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe2048",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe3072@1.2.840.113549.1.3.1-ffdhe3072",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe3072",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe4096@1.2.840.113549.1.3.1-ffdhe4096",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe4096",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe6144@1.2.840.113549.1.3.1-ffdhe6144",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe6144",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe8192@1.2.840.113549.1.3.1-ffdhe8192",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe8192",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/python3.9#usr/bin/python3.9",
+    "type": "file",
+    "name": "python3.9",
+    "purl": "pkg:generic/python3.9#usr/bin/python3.9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   }
+  ]
+ },
+ "ubi9-nginx-own-hybrid": {
+  "packages": [
+   "openssl-libs 3.5.10-1.el9_9",
+   "nginx 1.26.3-10.module+el9.9.0+25360+9b756829.4",
+   "Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:rpm/redhat/curl@7.76.1-44.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:rpm/redhat/curl@7.76.1-44.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/nginx@2:1.26.3-10.module+el9.9.0+25360+9b756829.4?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=2",
+    "type": "library",
+    "name": "nginx",
+    "purl": "pkg:rpm/redhat/nginx@2:1.26.3-10.module%2Bel9.9.0%2B25360%2B9b756829.4?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=2",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "type": "library",
+    "name": "openssl-libs",
+    "purl": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/openssl@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:rpm/redhat/openssl@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/python3.9@3.9.25-17.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "python3.9",
+    "purl": "pkg:rpm/redhat/python3.9@3.9.25-17.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/python3@3.9.25-17.el9_9.1?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "python3",
+    "purl": "pkg:rpm/redhat/python3@3.9.25-17.el9_9.1?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fnginx%2Fnginx.conf",
+    "type": "cryptographic-asset",
+    "name": "nginx.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx",
+     "configuredGroups": "X25519MLKEM768,x25519",
+     "configuredHybridPq": "true",
+     "configuredVersions": "1.2,1.3",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/X25519MLKEM768@combiner",
+    "type": "cryptographic-asset",
+    "name": "X25519MLKEM768",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+    "type": "cryptographic-asset",
+    "name": "x25519",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ML-KEM-768@2.16.840.1.101.3.4.4.2",
+    "type": "cryptographic-asset",
+    "name": "ML-KEM-768",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fpki%2Ftls%2Fopenssl.cnf",
+    "type": "cryptographic-asset",
+    "name": "openssl.cnf",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf",
+     "configuredCipherSuites": "kEECDH,kRSA,kEDH,kPSK,kDHEPSK,kECDHEPSK,kRSAPSK",
+     "configuredGroups": "x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "configuredHybridPq": "false",
+     "effectiveConflict": "true",
+     "effectiveKeyExchange": "classical",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P256@1.3.132.1.12-P256",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P256",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x448@1.3.101.111",
+    "type": "cryptographic-asset",
+    "name": "x448",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P521@1.3.132.1.12-P521",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P521",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P384@1.3.132.1.12-P384",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P384",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe2048@1.2.840.113549.1.3.1-ffdhe2048",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe2048",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe3072@1.2.840.113549.1.3.1-ffdhe3072",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe3072",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe4096@1.2.840.113549.1.3.1-ffdhe4096",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe4096",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe6144@1.2.840.113549.1.3.1-ffdhe6144",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe6144",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe8192@1.2.840.113549.1.3.1-ffdhe8192",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe8192",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/python3.9#usr/bin/python3.9",
+    "type": "file",
+    "name": "python3.9",
+    "purl": "pkg:generic/python3.9#usr/bin/python3.9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   }
+  ]
+ },
+ "ubi9-httpd-own-hybrid": {
+  "packages": [
+   "openssl-libs 3.5.10-1.el9_9",
+   "httpd 2.4.62-18.el9_9.1",
+   "Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:rpm/redhat/curl@7.76.1-44.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:rpm/redhat/curl@7.76.1-44.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/httpd@2.4.62-18.el9_9.1?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "httpd",
+    "purl": "pkg:rpm/redhat/httpd@2.4.62-18.el9_9.1?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/httpd@1:2.4.62-18.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "type": "library",
+    "name": "httpd",
+    "purl": "pkg:rpm/redhat/httpd@1:2.4.62-18.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "type": "library",
+    "name": "openssl-libs",
+    "purl": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/openssl@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:rpm/redhat/openssl@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/python3.9@3.9.25-17.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "python3.9",
+    "purl": "pkg:rpm/redhat/python3.9@3.9.25-17.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/python3@3.9.25-17.el9_9.1?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "python3",
+    "purl": "pkg:rpm/redhat/python3@3.9.25-17.el9_9.1?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fhttpd%2Fconf.d%2Fssl.conf",
+    "type": "cryptographic-asset",
+    "name": "ssl.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "apache",
+     "configuredGroups": "X25519MLKEM768,x25519",
+     "configuredHybridPq": "true",
+     "configuredVersions": "1.2,1.3",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/X25519MLKEM768@combiner",
+    "type": "cryptographic-asset",
+    "name": "X25519MLKEM768",
+    "purl": "",
+    "tls": {
+     "configSource": "apache"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+    "type": "cryptographic-asset",
+    "name": "x25519",
+    "purl": "",
+    "tls": {
+     "configSource": "apache"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ML-KEM-768@2.16.840.1.101.3.4.4.2",
+    "type": "cryptographic-asset",
+    "name": "ML-KEM-768",
+    "purl": "",
+    "tls": {
+     "configSource": "apache"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fpki%2Ftls%2Fopenssl.cnf",
+    "type": "cryptographic-asset",
+    "name": "openssl.cnf",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf",
+     "configuredCipherSuites": "kEECDH,kRSA,kEDH,kPSK,kDHEPSK,kECDHEPSK,kRSAPSK",
+     "configuredGroups": "x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "configuredHybridPq": "false",
+     "effectiveConflict": "true",
+     "effectiveKeyExchange": "classical",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P256@1.3.132.1.12-P256",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P256",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x448@1.3.101.111",
+    "type": "cryptographic-asset",
+    "name": "x448",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P521@1.3.132.1.12-P521",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P521",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P384@1.3.132.1.12-P384",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P384",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe2048@1.2.840.113549.1.3.1-ffdhe2048",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe2048",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe3072@1.2.840.113549.1.3.1-ffdhe3072",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe3072",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe4096@1.2.840.113549.1.3.1-ffdhe4096",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe4096",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe6144@1.2.840.113549.1.3.1-ffdhe6144",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe6144",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe8192@1.2.840.113549.1.3.1-ffdhe8192",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe8192",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/python3.9#usr/bin/python3.9",
+    "type": "file",
+    "name": "python3.9",
+    "purl": "pkg:generic/python3.9#usr/bin/python3.9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   }
+  ]
+ },
+ "debian13-nginx-own-classical": {
+  "packages": [
+   "libssl3t64 3.5.10-1~deb13u1",
+   "nginx 1.30.9-1~trixie"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:deb/debian/curl@8.14.1-2+deb13u7?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:deb/debian/curl@8.14.1-2%2Bdeb13u7?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "libssl3t64",
+    "purl": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/nginx@1.30.9-1~trixie?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "nginx",
+    "purl": "pkg:deb/debian/nginx@1.30.9-1~trixie?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/openssl@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:deb/debian/openssl@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fnginx%2Fnginx.conf",
+    "type": "cryptographic-asset",
+    "name": "nginx.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx",
+     "configuredGroups": "x25519,secp256r1",
+     "configuredHybridPq": "false",
+     "configuredVersions": "1.2,1.3",
+     "effectiveConflict": "true",
+     "effectiveKeyExchange": "classical",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+    "type": "cryptographic-asset",
+    "name": "x25519",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P256@1.3.132.1.12-P256",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P256",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie"
+    }
+   }
+  ]
+ },
+ "debian13-nginx-openssl-cnf": {
+  "packages": [
+   "libssl3t64 3.5.10-1~deb13u1",
+   "nginx 1.30.9-1~trixie"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:deb/debian/curl@8.14.1-2+deb13u7?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:deb/debian/curl@8.14.1-2%2Bdeb13u7?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "libssl3t64",
+    "purl": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/nginx@1.30.9-1~trixie?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "nginx",
+    "purl": "pkg:deb/debian/nginx@1.30.9-1~trixie?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/openssl@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:deb/debian/openssl@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fnginx%2Fnginx.conf",
+    "type": "cryptographic-asset",
+    "name": "nginx.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx",
+     "configuredVersions": "1.2,1.3",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "default"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fssl%2Fopenssl.cnf",
+    "type": "cryptographic-asset",
+    "name": "openssl.cnf",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf",
+     "configuredGroups": "x25519,secp256r1",
+     "configuredHybridPq": "false",
+     "effectiveConflict": "true",
+     "effectiveKeyExchange": "classical",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+    "type": "cryptographic-asset",
+    "name": "x25519",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P256@1.3.132.1.12-P256",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P256",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie"
+    }
+   }
+  ]
+ },
+ "debian13-nginx-cnf-typo": {
+  "packages": [
+   "libssl3t64 3.5.10-1~deb13u1",
+   "nginx 1.30.9-1~trixie"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:deb/debian/curl@8.14.1-2+deb13u7?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:deb/debian/curl@8.14.1-2%2Bdeb13u7?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "libssl3t64",
+    "purl": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/nginx@1.30.9-1~trixie?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "nginx",
+    "purl": "pkg:deb/debian/nginx@1.30.9-1~trixie?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/openssl@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:deb/debian/openssl@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fnginx%2Fnginx.conf",
+    "type": "cryptographic-asset",
+    "name": "nginx.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx",
+     "configuredVersions": "1.2,1.3",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "default"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fssl%2Fopenssl.cnf",
+    "type": "cryptographic-asset",
+    "name": "openssl.cnf",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf",
+     "configuredGroups": "x25519,secp256r1",
+     "configuredHybridPq": "false",
+     "effectiveConflict": "true",
+     "effectiveKeyExchange": "classical",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+    "type": "cryptographic-asset",
+    "name": "x25519",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P256@1.3.132.1.12-P256",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P256",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie"
+    }
+   }
+  ]
+ },
+ "debian13-nginx-tls12": {
+  "packages": [
+   "libssl3t64 3.5.10-1~deb13u1",
+   "nginx 1.30.9-1~trixie"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:deb/debian/curl@8.14.1-2+deb13u7?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:deb/debian/curl@8.14.1-2%2Bdeb13u7?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "libssl3t64",
+    "purl": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/nginx@1.30.9-1~trixie?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "nginx",
+    "purl": "pkg:deb/debian/nginx@1.30.9-1~trixie?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/openssl@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:deb/debian/openssl@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fnginx%2Fnginx.conf",
+    "type": "cryptographic-asset",
+    "name": "nginx.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx",
+     "configuredVersions": "1.2",
+     "effectiveConflict": "true",
+     "effectiveKeyExchange": "classical",
+     "effectiveSource": "configured",
+     "maxVersion": "1.2"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie"
+    }
+   }
+  ]
+ },
+ "debian13-nginx-http-classical": {
+  "packages": [
+   "libssl3t64 3.5.10-1~deb13u1",
+   "nginx 1.30.9-1~trixie"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:deb/debian/curl@8.14.1-2+deb13u7?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:deb/debian/curl@8.14.1-2%2Bdeb13u7?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "libssl3t64",
+    "purl": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/nginx@1.30.9-1~trixie?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "nginx",
+    "purl": "pkg:deb/debian/nginx@1.30.9-1~trixie?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/openssl@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:deb/debian/openssl@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fnginx%2Fconf.d%2Flab.conf",
+    "type": "cryptographic-asset",
+    "name": "lab.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx",
+     "configuredVersions": "1.2,1.3",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "default"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fnginx%2Fnginx.conf",
+    "type": "cryptographic-asset",
+    "name": "nginx.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx",
+     "configuredGroups": "x25519,secp256r1",
+     "configuredHybridPq": "false",
+     "effectiveConflict": "true",
+     "effectiveKeyExchange": "classical",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+    "type": "cryptographic-asset",
+    "name": "x25519",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P256@1.3.132.1.12-P256",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P256",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie"
+    }
+   }
+  ]
+ },
+ "ubi9-nginx-http-hybrid": {
+  "packages": [
+   "openssl-libs 3.5.10-1.el9_9",
+   "nginx 1.26.3-10.module+el9.9.0+25360+9b756829.4",
+   "Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:rpm/redhat/curl@7.76.1-44.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:rpm/redhat/curl@7.76.1-44.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/nginx@2:1.26.3-10.module+el9.9.0+25360+9b756829.4?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=2",
+    "type": "library",
+    "name": "nginx",
+    "purl": "pkg:rpm/redhat/nginx@2:1.26.3-10.module%2Bel9.9.0%2B25360%2B9b756829.4?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=2",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "type": "library",
+    "name": "openssl-libs",
+    "purl": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/openssl@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:rpm/redhat/openssl@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/python3.9@3.9.25-17.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "python3.9",
+    "purl": "pkg:rpm/redhat/python3.9@3.9.25-17.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/python3@3.9.25-17.el9_9.1?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "python3",
+    "purl": "pkg:rpm/redhat/python3@3.9.25-17.el9_9.1?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fnginx%2Fconf.d%2Flab.conf",
+    "type": "cryptographic-asset",
+    "name": "lab.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx",
+     "configuredVersions": "1.2,1.3",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "default"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fnginx%2Fnginx.conf",
+    "type": "cryptographic-asset",
+    "name": "nginx.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx",
+     "configuredGroups": "X25519MLKEM768,x25519",
+     "configuredHybridPq": "true",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/X25519MLKEM768@combiner",
+    "type": "cryptographic-asset",
+    "name": "X25519MLKEM768",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+    "type": "cryptographic-asset",
+    "name": "x25519",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ML-KEM-768@2.16.840.1.101.3.4.4.2",
+    "type": "cryptographic-asset",
+    "name": "ML-KEM-768",
+    "purl": "",
+    "tls": {
+     "configSource": "nginx"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fpki%2Ftls%2Fopenssl.cnf",
+    "type": "cryptographic-asset",
+    "name": "openssl.cnf",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf",
+     "configuredCipherSuites": "kEECDH,kRSA,kEDH,kPSK,kDHEPSK,kECDHEPSK,kRSAPSK",
+     "configuredGroups": "x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "configuredHybridPq": "false",
+     "effectiveConflict": "true",
+     "effectiveKeyExchange": "classical",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P256@1.3.132.1.12-P256",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P256",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x448@1.3.101.111",
+    "type": "cryptographic-asset",
+    "name": "x448",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P521@1.3.132.1.12-P521",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P521",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P384@1.3.132.1.12-P384",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P384",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe2048@1.2.840.113549.1.3.1-ffdhe2048",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe2048",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe3072@1.2.840.113549.1.3.1-ffdhe3072",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe3072",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe4096@1.2.840.113549.1.3.1-ffdhe4096",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe4096",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe6144@1.2.840.113549.1.3.1-ffdhe6144",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe6144",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe8192@1.2.840.113549.1.3.1-ffdhe8192",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe8192",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/python3.9#usr/bin/python3.9",
+    "type": "file",
+    "name": "python3.9",
+    "purl": "pkg:generic/python3.9#usr/bin/python3.9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   }
+  ]
+ },
+ "ubi10-httpd-file-classical": {
+  "packages": [
+   "openssl-libs 3.5.10-1.el10_3",
+   "httpd 2.4.63-20.el10_3.1",
+   "Groups = *?X25519MLKEM768:?x25519_mlkem768:?SecP256r1MLKEM768:?p256_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*?X25519:?secp256r1:?X448:?secp521r1:?secp384r1:?ffdhe2048:?ffdhe3072:?ffdhe4096:?ffdhe6144:?ffdhe8192"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:rpm/redhat/curl@8.12.1-9.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:rpm/redhat/curl@8.12.1-9.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/httpd@2.4.63-20.el10_3.1?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "type": "library",
+    "name": "httpd",
+    "purl": "pkg:rpm/redhat/httpd@2.4.63-20.el10_3.1?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/httpd@1:2.4.63-20.el10_3.1?arch=src&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1",
+    "type": "library",
+    "name": "httpd",
+    "purl": "pkg:rpm/redhat/httpd@1:2.4.63-20.el10_3.1?arch=src&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1",
+    "type": "library",
+    "name": "openssl-libs",
+    "purl": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/openssl@1:3.5.10-1.el10_3?arch=src&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:rpm/redhat/openssl@1:3.5.10-1.el10_3?arch=src&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/python3.12@3.12.16-3.el10_3?arch=src&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "type": "library",
+    "name": "python3.12",
+    "purl": "pkg:rpm/redhat/python3.12@3.12.16-3.el10_3?arch=src&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/python3@3.12.16-3.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "type": "library",
+    "name": "python3",
+    "purl": "pkg:rpm/redhat/python3@3.12.16-3.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fhttpd%2Fconf.d%2Fgroups.conf",
+    "type": "cryptographic-asset",
+    "name": "groups.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "apache",
+     "configuredGroups": "x25519,secp256r1",
+     "configuredHybridPq": "false",
+     "effectiveConflict": "true",
+     "effectiveKeyExchange": "classical",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+    "type": "cryptographic-asset",
+    "name": "x25519",
+    "purl": "",
+    "tls": {
+     "configSource": "apache"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P256@1.3.132.1.12-P256",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P256",
+    "purl": "",
+    "tls": {
+     "configSource": "apache"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fhttpd%2Fconf.d%2Fssl.conf",
+    "type": "cryptographic-asset",
+    "name": "ssl.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "apache",
+     "configuredCipherSuites": "PROFILE=SYSTEM",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "default"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fpki%2Ftls%2Fopenssl.cnf",
+    "type": "cryptographic-asset",
+    "name": "openssl.cnf",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf",
+     "configuredCipherSuites": "kEECDH,kEDH,kPSK,kDHEPSK,kECDHEPSK,kRSAPSK",
+     "configuredGroups": "X25519MLKEM768,x25519_mlkem768,SecP256r1MLKEM768,p256_mlkem768,SecP384r1MLKEM1024,p384_mlkem1024,x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "configuredHybridPq": "true",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/X25519MLKEM768@combiner",
+    "type": "cryptographic-asset",
+    "name": "X25519MLKEM768",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ML-KEM-768@2.16.840.1.101.3.4.4.2",
+    "type": "cryptographic-asset",
+    "name": "ML-KEM-768",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/SecP256r1MLKEM768@combiner",
+    "type": "cryptographic-asset",
+    "name": "SecP256r1MLKEM768",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/SecP384r1MLKEM1024@combiner",
+    "type": "cryptographic-asset",
+    "name": "SecP384r1MLKEM1024",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P384@1.3.132.1.12-P384",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P384",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ML-KEM-1024@2.16.840.1.101.3.4.4.3",
+    "type": "cryptographic-asset",
+    "name": "ML-KEM-1024",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x448@1.3.101.111",
+    "type": "cryptographic-asset",
+    "name": "x448",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P521@1.3.132.1.12-P521",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P521",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe2048@1.2.840.113549.1.3.1-ffdhe2048",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe2048",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe3072@1.2.840.113549.1.3.1-ffdhe3072",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe3072",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe4096@1.2.840.113549.1.3.1-ffdhe4096",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe4096",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe6144@1.2.840.113549.1.3.1-ffdhe6144",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe6144",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe8192@1.2.840.113549.1.3.1-ffdhe8192",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe8192",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/python3.12#usr/bin/python3.12",
+    "type": "file",
+    "name": "python3.12",
+    "purl": "pkg:generic/python3.12#usr/bin/python3.12",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el10_3?arch=x86_64&distro=redhat-10.3&distro_name=enterprise_linux-10&epoch=1"
+    }
+   }
+  ]
+ },
+ "ubi9-httpd-file-hybrid": {
+  "packages": [
+   "openssl-libs 3.5.10-1.el9_9",
+   "httpd 2.4.62-18.el9_9.1",
+   "Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:rpm/redhat/curl@7.76.1-44.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:rpm/redhat/curl@7.76.1-44.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/httpd@2.4.62-18.el9_9.1?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "httpd",
+    "purl": "pkg:rpm/redhat/httpd@2.4.62-18.el9_9.1?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/httpd@1:2.4.62-18.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "type": "library",
+    "name": "httpd",
+    "purl": "pkg:rpm/redhat/httpd@1:2.4.62-18.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "type": "library",
+    "name": "openssl-libs",
+    "purl": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/openssl@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:rpm/redhat/openssl@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/python3.9@3.9.25-17.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "python3.9",
+    "purl": "pkg:rpm/redhat/python3.9@3.9.25-17.el9_9.1?arch=src&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/redhat/python3@3.9.25-17.el9_9.1?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "type": "library",
+    "name": "python3",
+    "purl": "pkg:rpm/redhat/python3@3.9.25-17.el9_9.1?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fhttpd%2Fconf.d%2Fgroups.conf",
+    "type": "cryptographic-asset",
+    "name": "groups.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "apache",
+     "configuredGroups": "X25519MLKEM768,x25519",
+     "configuredHybridPq": "true",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/X25519MLKEM768@combiner",
+    "type": "cryptographic-asset",
+    "name": "X25519MLKEM768",
+    "purl": "",
+    "tls": {
+     "configSource": "apache"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+    "type": "cryptographic-asset",
+    "name": "x25519",
+    "purl": "",
+    "tls": {
+     "configSource": "apache"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ML-KEM-768@2.16.840.1.101.3.4.4.2",
+    "type": "cryptographic-asset",
+    "name": "ML-KEM-768",
+    "purl": "",
+    "tls": {
+     "configSource": "apache"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fhttpd%2Fconf.d%2Fssl.conf",
+    "type": "cryptographic-asset",
+    "name": "ssl.conf",
+    "purl": "",
+    "tls": {
+     "configSource": "apache",
+     "configuredCipherSuites": "PROFILE=SYSTEM",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "default"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fpki%2Ftls%2Fopenssl.cnf",
+    "type": "cryptographic-asset",
+    "name": "openssl.cnf",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf",
+     "configuredCipherSuites": "kEECDH,kRSA,kEDH,kPSK,kDHEPSK,kECDHEPSK,kRSAPSK",
+     "configuredGroups": "x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "configuredHybridPq": "false",
+     "effectiveConflict": "true",
+     "effectiveKeyExchange": "classical",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P256@1.3.132.1.12-P256",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P256",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x448@1.3.101.111",
+    "type": "cryptographic-asset",
+    "name": "x448",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P521@1.3.132.1.12-P521",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P521",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P384@1.3.132.1.12-P384",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P384",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe2048@1.2.840.113549.1.3.1-ffdhe2048",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe2048",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe3072@1.2.840.113549.1.3.1-ffdhe3072",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe3072",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe4096@1.2.840.113549.1.3.1-ffdhe4096",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe4096",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe6144@1.2.840.113549.1.3.1-ffdhe6144",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe6144",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe8192@1.2.840.113549.1.3.1-ffdhe8192",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe8192",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/python3.9#usr/bin/python3.9",
+    "type": "file",
+    "name": "python3.9",
+    "purl": "pkg:generic/python3.9#usr/bin/python3.9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/redhat/openssl-libs@1:3.5.10-1.el9_9?arch=x86_64&distro=redhat-9.9&distro_name=enterprise_linux-9&epoch=1"
+    }
+   }
+  ]
+ },
+ "debian12-haproxy": {
+  "packages": [
+   "haproxy 2.6.12-1+deb12u4",
+   "libssl3 3.0.22-1~deb12u2"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:deb/debian/haproxy@2.6.12-1+deb12u4?arch=amd64&distro=debian-12&distro_name=bookworm",
+    "type": "library",
+    "name": "haproxy",
+    "purl": "pkg:deb/debian/haproxy@2.6.12-1%2Bdeb12u4?arch=amd64&distro=debian-12&distro_name=bookworm",
+    "tls": {
+     "defaultKeyExchange": "classical",
+     "defaultSource": "haproxy@classical",
+     "hybridPqFrom": "never"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/libssl3@3.0.22-1~deb12u2?arch=amd64&distro=debian-12&distro_name=bookworm",
+    "type": "library",
+    "name": "libssl3",
+    "purl": "pkg:deb/debian/libssl3@3.0.22-1~deb12u2?arch=amd64&distro=debian-12&distro_name=bookworm",
+    "tls": {
+     "defaultGroups": "x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "defaultKeyExchange": "classical",
+     "defaultSource": "openssl@>=3.0.0,<3.5.0",
+     "hybridPqFrom": "3.5.0",
+     "hybridPqSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/openssl@3.0.22-1~deb12u2?arch=source&distro=debian-12&distro_name=bookworm",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:deb/debian/openssl@3.0.22-1~deb12u2?arch=source&distro=debian-12&distro_name=bookworm",
+    "tls": {
+     "defaultGroups": "x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "defaultKeyExchange": "classical",
+     "defaultSource": "openssl@>=3.0.0,<3.5.0",
+     "hybridPqFrom": "3.5.0",
+     "hybridPqSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/infra:%2Fetc%2Fhaproxy%2Fhaproxy.cfg:3",
+    "type": "cryptographic-asset",
+    "name": "haproxy.cfg",
+    "purl": "",
+    "tls": {
+     "configSource": "infra:haproxy",
+     "configuredVersions": "1.2"
+    }
+   }
+  ]
+ },
+ "debian13-haproxy": {
+  "packages": [
+   "haproxy 3.0.11-1+deb13u6",
+   "libssl3t64 3.5.10-1~deb13u1"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:deb/debian/haproxy@3.0.11-1+deb13u6?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "haproxy",
+    "purl": "pkg:deb/debian/haproxy@3.0.11-1%2Bdeb13u6?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultKeyExchange": "classical",
+     "defaultSource": "haproxy@classical",
+     "hybridPqFrom": "never"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "libssl3t64",
+    "purl": "pkg:deb/debian/libssl3t64@3.5.10-1~deb13u1?arch=amd64&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/debian/openssl@3.5.10-1~deb13u1?arch=source&distro=debian-13&distro_name=trixie",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:deb/debian/openssl@3.5.10-1~deb13u1?arch=source&distro=debian-13&distro_name=trixie",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/infra:%2Fetc%2Fhaproxy%2Fhaproxy.cfg:3",
+    "type": "cryptographic-asset",
+    "name": "haproxy.cfg",
+    "purl": "",
+    "tls": {
+     "configSource": "infra:haproxy",
+     "configuredVersions": "1.2"
+    }
+   }
+  ]
+ },
+ "ubuntu2604-haproxy": {
+  "packages": [
+   "haproxy 3.2.25-0ubuntu0.26.04.2",
+   "libssl3t64 3.5.5-1ubuntu3.7"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:deb/ubuntu/haproxy@3.2.25-0ubuntu0.26.04.2?arch=amd64&distro=ubuntu-26.04&distro_name=resolute",
+    "type": "library",
+    "name": "haproxy",
+    "purl": "pkg:deb/ubuntu/haproxy@3.2.25-0ubuntu0.26.04.2?arch=amd64&distro=ubuntu-26.04&distro_name=resolute",
+    "tls": {
+     "defaultKeyExchange": "classical",
+     "defaultSource": "haproxy@classical",
+     "hybridPqFrom": "never"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/ubuntu/libssl3t64@3.5.5-1ubuntu3.7?arch=amd64&distro=ubuntu-26.04&distro_name=resolute",
+    "type": "library",
+    "name": "libssl3t64",
+    "purl": "pkg:deb/ubuntu/libssl3t64@3.5.5-1ubuntu3.7?arch=amd64&distro=ubuntu-26.04&distro_name=resolute",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:deb/ubuntu/openssl@3.5.5-1ubuntu3.7?arch=source&distro=ubuntu-26.04&distro_name=resolute",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:deb/ubuntu/openssl@3.5.5-1ubuntu3.7?arch=source&distro=ubuntu-26.04&distro_name=resolute",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/infra:%2Fetc%2Fhaproxy%2Fhaproxy.cfg:3",
+    "type": "cryptographic-asset",
+    "name": "haproxy.cfg",
+    "purl": "",
+    "tls": {
+     "configSource": "infra:haproxy",
+     "configuredVersions": "1.2"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/pebble",
+    "type": "file",
+    "name": "pebble",
+    "purl": "pkg:generic/pebble",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,SecP256r1MLKEM768,SecP384r1MLKEM1024,x25519,secp256r1,secp384r1,secp521r1",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "go@>=1.27.0,<1.27.5"
+    }
+   }
+  ]
+ },
+ "alpine-haproxy": {
+  "packages": [
+   "libssl3-3.5.9-r0",
+   "haproxy-3.4.10-r0"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:apk/alpine/haproxy@3.4.10-r0?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24",
+    "type": "library",
+    "name": "haproxy",
+    "purl": "pkg:apk/alpine/haproxy@3.4.10-r0?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24",
+    "tls": {
+     "defaultKeyExchange": "classical",
+     "defaultSource": "haproxy@classical",
+     "hybridPqFrom": "never"
+    }
+   },
+   {
+    "bom-ref": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24",
+    "type": "library",
+    "name": "libcrypto3",
+    "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:apk/alpine/openssl@3.5.9-r0?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:apk/alpine/openssl@3.5.9-r0?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24",
+    "type": "library",
+    "name": "libssl3",
+    "purl": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=alpine-3.24.4&distro_name=alpine-3.24",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/infra:%2Fetc%2Fhaproxy%2Fhaproxy.cfg:3",
+    "type": "cryptographic-asset",
+    "name": "haproxy.cfg",
+    "purl": "",
+    "tls": {
+     "configSource": "infra:haproxy",
+     "configuredVersions": "1.2"
+    }
+   }
+  ]
+ },
+ "almalinux10-haproxy": {
+  "packages": [
+   "openssl-libs 3.5.9-1.el10_3.alma.1",
+   "haproxy 3.0.5-7.el10_3.1",
+   "Groups = *?X25519MLKEM768:?x25519_mlkem768:?SecP256r1MLKEM768:?p256_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*?X25519:?secp256r1:?X448:?secp521r1:?secp384r1:?ffdhe2048:?ffdhe3072:?ffdhe4096:?ffdhe6144:?ffdhe8192"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:rpm/almalinux/curl@8.12.1-6.el10?arch=x86_64&distro=almalinux-10.3",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:rpm/almalinux/curl@8.12.1-6.el10?arch=x86_64&distro=almalinux-10.3",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/almalinux/openssl-libs@1:3.5.9-1.el10_3.alma.1?arch=x86_64&distro=almalinux-10.3&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/almalinux/haproxy@3.0.5-7.el10_3.1?arch=x86_64&distro=almalinux-10.3",
+    "type": "library",
+    "name": "haproxy",
+    "purl": "pkg:rpm/almalinux/haproxy@3.0.5-7.el10_3.1?arch=x86_64&distro=almalinux-10.3",
+    "tls": {
+     "defaultKeyExchange": "classical",
+     "defaultSource": "haproxy@classical",
+     "hybridPqFrom": "never"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/almalinux/openssl@1:3.5.9-1.el10_3.alma.1?arch=src&distro=almalinux-10.3&epoch=1",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:rpm/almalinux/openssl@1:3.5.9-1.el10_3.alma.1?arch=src&distro=almalinux-10.3&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/almalinux/openssl-libs@1:3.5.9-1.el10_3.alma.1?arch=x86_64&distro=almalinux-10.3&epoch=1",
+    "type": "library",
+    "name": "openssl-libs",
+    "purl": "pkg:rpm/almalinux/openssl-libs@1:3.5.9-1.el10_3.alma.1?arch=x86_64&distro=almalinux-10.3&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/almalinux/python3.12@3.12.16-2.el10_3?arch=src&distro=almalinux-10.3",
+    "type": "library",
+    "name": "python3.12",
+    "purl": "pkg:rpm/almalinux/python3.12@3.12.16-2.el10_3?arch=src&distro=almalinux-10.3",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/almalinux/openssl@1:3.5.9-1.el10_3.alma.1?arch=src&distro=almalinux-10.3&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/almalinux/python3@3.12.16-2.el10_3?arch=x86_64&distro=almalinux-10.3",
+    "type": "library",
+    "name": "python3",
+    "purl": "pkg:rpm/almalinux/python3@3.12.16-2.el10_3?arch=x86_64&distro=almalinux-10.3",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/almalinux/openssl-libs@1:3.5.9-1.el10_3.alma.1?arch=x86_64&distro=almalinux-10.3&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fpki%2Ftls%2Fopenssl.cnf",
+    "type": "cryptographic-asset",
+    "name": "openssl.cnf",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf",
+     "configuredCipherSuites": "kEECDH,kEDH,kPSK,kDHEPSK,kECDHEPSK,kRSAPSK",
+     "configuredGroups": "X25519MLKEM768,x25519_mlkem768,SecP256r1MLKEM768,p256_mlkem768,SecP384r1MLKEM1024,p384_mlkem1024,x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "configuredHybridPq": "true",
+     "effectiveKeyExchange": "hybrid-pq",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/X25519MLKEM768@combiner",
+    "type": "cryptographic-asset",
+    "name": "X25519MLKEM768",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+    "type": "cryptographic-asset",
+    "name": "x25519",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ML-KEM-768@2.16.840.1.101.3.4.4.2",
+    "type": "cryptographic-asset",
+    "name": "ML-KEM-768",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/SecP256r1MLKEM768@combiner",
+    "type": "cryptographic-asset",
+    "name": "SecP256r1MLKEM768",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P256@1.3.132.1.12-P256",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P256",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/SecP384r1MLKEM1024@combiner",
+    "type": "cryptographic-asset",
+    "name": "SecP384r1MLKEM1024",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P384@1.3.132.1.12-P384",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P384",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ML-KEM-1024@2.16.840.1.101.3.4.4.3",
+    "type": "cryptographic-asset",
+    "name": "ML-KEM-1024",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x448@1.3.101.111",
+    "type": "cryptographic-asset",
+    "name": "x448",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P521@1.3.132.1.12-P521",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P521",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe2048@1.2.840.113549.1.3.1-ffdhe2048",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe2048",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe3072@1.2.840.113549.1.3.1-ffdhe3072",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe3072",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe4096@1.2.840.113549.1.3.1-ffdhe4096",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe4096",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe6144@1.2.840.113549.1.3.1-ffdhe6144",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe6144",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe8192@1.2.840.113549.1.3.1-ffdhe8192",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe8192",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/infra:%2Fetc%2Fhaproxy%2Fhaproxy.cfg:3",
+    "type": "cryptographic-asset",
+    "name": "haproxy.cfg",
+    "purl": "",
+    "tls": {
+     "configSource": "infra:haproxy",
+     "configuredVersions": "1.2"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/almalinux/openssl@1:3.5.9-1.el10_3.alma.1?arch=src&distro=almalinux-10.3&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/python3.12#usr/bin/python3.12",
+    "type": "file",
+    "name": "python3.12",
+    "purl": "pkg:generic/python3.12#usr/bin/python3.12",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/almalinux/openssl@1:3.5.9-1.el10_3.alma.1?arch=src&distro=almalinux-10.3&epoch=1"
+    }
+   }
+  ]
+ },
+ "almalinux9-haproxy": {
+  "packages": [
+   "openssl-libs 3.5.9-1.el9_9",
+   "haproxy 2.8.14-4.el9_9.1",
+   "Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192"
+  ],
+  "facts": [
+   {
+    "bom-ref": "pkg:rpm/almalinux/curl@7.76.1-43.el9?arch=src&distro=almalinux-9.9",
+    "type": "library",
+    "name": "curl",
+    "purl": "pkg:rpm/almalinux/curl@7.76.1-43.el9?arch=src&distro=almalinux-9.9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/almalinux/openssl-libs@1:3.5.9-1.el9_9?arch=x86_64&distro=almalinux-9.9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/almalinux/haproxy@2.8.14-4.el9_9.1?arch=x86_64&distro=almalinux-9.9",
+    "type": "library",
+    "name": "haproxy",
+    "purl": "pkg:rpm/almalinux/haproxy@2.8.14-4.el9_9.1?arch=x86_64&distro=almalinux-9.9",
+    "tls": {
+     "defaultKeyExchange": "classical",
+     "defaultSource": "haproxy@classical",
+     "hybridPqFrom": "never"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/almalinux/openssl-libs@1:3.5.9-1.el9_9?arch=x86_64&distro=almalinux-9.9&epoch=1",
+    "type": "library",
+    "name": "openssl-libs",
+    "purl": "pkg:rpm/almalinux/openssl-libs@1:3.5.9-1.el9_9?arch=x86_64&distro=almalinux-9.9&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/almalinux/openssl@1:3.5.9-1.el9_9?arch=x86_64&distro=almalinux-9.9&epoch=1",
+    "type": "library",
+    "name": "openssl",
+    "purl": "pkg:rpm/almalinux/openssl@1:3.5.9-1.el9_9?arch=x86_64&distro=almalinux-9.9&epoch=1",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "openssl@>=3.5.0,<4.0.0"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/almalinux/python3.9@3.9.25-16.el9_9?arch=src&distro=almalinux-9.9",
+    "type": "library",
+    "name": "python3.9",
+    "purl": "pkg:rpm/almalinux/python3.9@3.9.25-16.el9_9?arch=src&distro=almalinux-9.9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/almalinux/openssl-libs@1:3.5.9-1.el9_9?arch=x86_64&distro=almalinux-9.9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:rpm/almalinux/python3@3.9.25-16.el9_9?arch=x86_64&distro=almalinux-9.9",
+    "type": "library",
+    "name": "python3",
+    "purl": "pkg:rpm/almalinux/python3@3.9.25-16.el9_9?arch=x86_64&distro=almalinux-9.9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/almalinux/openssl-libs@1:3.5.9-1.el9_9?arch=x86_64&distro=almalinux-9.9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/%2Fetc%2Fpki%2Ftls%2Fopenssl.cnf",
+    "type": "cryptographic-asset",
+    "name": "openssl.cnf",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf",
+     "configuredCipherSuites": "kEECDH,kRSA,kEDH,kPSK,kDHEPSK,kECDHEPSK,kRSAPSK",
+     "configuredGroups": "x25519,secp256r1,x448,secp521r1,secp384r1,ffdhe2048,ffdhe3072,ffdhe4096,ffdhe6144,ffdhe8192",
+     "configuredHybridPq": "false",
+     "effectiveKeyExchange": "classical",
+     "effectiveSource": "configured"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+    "type": "cryptographic-asset",
+    "name": "x25519",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P256@1.3.132.1.12-P256",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P256",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/x448@1.3.101.111",
+    "type": "cryptographic-asset",
+    "name": "x448",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P521@1.3.132.1.12-P521",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P521",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/ECDH-P384@1.3.132.1.12-P384",
+    "type": "cryptographic-asset",
+    "name": "ECDH-P384",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe2048@1.2.840.113549.1.3.1-ffdhe2048",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe2048",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe3072@1.2.840.113549.1.3.1-ffdhe3072",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe3072",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe4096@1.2.840.113549.1.3.1-ffdhe4096",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe4096",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe6144@1.2.840.113549.1.3.1-ffdhe6144",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe6144",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/algorithm/FFDH-ffdhe8192@1.2.840.113549.1.3.1-ffdhe8192",
+    "type": "cryptographic-asset",
+    "name": "FFDH-ffdhe8192",
+    "purl": "",
+    "tls": {
+     "configSource": "openssl-cnf"
+    }
+   },
+   {
+    "bom-ref": "crypto/protocol/tls-config/infra:%2Fetc%2Fhaproxy%2Fhaproxy.cfg:3",
+    "type": "cryptographic-asset",
+    "name": "haproxy.cfg",
+    "purl": "",
+    "tls": {
+     "configSource": "infra:haproxy",
+     "configuredVersions": "1.2"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/curl#usr/bin/curl",
+    "type": "file",
+    "name": "curl",
+    "purl": "pkg:generic/curl#usr/bin/curl",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/almalinux/openssl-libs@1:3.5.9-1.el9_9?arch=x86_64&distro=almalinux-9.9&epoch=1"
+    }
+   },
+   {
+    "bom-ref": "pkg:generic/python3.9#usr/bin/python3.9",
+    "type": "file",
+    "name": "python3.9",
+    "purl": "pkg:generic/python3.9#usr/bin/python3.9",
+    "tls": {
+     "defaultGroups": "X25519MLKEM768,x25519,secp256r1,x448,secp384r1,secp521r1,ffdhe2048,ffdhe3072",
+     "defaultInherited": "openssl",
+     "defaultKeyExchange": "hybrid-pq",
+     "defaultSource": "pkg:rpm/almalinux/openssl-libs@1:3.5.9-1.el9_9?arch=x86_64&distro=almalinux-9.9&epoch=1"
+    }
+   }
+  ]
+ }
+}

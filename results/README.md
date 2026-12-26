@@ -15,5 +15,3 @@ run. Score it with:
 ```sh
 python -m planted.score results/<tool>/<version>/<case>.json
 ```
-
-A table of scores will be generated from these files once there are some.

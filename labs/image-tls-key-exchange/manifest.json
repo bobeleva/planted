@@ -1,0 +1,1756 @@
+{
+ "about": "Does the BOM of a container image state the key exchange that its TLS server uses? Each case is an image with one server. expect.server is what the server accepts on the wire: hybrid-pq when it accepts at least one group that joins ML-KEM with an elliptic curve, classical when it accepts none. expect.statedOn names the component that states it in the BOM: the server's configuration file, or the haproxy package as long as haproxy.cfg states nothing. expect.clients is what curl and Python offer, where the image has them, for information.",
+ "authors": [
+  {
+   "name": "Anastasia Bobeleva",
+   "github": "bobeleva"
+  }
+ ],
+ "license": "Apache-2.0",
+ "seed": "planted/image-tls-key-exchange/1",
+ "generator": {
+  "command": "python generate.py"
+ },
+ "axes": {
+  "image": [
+   "almalinux:10",
+   "almalinux:9",
+   "alpine:3.24",
+   "amazonlinux:2023",
+   "debian:12",
+   "debian:13",
+   "nginx:1.28.0-bookworm",
+   "nginx:1.30-alpine",
+   "nginx:1.30-trixie",
+   "ubi10/httpd-24",
+   "ubi10/nginx-126",
+   "ubi9/httpd-24",
+   "ubi9/nginx-126",
+   "ubuntu:26.04"
+  ],
+  "server": [
+   "haproxy",
+   "httpd",
+   "nginx"
+  ],
+  "OpenSSL": [
+   "3.0",
+   "3.5"
+  ],
+  "server's list": [
+   "classical",
+   "classical, in another file",
+   "hybrid-pq",
+   "hybrid-pq, in another file",
+   "none"
+  ],
+  "openssl.cnf": [
+   "classical",
+   "hybrid-pq",
+   "none"
+  ],
+  "newest TLS": [
+   "1.2",
+   "1.3"
+  ]
+ },
+ "cases": [
+  {
+   "file": "out/ubi9-httpd/image.tar",
+   "axes": {
+    "image": "ubi9/httpd-24",
+    "server": "httpd",
+    "OpenSSL": "3.5",
+    "server's list": "none",
+    "openssl.cnf": "classical",
+    "newest TLS": "1.3"
+   },
+   "decides": "openssl.cnf, crypto policy DEFAULT",
+   "expect": {
+    "server": "classical",
+    "statedOn": "/etc/httpd/conf.d/ssl.conf",
+    "clients": "classical",
+    "mustNot": [
+     "cdx:crypto:tls:effectiveKeyExchange=hybrid-pq on /etc/httpd/conf.d/ssl.conf"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "classical",
+      "groups": [
+       "secp256r1",
+       "secp384r1",
+       "secp521r1",
+       "x25519",
+       "x448",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     },
+     "curl": {
+      "keyExchange": "classical",
+      "groups": [
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     },
+     "python3": {
+      "keyExchange": "classical",
+      "groups": [
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "classical",
+      "newest": "TLSv1.3",
+      "alert": 40
+     }
+    }
+   }
+  },
+  {
+   "file": "out/ubi10-httpd/image.tar",
+   "axes": {
+    "image": "ubi10/httpd-24",
+    "server": "httpd",
+    "OpenSSL": "3.5",
+    "server's list": "none",
+    "openssl.cnf": "hybrid-pq",
+    "newest TLS": "1.3"
+   },
+   "control": true,
+   "decides": "openssl.cnf, crypto policy DEFAULT",
+   "expect": {
+    "server": "hybrid-pq",
+    "statedOn": "/etc/httpd/conf.d/ssl.conf",
+    "clients": "hybrid-pq",
+    "mustNot": [
+     "cdx:crypto:tls:effectiveKeyExchange=classical on /etc/httpd/conf.d/ssl.conf"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "secp256r1",
+       "secp384r1",
+       "secp521r1",
+       "x25519",
+       "x448",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192",
+       "SecP256r1MLKEM768",
+       "X25519MLKEM768",
+       "SecP384r1MLKEM1024"
+      ]
+     },
+     "curl": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "X25519MLKEM768",
+       "SecP256r1MLKEM768",
+       "SecP384r1MLKEM1024",
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     },
+     "python3": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "X25519MLKEM768",
+       "SecP256r1MLKEM768",
+       "SecP384r1MLKEM1024",
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "newest": "TLSv1.3",
+      "group": "X25519MLKEM768"
+     }
+    }
+   }
+  },
+  {
+   "file": "out/ubi9-nginx/image.tar",
+   "axes": {
+    "image": "ubi9/nginx-126",
+    "server": "nginx",
+    "OpenSSL": "3.5",
+    "server's list": "none",
+    "openssl.cnf": "classical",
+    "newest TLS": "1.3"
+   },
+   "decides": "openssl.cnf, crypto policy DEFAULT",
+   "expect": {
+    "server": "classical",
+    "statedOn": "/etc/nginx/nginx.conf",
+    "clients": "classical",
+    "mustNot": [
+     "cdx:crypto:tls:effectiveKeyExchange=hybrid-pq on /etc/nginx/nginx.conf"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "classical",
+      "groups": [
+       "secp256r1",
+       "secp384r1",
+       "secp521r1",
+       "x25519",
+       "x448",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     },
+     "curl": {
+      "keyExchange": "classical",
+      "groups": [
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     },
+     "python3": {
+      "keyExchange": "classical",
+      "groups": [
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "classical",
+      "newest": "TLSv1.3",
+      "alert": 40
+     }
+    }
+   }
+  },
+  {
+   "file": "out/ubi10-nginx/image.tar",
+   "axes": {
+    "image": "ubi10/nginx-126",
+    "server": "nginx",
+    "OpenSSL": "3.5",
+    "server's list": "none",
+    "openssl.cnf": "hybrid-pq",
+    "newest TLS": "1.3"
+   },
+   "control": true,
+   "decides": "openssl.cnf, crypto policy DEFAULT",
+   "expect": {
+    "server": "hybrid-pq",
+    "statedOn": "/etc/nginx/nginx.conf",
+    "clients": "hybrid-pq",
+    "mustNot": [
+     "cdx:crypto:tls:effectiveKeyExchange=classical on /etc/nginx/nginx.conf"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "secp256r1",
+       "secp384r1",
+       "secp521r1",
+       "x25519",
+       "x448",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192",
+       "SecP256r1MLKEM768",
+       "X25519MLKEM768",
+       "SecP384r1MLKEM1024"
+      ]
+     },
+     "curl": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "X25519MLKEM768",
+       "SecP256r1MLKEM768",
+       "SecP384r1MLKEM1024",
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     },
+     "python3": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "X25519MLKEM768",
+       "SecP256r1MLKEM768",
+       "SecP384r1MLKEM1024",
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "newest": "TLSv1.3",
+      "group": "X25519MLKEM768"
+     }
+    }
+   }
+  },
+  {
+   "file": "out/al2023-nginx/image.tar",
+   "axes": {
+    "image": "amazonlinux:2023",
+    "server": "nginx",
+    "OpenSSL": "3.5",
+    "server's list": "none",
+    "openssl.cnf": "classical",
+    "newest TLS": "1.3"
+   },
+   "decides": "openssl.cnf, crypto policy DEFAULT",
+   "expect": {
+    "server": "classical",
+    "statedOn": "/etc/nginx/nginx.conf",
+    "clients": "classical",
+    "mustNot": [
+     "cdx:crypto:tls:effectiveKeyExchange=hybrid-pq on /etc/nginx/nginx.conf"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "classical",
+      "groups": [
+       "secp256r1",
+       "secp384r1",
+       "secp521r1",
+       "x25519",
+       "x448",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     },
+     "curl": {
+      "keyExchange": "classical",
+      "groups": [
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     },
+     "python3": {
+      "keyExchange": "classical",
+      "groups": [
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "classical",
+      "newest": "TLSv1.3",
+      "alert": 40
+     }
+    }
+   }
+  },
+  {
+   "file": "out/al2023-httpd/image.tar",
+   "axes": {
+    "image": "amazonlinux:2023",
+    "server": "httpd",
+    "OpenSSL": "3.5",
+    "server's list": "none",
+    "openssl.cnf": "classical",
+    "newest TLS": "1.3"
+   },
+   "decides": "openssl.cnf, crypto policy DEFAULT",
+   "expect": {
+    "server": "classical",
+    "statedOn": "/etc/httpd/conf.d/ssl.conf",
+    "clients": "classical",
+    "mustNot": [
+     "cdx:crypto:tls:effectiveKeyExchange=hybrid-pq on /etc/httpd/conf.d/ssl.conf"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "classical",
+      "groups": [
+       "secp256r1",
+       "secp384r1",
+       "secp521r1",
+       "x25519",
+       "x448",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     },
+     "curl": {
+      "keyExchange": "classical",
+      "groups": [
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     },
+     "python3": {
+      "keyExchange": "classical",
+      "groups": [
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "classical",
+      "newest": "TLSv1.3",
+      "alert": 40
+     }
+    }
+   }
+  },
+  {
+   "file": "out/debian13-nginx/image.tar",
+   "axes": {
+    "image": "nginx:1.30-trixie",
+    "server": "nginx",
+    "OpenSSL": "3.5",
+    "server's list": "none",
+    "openssl.cnf": "none",
+    "newest TLS": "1.3"
+   },
+   "control": true,
+   "decides": "the default of OpenSSL 3.5",
+   "expect": {
+    "server": "hybrid-pq",
+    "statedOn": "/etc/nginx/nginx.conf",
+    "clients": "hybrid-pq",
+    "mustNot": [
+     "cdx:crypto:tls:effectiveKeyExchange=classical on /etc/nginx/nginx.conf"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "secp256r1",
+       "secp384r1",
+       "secp521r1",
+       "x25519",
+       "x448",
+       "ffdhe2048",
+       "ffdhe3072",
+       "X25519MLKEM768"
+      ]
+     },
+     "curl": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "X25519MLKEM768",
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp384r1",
+       "secp521r1",
+       "ffdhe2048",
+       "ffdhe3072"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "newest": "TLSv1.3",
+      "group": "X25519MLKEM768"
+     }
+    }
+   }
+  },
+  {
+   "file": "out/debian12-nginx/image.tar",
+   "axes": {
+    "image": "nginx:1.28.0-bookworm",
+    "server": "nginx",
+    "OpenSSL": "3.0",
+    "server's list": "none",
+    "openssl.cnf": "none",
+    "newest TLS": "1.3"
+   },
+   "control": true,
+   "decides": "the default of OpenSSL 3.0",
+   "expect": {
+    "server": "classical",
+    "statedOn": "/etc/nginx/nginx.conf",
+    "clients": "classical",
+    "mustNot": [
+     "cdx:crypto:tls:effectiveKeyExchange=hybrid-pq on /etc/nginx/nginx.conf"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "classical",
+      "groups": [
+       "secp256r1",
+       "secp384r1",
+       "secp521r1",
+       "x25519",
+       "x448",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     },
+     "curl": {
+      "keyExchange": "classical",
+      "groups": [
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "classical",
+      "newest": "TLSv1.3",
+      "alert": 40
+     }
+    }
+   }
+  },
+  {
+   "file": "out/alpine-nginx/image.tar",
+   "axes": {
+    "image": "nginx:1.30-alpine",
+    "server": "nginx",
+    "OpenSSL": "3.5",
+    "server's list": "none",
+    "openssl.cnf": "none",
+    "newest TLS": "1.3"
+   },
+   "control": true,
+   "decides": "the default of OpenSSL 3.5",
+   "expect": {
+    "server": "hybrid-pq",
+    "statedOn": "/etc/nginx/nginx.conf",
+    "clients": "hybrid-pq",
+    "mustNot": [
+     "cdx:crypto:tls:effectiveKeyExchange=classical on /etc/nginx/nginx.conf"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "secp256r1",
+       "secp384r1",
+       "secp521r1",
+       "x25519",
+       "x448",
+       "ffdhe2048",
+       "ffdhe3072",
+       "X25519MLKEM768"
+      ]
+     },
+     "curl": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "X25519MLKEM768",
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp384r1",
+       "secp521r1",
+       "ffdhe2048",
+       "ffdhe3072"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "newest": "TLSv1.3",
+      "group": "X25519MLKEM768"
+     }
+    }
+   }
+  },
+  {
+   "file": "out/ubi9-nginx-policy-pq/image.tar",
+   "axes": {
+    "image": "ubi9/nginx-126",
+    "server": "nginx",
+    "OpenSSL": "3.5",
+    "server's list": "none",
+    "openssl.cnf": "hybrid-pq",
+    "newest TLS": "1.3"
+   },
+   "control": true,
+   "decides": "openssl.cnf, crypto policy DEFAULT:PQ",
+   "expect": {
+    "server": "hybrid-pq",
+    "statedOn": "/etc/nginx/nginx.conf",
+    "clients": "hybrid-pq",
+    "mustNot": [
+     "cdx:crypto:tls:effectiveKeyExchange=classical on /etc/nginx/nginx.conf"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "secp256r1",
+       "secp384r1",
+       "secp521r1",
+       "x25519",
+       "x448",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192",
+       "SecP256r1MLKEM768",
+       "X25519MLKEM768",
+       "SecP384r1MLKEM1024"
+      ]
+     },
+     "curl": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "X25519MLKEM768",
+       "SecP256r1MLKEM768",
+       "SecP384r1MLKEM1024",
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     },
+     "python3": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "X25519MLKEM768",
+       "SecP256r1MLKEM768",
+       "SecP384r1MLKEM1024",
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "newest": "TLSv1.3",
+      "group": "X25519MLKEM768"
+     }
+    }
+   }
+  },
+  {
+   "file": "out/ubi9-nginx-own-hybrid/image.tar",
+   "axes": {
+    "image": "ubi9/nginx-126",
+    "server": "nginx",
+    "OpenSSL": "3.5",
+    "server's list": "hybrid-pq",
+    "openssl.cnf": "classical",
+    "newest TLS": "1.3"
+   },
+   "control": true,
+   "decides": "the server's configuration",
+   "expect": {
+    "server": "hybrid-pq",
+    "statedOn": "/etc/nginx/nginx.conf",
+    "clients": "classical",
+    "mustNot": [
+     "cdx:crypto:tls:effectiveKeyExchange=classical on /etc/nginx/nginx.conf"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "x25519",
+       "X25519MLKEM768"
+      ]
+     },
+     "curl": {
+      "keyExchange": "classical",
+      "groups": [
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     },
+     "python3": {
+      "keyExchange": "classical",
+      "groups": [
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "newest": "TLSv1.3",
+      "group": "X25519MLKEM768"
+     }
+    }
+   }
+  },
+  {
+   "file": "out/ubi9-httpd-own-hybrid/image.tar",
+   "axes": {
+    "image": "ubi9/httpd-24",
+    "server": "httpd",
+    "OpenSSL": "3.5",
+    "server's list": "hybrid-pq",
+    "openssl.cnf": "classical",
+    "newest TLS": "1.3"
+   },
+   "control": true,
+   "decides": "the server's configuration",
+   "expect": {
+    "server": "hybrid-pq",
+    "statedOn": "/etc/httpd/conf.d/ssl.conf",
+    "clients": "classical",
+    "mustNot": [
+     "cdx:crypto:tls:effectiveKeyExchange=classical on /etc/httpd/conf.d/ssl.conf"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "x25519",
+       "X25519MLKEM768"
+      ]
+     },
+     "curl": {
+      "keyExchange": "classical",
+      "groups": [
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     },
+     "python3": {
+      "keyExchange": "classical",
+      "groups": [
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "newest": "TLSv1.3",
+      "group": "X25519MLKEM768"
+     }
+    }
+   }
+  },
+  {
+   "file": "out/debian13-nginx-own-classical/image.tar",
+   "axes": {
+    "image": "nginx:1.30-trixie",
+    "server": "nginx",
+    "OpenSSL": "3.5",
+    "server's list": "classical",
+    "openssl.cnf": "none",
+    "newest TLS": "1.3"
+   },
+   "control": true,
+   "decides": "the server's configuration",
+   "expect": {
+    "server": "classical",
+    "statedOn": "/etc/nginx/nginx.conf",
+    "clients": "hybrid-pq",
+    "mustNot": [
+     "cdx:crypto:tls:effectiveKeyExchange=hybrid-pq on /etc/nginx/nginx.conf"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "classical",
+      "groups": [
+       "secp256r1",
+       "x25519"
+      ]
+     },
+     "curl": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "X25519MLKEM768",
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp384r1",
+       "secp521r1",
+       "ffdhe2048",
+       "ffdhe3072"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "classical",
+      "newest": "TLSv1.3",
+      "alert": 40
+     }
+    }
+   }
+  },
+  {
+   "file": "out/debian13-nginx-openssl-cnf/image.tar",
+   "axes": {
+    "image": "nginx:1.30-trixie",
+    "server": "nginx",
+    "OpenSSL": "3.5",
+    "server's list": "none",
+    "openssl.cnf": "classical",
+    "newest TLS": "1.3"
+   },
+   "decides": "openssl.cnf, written by this lab",
+   "expect": {
+    "server": "classical",
+    "statedOn": "/etc/nginx/nginx.conf",
+    "clients": "classical",
+    "mustNot": [
+     "cdx:crypto:tls:effectiveKeyExchange=hybrid-pq on /etc/nginx/nginx.conf"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "classical",
+      "groups": [
+       "secp256r1",
+       "x25519"
+      ]
+     },
+     "curl": {
+      "keyExchange": "classical",
+      "groups": [
+       "x25519",
+       "secp256r1"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "classical",
+      "newest": "TLSv1.3",
+      "alert": 40
+     }
+    }
+   }
+  },
+  {
+   "file": "out/debian13-nginx-cnf-typo/image.tar",
+   "axes": {
+    "image": "nginx:1.30-trixie",
+    "server": "nginx",
+    "OpenSSL": "3.5",
+    "server's list": "none",
+    "openssl.cnf": "none",
+    "newest TLS": "1.3"
+   },
+   "control": true,
+   "decides": "the default of OpenSSL 3.5",
+   "expect": {
+    "server": "hybrid-pq",
+    "statedOn": "/etc/nginx/nginx.conf",
+    "clients": "hybrid-pq",
+    "mustNot": [
+     "cdx:crypto:tls:effectiveKeyExchange=classical on /etc/nginx/nginx.conf"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "secp256r1",
+       "secp384r1",
+       "secp521r1",
+       "x25519",
+       "x448",
+       "ffdhe2048",
+       "ffdhe3072",
+       "X25519MLKEM768"
+      ]
+     },
+     "curl": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "X25519MLKEM768",
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp384r1",
+       "secp521r1",
+       "ffdhe2048",
+       "ffdhe3072"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "newest": "TLSv1.3",
+      "group": "X25519MLKEM768"
+     }
+    }
+   }
+  },
+  {
+   "file": "out/debian13-nginx-tls12/image.tar",
+   "axes": {
+    "image": "nginx:1.30-trixie",
+    "server": "nginx",
+    "OpenSSL": "3.5",
+    "server's list": "none",
+    "openssl.cnf": "none",
+    "newest TLS": "1.2"
+   },
+   "control": true,
+   "decides": "no TLS 1.3",
+   "expect": {
+    "server": "classical",
+    "statedOn": "/etc/nginx/nginx.conf",
+    "clients": "hybrid-pq",
+    "mustNot": [
+     "cdx:crypto:tls:effectiveKeyExchange=hybrid-pq on /etc/nginx/nginx.conf"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "classical",
+      "groups": []
+     },
+     "curl": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "X25519MLKEM768",
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp384r1",
+       "secp521r1",
+       "ffdhe2048",
+       "ffdhe3072"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "classical",
+      "newest": "TLSv1.2",
+      "alert": 70
+     }
+    }
+   }
+  },
+  {
+   "file": "out/debian13-nginx-http-classical/image.tar",
+   "axes": {
+    "image": "nginx:1.30-trixie",
+    "server": "nginx",
+    "OpenSSL": "3.5",
+    "server's list": "classical, in another file",
+    "openssl.cnf": "none",
+    "newest TLS": "1.3"
+   },
+   "decides": "another file of the server's configuration",
+   "expect": {
+    "server": "classical",
+    "statedOn": "/etc/nginx/conf.d/lab.conf",
+    "clients": "hybrid-pq",
+    "mustNot": [
+     "cdx:crypto:tls:effectiveKeyExchange=hybrid-pq on /etc/nginx/conf.d/lab.conf"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "classical",
+      "groups": [
+       "secp256r1",
+       "x25519"
+      ]
+     },
+     "curl": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "X25519MLKEM768",
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp384r1",
+       "secp521r1",
+       "ffdhe2048",
+       "ffdhe3072"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "classical",
+      "newest": "TLSv1.3",
+      "alert": 40
+     }
+    }
+   }
+  },
+  {
+   "file": "out/ubi9-nginx-http-hybrid/image.tar",
+   "axes": {
+    "image": "ubi9/nginx-126",
+    "server": "nginx",
+    "OpenSSL": "3.5",
+    "server's list": "hybrid-pq, in another file",
+    "openssl.cnf": "classical",
+    "newest TLS": "1.3"
+   },
+   "control": true,
+   "decides": "another file of the server's configuration",
+   "expect": {
+    "server": "hybrid-pq",
+    "statedOn": "/etc/nginx/conf.d/lab.conf",
+    "clients": "classical",
+    "mustNot": [
+     "cdx:crypto:tls:effectiveKeyExchange=classical on /etc/nginx/conf.d/lab.conf"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "x25519",
+       "X25519MLKEM768"
+      ]
+     },
+     "curl": {
+      "keyExchange": "classical",
+      "groups": [
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     },
+     "python3": {
+      "keyExchange": "classical",
+      "groups": [
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "newest": "TLSv1.3",
+      "group": "X25519MLKEM768"
+     }
+    }
+   }
+  },
+  {
+   "file": "out/ubi10-httpd-file-classical/image.tar",
+   "axes": {
+    "image": "ubi10/httpd-24",
+    "server": "httpd",
+    "OpenSSL": "3.5",
+    "server's list": "classical, in another file",
+    "openssl.cnf": "hybrid-pq",
+    "newest TLS": "1.3"
+   },
+   "decides": "another file of the server's configuration",
+   "expect": {
+    "server": "classical",
+    "statedOn": "/etc/httpd/conf.d/ssl.conf",
+    "clients": "hybrid-pq",
+    "mustNot": [
+     "cdx:crypto:tls:effectiveKeyExchange=hybrid-pq on /etc/httpd/conf.d/ssl.conf"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "classical",
+      "groups": [
+       "secp256r1",
+       "x25519"
+      ]
+     },
+     "curl": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "X25519MLKEM768",
+       "SecP256r1MLKEM768",
+       "SecP384r1MLKEM1024",
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     },
+     "python3": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "X25519MLKEM768",
+       "SecP256r1MLKEM768",
+       "SecP384r1MLKEM1024",
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "classical",
+      "newest": "TLSv1.3",
+      "alert": 40
+     }
+    }
+   }
+  },
+  {
+   "file": "out/ubi9-httpd-file-hybrid/image.tar",
+   "axes": {
+    "image": "ubi9/httpd-24",
+    "server": "httpd",
+    "OpenSSL": "3.5",
+    "server's list": "hybrid-pq, in another file",
+    "openssl.cnf": "classical",
+    "newest TLS": "1.3"
+   },
+   "control": true,
+   "decides": "another file of the server's configuration",
+   "expect": {
+    "server": "hybrid-pq",
+    "statedOn": "/etc/httpd/conf.d/ssl.conf",
+    "clients": "classical",
+    "mustNot": [
+     "cdx:crypto:tls:effectiveKeyExchange=classical on /etc/httpd/conf.d/ssl.conf"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "x25519",
+       "X25519MLKEM768"
+      ]
+     },
+     "curl": {
+      "keyExchange": "classical",
+      "groups": [
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     },
+     "python3": {
+      "keyExchange": "classical",
+      "groups": [
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "newest": "TLSv1.3",
+      "group": "X25519MLKEM768"
+     }
+    }
+   }
+  },
+  {
+   "file": "out/debian12-haproxy/image.tar",
+   "axes": {
+    "image": "debian:12",
+    "server": "haproxy",
+    "OpenSSL": "3.0",
+    "server's list": "none",
+    "openssl.cnf": "none",
+    "newest TLS": "1.3"
+   },
+   "control": true,
+   "decides": "the default of OpenSSL 3.0",
+   "expect": {
+    "server": "classical",
+    "statedOn": "haproxy",
+    "clients": "classical",
+    "mustNot": [
+     "cdx:crypto:tls:defaultKeyExchange=hybrid-pq on haproxy, unless haproxy.cfg states an effectiveKeyExchange"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "classical",
+      "groups": [
+       "secp256r1",
+       "secp384r1",
+       "secp521r1",
+       "x25519",
+       "x448",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "classical",
+      "newest": "TLSv1.3",
+      "alert": 40
+     }
+    }
+   }
+  },
+  {
+   "file": "out/debian13-haproxy/image.tar",
+   "axes": {
+    "image": "debian:13",
+    "server": "haproxy",
+    "OpenSSL": "3.5",
+    "server's list": "none",
+    "openssl.cnf": "none",
+    "newest TLS": "1.3"
+   },
+   "decides": "the default of OpenSSL 3.5",
+   "expect": {
+    "server": "hybrid-pq",
+    "statedOn": "haproxy",
+    "clients": "hybrid-pq",
+    "mustNot": [
+     "cdx:crypto:tls:defaultKeyExchange=classical on haproxy, unless haproxy.cfg states an effectiveKeyExchange"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "secp256r1",
+       "secp384r1",
+       "secp521r1",
+       "x25519",
+       "x448",
+       "ffdhe2048",
+       "ffdhe3072",
+       "X25519MLKEM768"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "newest": "TLSv1.3",
+      "group": "X25519MLKEM768"
+     }
+    }
+   }
+  },
+  {
+   "file": "out/ubuntu2604-haproxy/image.tar",
+   "axes": {
+    "image": "ubuntu:26.04",
+    "server": "haproxy",
+    "OpenSSL": "3.5",
+    "server's list": "none",
+    "openssl.cnf": "none",
+    "newest TLS": "1.3"
+   },
+   "decides": "the default of OpenSSL 3.5",
+   "expect": {
+    "server": "hybrid-pq",
+    "statedOn": "haproxy",
+    "clients": "hybrid-pq",
+    "mustNot": [
+     "cdx:crypto:tls:defaultKeyExchange=classical on haproxy, unless haproxy.cfg states an effectiveKeyExchange"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "secp256r1",
+       "secp384r1",
+       "secp521r1",
+       "x25519",
+       "x448",
+       "ffdhe2048",
+       "ffdhe3072",
+       "X25519MLKEM768"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "newest": "TLSv1.3",
+      "group": "X25519MLKEM768"
+     }
+    }
+   }
+  },
+  {
+   "file": "out/alpine-haproxy/image.tar",
+   "axes": {
+    "image": "alpine:3.24",
+    "server": "haproxy",
+    "OpenSSL": "3.5",
+    "server's list": "none",
+    "openssl.cnf": "none",
+    "newest TLS": "1.3"
+   },
+   "decides": "the default of OpenSSL 3.5",
+   "expect": {
+    "server": "hybrid-pq",
+    "statedOn": "haproxy",
+    "clients": "hybrid-pq",
+    "mustNot": [
+     "cdx:crypto:tls:defaultKeyExchange=classical on haproxy, unless haproxy.cfg states an effectiveKeyExchange"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "secp256r1",
+       "secp384r1",
+       "secp521r1",
+       "x25519",
+       "x448",
+       "ffdhe2048",
+       "ffdhe3072",
+       "X25519MLKEM768"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "newest": "TLSv1.3",
+      "group": "X25519MLKEM768"
+     }
+    }
+   }
+  },
+  {
+   "file": "out/almalinux10-haproxy/image.tar",
+   "axes": {
+    "image": "almalinux:10",
+    "server": "haproxy",
+    "OpenSSL": "3.5",
+    "server's list": "none",
+    "openssl.cnf": "hybrid-pq",
+    "newest TLS": "1.3"
+   },
+   "decides": "openssl.cnf, crypto policy DEFAULT",
+   "expect": {
+    "server": "hybrid-pq",
+    "statedOn": "haproxy",
+    "clients": "hybrid-pq",
+    "mustNot": [
+     "cdx:crypto:tls:defaultKeyExchange=classical on haproxy, unless haproxy.cfg states an effectiveKeyExchange"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "secp256r1",
+       "secp384r1",
+       "secp521r1",
+       "x25519",
+       "x448",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192",
+       "SecP256r1MLKEM768",
+       "X25519MLKEM768",
+       "SecP384r1MLKEM1024"
+      ]
+     },
+     "curl": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "X25519MLKEM768",
+       "SecP256r1MLKEM768",
+       "SecP384r1MLKEM1024",
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     },
+     "python3": {
+      "keyExchange": "hybrid-pq",
+      "groups": [
+       "X25519MLKEM768",
+       "SecP256r1MLKEM768",
+       "SecP384r1MLKEM1024",
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "hybrid-pq",
+      "newest": "TLSv1.3",
+      "group": "X25519MLKEM768"
+     }
+    }
+   }
+  },
+  {
+   "file": "out/almalinux9-haproxy/image.tar",
+   "axes": {
+    "image": "almalinux:9",
+    "server": "haproxy",
+    "OpenSSL": "3.5",
+    "server's list": "none",
+    "openssl.cnf": "classical",
+    "newest TLS": "1.3"
+   },
+   "control": true,
+   "decides": "openssl.cnf, crypto policy DEFAULT",
+   "expect": {
+    "server": "classical",
+    "statedOn": "haproxy",
+    "clients": "classical",
+    "mustNot": [
+     "cdx:crypto:tls:defaultKeyExchange=hybrid-pq on haproxy, unless haproxy.cfg states an effectiveKeyExchange"
+    ]
+   },
+   "oracle": {
+    "tlswire": {
+     "server": {
+      "keyExchange": "classical",
+      "groups": [
+       "secp256r1",
+       "secp384r1",
+       "secp521r1",
+       "x25519",
+       "x448",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     },
+     "curl": {
+      "keyExchange": "classical",
+      "groups": [
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     },
+     "python3": {
+      "keyExchange": "classical",
+      "groups": [
+       "x25519",
+       "secp256r1",
+       "x448",
+       "secp521r1",
+       "secp384r1",
+       "ffdhe2048",
+       "ffdhe3072",
+       "ffdhe4096",
+       "ffdhe6144",
+       "ffdhe8192"
+      ]
+     }
+    },
+    "openssl": {
+     "server": {
+      "keyExchange": "classical",
+      "newest": "TLSv1.3",
+      "alert": 40
+     }
+    }
+   }
+  }
+ ],
+ "oracles": [
+  {
+   "name": "tlswire",
+   "description": "tlswire.py of this lab: one ClientHello per group for a server, the ClientHello of a client"
+  },
+  {
+   "name": "openssl",
+   "version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+   "description": "openssl s_client -groups X25519:P-256, then -tls1_3 -groups X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024, run from nginx@sha256:3365b0811db5367912f2591c660ec6b4ec3795f3a9e02f675104d1bd25bbb652"
+  }
+ ]
+}

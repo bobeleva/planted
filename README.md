@@ -210,8 +210,9 @@ that need only docker. The `repro` workflow runs them.
 authors ask for. `labs/rootfs-certificates` asks whether cdxgen's image scan
 names fewer certificates when its trustinspector plugin is installed.
 `labs/kubernetes-lists` asks whether cdxgen finds the certificate of a TLS
-Secret that is an item of a Kubernetes list. A lab brings its own generator,
-oracle, controls and raw results.
+Secret that is an item of a Kubernetes list. `labs/image-tls-key-exchange`
+asks whether cdxgen states the key exchange that the TLS server in a container
+image uses. A lab brings its own generator, oracle, controls and raw results.
 
 ## What v0 does not do
 

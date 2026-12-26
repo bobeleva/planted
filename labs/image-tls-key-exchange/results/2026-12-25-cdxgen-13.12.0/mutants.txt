@@ -1,0 +1,18 @@
+ok     ubi9-httpd, unchanged: {'tlswire': 'classical', 'openssl': 'classical'}
+ok     ubi9-httpd, system=none: {'tlswire': 'hybrid-pq', 'openssl': 'hybrid-pq'}
+ok     al2023-nginx, unchanged: {'tlswire': 'classical', 'openssl': 'classical'}
+ok     al2023-nginx, system=none: {'tlswire': 'hybrid-pq', 'openssl': 'hybrid-pq'}
+ok     ubi9-httpd-own-hybrid, unchanged: {'tlswire': 'hybrid-pq', 'openssl': 'hybrid-pq'}
+ok     ubi9-httpd-own-hybrid, own=none: {'tlswire': 'classical', 'openssl': 'classical'}
+ok     ubi9-nginx, unchanged: {'tlswire': 'classical', 'openssl': 'classical'}
+ok     ubi9-nginx, own=hybrid-pq: {'tlswire': 'hybrid-pq', 'openssl': 'hybrid-pq'}
+ok     ubi10-nginx, unchanged: {'tlswire': 'hybrid-pq', 'openssl': 'hybrid-pq'}
+ok     ubi10-nginx, own=classical: {'tlswire': 'classical', 'openssl': 'classical'}
+ok     debian13-nginx, unchanged: {'tlswire': 'hybrid-pq', 'openssl': 'hybrid-pq'}
+ok     debian13-nginx, own=classical: {'tlswire': 'classical', 'openssl': 'classical'}
+ok     debian13-haproxy, unchanged: {'tlswire': 'hybrid-pq', 'openssl': 'hybrid-pq'}
+ok     debian13-haproxy, own=classical: {'tlswire': 'classical', 'openssl': 'classical'}
+ok     debian13-haproxy, unchanged: {'tlswire': 'hybrid-pq', 'openssl': 'hybrid-pq'}
+ok     debian13-haproxy, versions=1.2: {'tlswire': 'classical', 'openssl': 'classical'}
+ok     curl in debian13-nginx offers ['X25519MLKEM768', 'x25519', 'secp256r1', 'x448', 'secp384r1', 'secp521r1', 'ffdhe2048', 'ffdhe3072'], with --curves X25519 ['x25519']
+9 mutants, 0 missed
